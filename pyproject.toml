@@ -1,0 +1,13 @@
+[project]
+name = "engineering-lab"
+version = "1.0.0"
+description = "Deterministic daily engineering health checks for a personal GitHub portfolio"
+requires-python = ">=3.12"
+dependencies = []  # runtime is Python stdlib only
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=lab --cov-report=term-missing --cov-fail-under=85"
+
+[tool.coverage.run]
+branch = true

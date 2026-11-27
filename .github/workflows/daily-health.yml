@@ -1,0 +1,105 @@
+name: daily-health
+
+on:
+  # SCHEDULE_PLACEHOLDER: the daily trigger is added only after manual end-to-end verification.
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Collect and print only: write nothing, open no PRs"
+        type: boolean
+        default: false
+      simulate_failure:
+        description: "Fail on purpose to test the failure notification"
+        type: boolean
+        default: false
+
+# Least privilege: nothing by default; each job asks for exactly what it needs.
+permissions: {}
+
+# Never run two collections at once; queue instead of cancelling so no report is lost mid-push.
+concurrency:
+  group: daily-health
+  cancel-in-progress: false
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write # commit the report to this repository only
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+
+      - name: Test gate
+        run: |
+          pip install -r requirements-dev.txt
+          python -m pytest -q
+
+      - name: Simulate failure
+        if: ${{ inputs.simulate_failure }}
+        run: |
+          echo "::error::Simulated failure requested via workflow_dispatch"
+          exit 1
+
+      - name: Collect metrics and build report
+        id: collect
+        env:
+          GITHUB_TOKEN: ${{ github.token }} # read-only use against public repos
+          MAINTENANCE_TOKEN: ${{ secrets.MAINTENANCE_TOKEN }} # optional; enables improvement PRs
+          DRY_RUN_FLAG: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: python -m lab run $DRY_RUN_FLAG
+
+      - name: Commit report
+        if: ${{ steps.collect.outputs.changed == 'true' }}
+        env:
+          AUTHOR_NAME: ${{ vars.COMMIT_AUTHOR_NAME || 'shro-2002' }}
+          AUTHOR_EMAIL: ${{ vars.COMMIT_AUTHOR_EMAIL || '96790181+shro-2002@users.noreply.github.com' }}
+          REPORT_DATE: ${{ steps.collect.outputs.date }}
+        run: |
+          git add reports
+          if git diff --cached --quiet; then
+            echo "Nothing to commit"
+            exit 0
+          fi
+          git -c user.name="$AUTHOR_NAME" -c user.email="$AUTHOR_EMAIL" commit \
+            -m "docs(reports): engineering health report $REPORT_DATE" \
+            -m "Generated from live observations by the daily-health workflow (run $GITHUB_RUN_ID)."
+          for attempt in 1 2 3; do
+            if git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME"; then
+              exit 0
+            fi
+            sleep $((attempt * 10))
+          done
+          echo "::error::Push failed after 3 attempts"
+          exit 1
+
+  notify-failure:
+    needs: health
+    if: ${{ failure() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write # open or update the failure issue
+    steps:
+      - name: Open or update failure issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create automation-failure --color B60205 --description "Scheduled job failed" 2>/dev/null || true
+          body="daily-health failed (trigger: $GITHUB_EVENT_NAME) at $(date -u +%FT%TZ). Run: $RUN_URL"
+          existing=$(gh issue list --label automation-failure --state open --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "$body"
+          else
+            gh issue create --title "daily-health workflow failed" --label automation-failure \
+              --assignee "$GITHUB_REPOSITORY_OWNER" \
+              --body "$body"$'\n\n'"Close this issue once fixed; the next failure opens a new one."
+          fi
