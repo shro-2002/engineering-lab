@@ -61,8 +61,9 @@ install = "requirements"
 requirements = "requirements-dev.txt"
 
 [pull_requests]
-# PRs are opened only when this is true AND the MAINTENANCE_TOKEN secret exists.
-enabled = true
+# DISABLED (owner decision, 2026-11-27): stays off until the PR-generation path passes a separate security
+# review. Even if a MAINTENANCE_TOKEN secret is added, no PR is opened while this is false.
+enabled = false
 max_per_run = 1
 
 [thresholds]

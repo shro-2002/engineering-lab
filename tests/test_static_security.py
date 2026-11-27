@@ -81,3 +81,9 @@ def test_artifacts_are_not_merged_across_repos():
 
 def test_fallback_failure_is_not_silent():
     assert "notify-failure" in jobs((WORKFLOWS / "fallback.yml").read_text())
+
+
+def test_pr_generation_stays_disabled_pending_security_review():
+    import tomllib
+    cfg = tomllib.loads((ROOT / "config" / "config.toml").read_text())
+    assert cfg["pull_requests"]["enabled"] is False

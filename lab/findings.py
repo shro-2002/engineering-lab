@@ -37,8 +37,10 @@ def _rules_for(r: dict, stale_days: int) -> list[Finding]:
         add("no-ci", "medium", "No GitHub Actions workflows", "Add a CI workflow that runs tests on push and PR.")
     if vulns.get("count"):
         pkgs = ", ".join(f"{v['package']}@{v['version']}" for v in vulns["vulnerable"][:5])
+        # Distinct advisories (alias IDs such as PYSEC/GHSA for one flaw merged); raw ID count only as fallback.
+        distinct = vulns.get("advisories", vulns["count"])
         add("vulnerable-dependencies", "high",
-            f"{vulns['count']} known advisories across {len(vulns['vulnerable'])} pinned packages ({pkgs})",
+            f"{distinct} distinct known advisories across {len(vulns['vulnerable'])} pinned packages ({pkgs})",
             "Upgrade affected packages to patched versions and re-run tests.")
     if deploy.get("url") and deploy.get("ok") is False:
         add("deployment-down", "high", f"Deployment {deploy['url']} unhealthy (status {deploy['status']})",

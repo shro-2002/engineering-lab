@@ -5,6 +5,9 @@ import hashlib
 import json
 from pathlib import Path
 
+# Bump when report rendering changes meaningfully, so the next run regenerates the report once.
+# 2: vulnerability counts are distinct advisories (aliases merged), matching the dashboard.
+REPORT_FORMAT = 2
 VOLATILE_REPO_FIELDS = (("health", "days_since_push"), ("deployment", "latency_ms"), ("deployment", "samples"))
 TRACKED_FIELDS = (
     ("ci", "conclusion"), ("vulnerabilities", "count"), ("deployment", "ok"), ("coverage", "percent"),
@@ -29,7 +32,7 @@ def fingerprint(snapshot: dict) -> str:
         for section, key in VOLATILE_REPO_FIELDS:
             (repo.get(section) or {}).pop(key, None)
     findings = sorted((f["repo"], f["rule"], f["severity"]) for f in snapshot["findings"])
-    payload = json.dumps({"repos": repos, "findings": findings}, sort_keys=True)
+    payload = json.dumps({"format": REPORT_FORMAT, "repos": repos, "findings": findings}, sort_keys=True)
     return hashlib.sha256(payload.encode()).hexdigest()
 
 
@@ -77,7 +80,7 @@ def _cell_deploy(r):
 def _summary_row(r: dict) -> str:
     h, v, c = r.get("health") or {}, r.get("vulnerabilities"), r.get("coverage") or {}
     cov = f"{c['percent']:.1f}%" if c.get("percent") is not None else "–"
-    vulns = "?" if v is None else (str(v["count"]) if v["scanned_packages"] else "n/a")
+    vulns = "?" if v is None else (str(v.get("advisories", v["count"])) if v["scanned_packages"] else "n/a")
     tests = "yes" if h.get("has_tests") else "no"
     return (f"| [{r['repo']}]({r.get('url', '')}) | {_cell_ci(r)} | {tests} | {cov} | {vulns} | "
             f"{_cell_deploy(r)} | {h.get('open_issues', '?')}/{h.get('open_prs', '?')} | "
@@ -97,7 +100,8 @@ def render_markdown(snapshot: dict, previous: dict | None) -> str:
         "|---|---|---|---|---|---|---|---|",
         *(_summary_row(r) for r in snapshot["repos"]),
         "",
-        "`Vulns n/a` = no lockfile with pinned versions to scan. `–` = not configured.",
+        "`Vulns` = distinct OSV advisories (alias IDs merged). `n/a` = no lockfile with pinned versions to scan. "
+        "`–` = not configured.",
         "",
         "## Changes since previous report",
         "",

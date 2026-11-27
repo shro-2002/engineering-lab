@@ -53,3 +53,9 @@ def test_should_skip_archived_repos_and_sort_by_severity():
 
 def test_should_tolerate_partially_collected_repo():
     assert rules([{"repo": "x", "errors": ["repository not found"]}]) == ["collection-error"]
+
+
+def test_vulnerability_finding_reports_distinct_advisories_not_alias_ids():
+    f = evaluate([repo(vulnerabilities={"count": 110, "advisories": 68,
+                                        "vulnerable": [{"package": "torch", "version": "2", "ids": ["X"]}]})])
+    assert f[0].title.startswith("68 distinct known advisories")

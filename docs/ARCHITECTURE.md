@@ -40,7 +40,7 @@ Observations and analytics are append-only by date. No history is rewritten.
 
 | Boundary | Threat | Control |
 |---|---|---|
-| Monitored repo code (regression jobs) | Malicious or buggy code exfiltrating secrets, writing to repos | Job has `permissions: {}`, receives no secrets, credentials not persisted. Commands are built from fixed recipes in this repo. Env scrubbed, temp `HOME`, timeout. Only aggregate counts leave the job |
+| Monitored repo code (regression jobs) | Malicious or buggy code exfiltrating secrets, writing to repos | Job has `permissions: {}`, receives no secrets, credentials not persisted. Commands are built from fixed recipes in this repo. Env scrubbed, temp `HOME`, timeout. The intended output is aggregate counts only, but code that escalates via `sudo` can also upload artifacts or write caches with the runner's runtime token (residual risk 2) |
 | Regression artifacts → writer job | Tampered result inflating pass rate; one repo forging another's | Strict schema validation: known status, integer bounds, `passed + failed + errors + skipped == tests`. Anything else becomes `invalid-result`. Artifacts are not merged: a repo's result is read only from `regression-REPO/REPO.json` |
 | Regression job → writer job via Actions cache | Test code obtaining the runner's runtime token and poisoning a dependency cache the writer restores | The writer job restores no cache and installs nothing. It runs only the stdlib `lab` package; the pytest gate runs in the read-only `plan` job |
 | Repo `homepage` URLs (probes) | SSRF to cloud metadata, internal hosts, redirect tricks, DNS rebinding | https/443 only; all resolved IPs must be global; redirects re-validated per hop (max 5); connection pinned to the validated IP |
@@ -82,12 +82,12 @@ An independent review before the first deploy found:
 | Blocked redirect dropped the whole deployment section | Low | Fixed: recorded as a failed sample |
 | Fallback check failure was silent | Low | Fixed: fallback has its own `notify-failure` |
 | DNS rebinding between validation and connect (post-push automated review) | Medium | Fixed: `_PinnedHTTPSConnection` connects to the exact validated IP; SNI and certificate checks still use the hostname |
-| Background processes from test code could outlive their step and tamper with the upload | Medium | Fixed: commands run in a new session and the whole process group is killed afterwards |
+| Background processes from test code could outlive their step and tamper with the upload | Medium | Mitigated for accidental leftovers only: commands run in a new session and the process group is killed. Deliberate escape (`setsid`, passwordless `sudo`) remains possible; see residual risk 2 |
 
 Accepted residual risks:
 
 1. Allowlisted repo code runs arbitrary code during `pip install` and pytest, on a disposable GitHub-hosted runner with no token scopes and no secrets. It could make outbound network requests or burn its 25-minute budget.
-2. A compromised monitored repo can report any self-consistent counts for itself, and can upload extra artifacts under other names using the runner's runtime token. The validator bounds values; it cannot authenticate them. Treat test metrics as self-reported by each repo.
+2. **Result forgery (medium).** GitHub-hosted runners give passwordless `sudo`, so a compromised allowlisted repo, or any package in its dependency tree, can become root in its regression job. From there it can (a) rewrite its own result before upload, and (b) read the runner's `ACTIONS_RUNTIME_TOKEN` to upload an artifact named `regression-<other repo>` first, so the real job's upload fails on the name clash and the forged one is read instead. It can also write Actions cache entries in the `main` scope; the only job that restores a cache is `ci` (read-only token, no secrets). It **cannot** write to any repository, read secrets, or reach the writer job except through validated integer/enum fields. Treat test metrics as self-reported. A regression job that fails or is missing is visible in the Actions UI, but it is not alerted on.
 3. A process that calls `setsid` itself can still escape the process-group kill. It would only be able to tamper with its own repo's self-reported result (see 2).
 4. `sanitize_text` neutralises Markdown links and HTML but not bare `@mentions` or `#123`. Sanitised text is only written to repository files, never to issues or PR bodies.
 5. Availability and latency come from 3 samples per day from one region. They are a reachability signal, not an SLA measurement.

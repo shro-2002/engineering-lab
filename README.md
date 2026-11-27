@@ -8,27 +8,28 @@ No LLM is called. Every check is deterministic code against free public APIs.
 
 **Dashboard:** <https://shro-2002.github.io/engineering-lab/> · Daily observations: [`observations/`](observations/) · Trends: [`analytics/trends.json`](analytics/trends.json) · Reports: [`reports/`](reports/)
 
-Design docs: [architecture and trust boundaries](docs/ARCHITECTURE.md) · [user stories and acceptance criteria](docs/USER-STORIES.md) · [production validation](docs/VALIDATION.md)
+Design docs: [architecture and trust boundaries](docs/ARCHITECTURE.md) · [user stories and acceptance criteria](docs/USER-STORIES.md) · [production validation](docs/VALIDATION.md) · [production-readiness audit](docs/AUDIT.md)
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    cron["GitHub Actions<br/>cron 02:30 UTC = 08:00 IST"] --> gate["Test gate<br/>pytest, coverage ≥85%"]
-    gate --> guard["Scope guard<br/>owner = shro-2002, public, not fork"]
-    guard --> collect["Collectors<br/>(read-only)"]
-    collect -->|REST| gh["GitHub API<br/>repo, tree, community,<br/>Actions runs, PRs"]
-    collect -->|querybatch| osv["OSV.dev<br/>advisories"]
-    collect -->|GET| cc["Codecov public API<br/>coverage"]
-    collect -->|HTTPS GET| site["Deployment URLs<br/>status + latency"]
-    collect --> rules["Rules engine<br/>findings by severity"]
-    rules --> fp{"Fingerprint<br/>changed?"}
-    fp -->|yes| commit["Commit report<br/>as shro-2002"]
-    fp -->|no| skip["No commit"]
-    rules --> prs["Improvement planner<br/>config-only PRs, capped"]
-    prs -->|MAINTENANCE_TOKEN| target["Target repos<br/>PR awaits human merge"]
-    gate & collect & commit -.->|any failure| notify["Failure issue<br/>assigned to owner"]
+    cron["daily-health<br/>08:00 IST cron · manual · fallback call"] --> plan["plan (contents: read)<br/>pytest gate · allowlist · live scope guard"]
+    plan --> reg["regression ×6 (permissions: {})<br/>allowlisted pytest, counts only"]
+    plan --> health["health (contents: write)<br/>stdlib only, no cache"]
+    reg -->|validated artifacts| health
+    health --> collect["Collectors (read-only)<br/>GitHub API · OSV.dev · Codecov · pinned HTTPS probes"]
+    collect --> obs["observations/DATE.json<br/>once per IST day"]
+    collect --> fp{"report fingerprint<br/>changed?"}
+    fp -->|yes| rep["reports/"]
+    obs --> trends["analytics/trends.json"]
+    obs & rep & trends --> commit["one commit as shro-2002<br/>none if nothing staged"]
+    fb["fallback 18:00 IST<br/>(contents: read check)"] -->|observation missing| cron
+    commit --> pages["GitHub Pages dashboard"]
+    plan & health -.->|failure| notify["automation-failure issue"]
 ```
+
+Full data flow, trust boundaries and permissions: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 | Module | Responsibility |
 |---|---|
@@ -72,14 +73,14 @@ flowchart LR
 | Human approval for application logic | The bot can only propose files in `ALLOWED_PR_PATHS` (`.github/dependabot.yml`); anything else raises `PolicyError`. It never merges and never pushes to another repo's default branch. Code, dependency and license fixes are reported as findings only |
 | No PR spam | At most `max_per_run` PRs per run (default 1). A PR is never re-opened once one exists for the branch, open or closed, so a rejected proposal stays rejected |
 | Commit attribution | Report commits use author `shro-2002 <96790181+shro-2002@users.noreply.github.com>`, the account's GitHub noreply address. It is tied to the account (contributions count) and keeps the personal email out of public history. Override with repo variables `COMMIT_AUTHOR_NAME` / `COMMIT_AUTHOR_EMAIL` |
-| Least privilege | Workflow default `permissions: {}`; collection job gets `contents: write` for this repo only; notifier gets `issues: write` only; CI gets `contents: read`. Actions pinned to commit SHAs |
-| Retries | HTTP layer retries (3×, backoff 2/4/8 s); `git push` retries 3× with rebase |
-| Concurrency | `concurrency: daily-health`, queued not cancelled |
-| Secrets | Only `GITHUB_TOKEN` (built in) and optional `MAINTENANCE_TOKEN`. Never logged; GitHub masks them |
+| Least privilege | Workflow default `permissions: {}`. `plan`, `fallback/check`, `ci`: `contents: read`. `regression`: `{}`. `health` (writer): `contents: write` for this repo only. Notifiers: `issues: write` only. No `pages`, `actions: write` or `id-token` scopes. Actions pinned to commit SHAs |
+| Retries | GitHub/OSV/Codecov calls: 3 retries with backoff 2/4/8 s, honouring `Retry-After`. Deployment probes: no retries; 3 independent samples, every failure recorded. `git push`: 3 attempts with rebase. Whole-run retry: the 18:00 fallback |
+| Concurrency | The writer job holds `concurrency: daily-health-write` (queue, never cancel a running writer). GitHub keeps at most one *pending* run per group, so if three writers overlap the middle one is cancelled; the other two cover the day |
+| Secrets | Only `GITHUB_TOKEN` (built in). `MAINTENANCE_TOKEN` is intentionally **not configured**, and `pull_requests.enabled = false` until the PR path passes a separate security review |
 | Failure notification | `notify-failure` job opens an `automation-failure` issue assigned to the owner (or comments on the open one). GitHub also emails the owner when a scheduled run fails |
 | One observation per day | `open(path, "x")`: a second run on the same IST day cannot overwrite or duplicate it. The writer job holds a shared concurrency lock across 08:00, 18:00 and manual runs |
 | Fallback retries only when needed | `fallback.yml` reads `main` with `contents: read`. It calls monitoring only if today's observation file is absent, and passes no secrets |
-| Monitored code can't reach secrets | Regression jobs: `permissions: {}`, no secrets, `persist-credentials: false`, scrubbed env. Results are validated before use; raw output is discarded |
+| Monitored code can't reach secrets | Regression jobs get no secrets, a token with no scopes, `persist-credentials: false` and a scrubbed env. Limit: hosted runners allow passwordless `sudo`, so code there can read the runner's artifact/cache token. It cannot write to any repository. Its results are validated but self-reported (see [ARCHITECTURE.md](docs/ARCHITECTURE.md) residual risks) |
 | No SSRF | Probes refuse non-https, non-443, credentials in the URL, and any host resolving to loopback, private, link-local (incl. 169.254.169.254), CGNAT or reserved space, on every redirect hop; connections are pinned to the validated IP (no DNS rebinding) |
 
 ## Run locally
@@ -98,11 +99,7 @@ Exit codes: `0` ok, `1` collection failed or policy violation, `2` missing token
    ```bash
    gh repo create shro-2002/engineering-lab --public --source . --push
    ```
-2. **(Optional) Enable improvement PRs.** Without this secret the system still reports and lists planned PRs, but opens none.
-   - Create a fine-grained PAT at <https://github.com/settings/personal-access-tokens/new>:
-     resource owner `shro-2002`, *Only select repositories* (the repos in `config/config.toml`),
-     permissions **Contents: Read and write**, **Pull requests: Read and write**, expiry ≤ 90 days.
-   - Store it: `gh secret set MAINTENANCE_TOKEN -R shro-2002/engineering-lab`
+2. **Improvement PRs: disabled.** Do not create `MAINTENANCE_TOKEN` until the PR-generation path (`lab/improve.py`) has passed a separate security review. `config/config.toml` has `pull_requests.enabled = false`, and a test enforces it. Until then, runs only log the PRs they *would* open.
 3. **Verify before scheduling.** Run each and check the result in the Actions tab:
    ```bash
    gh workflow run daily-health -f dry_run=true            # collects, prints summary, writes nothing

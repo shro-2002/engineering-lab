@@ -67,3 +67,16 @@ def test_write_then_load_should_round_trip_with_fingerprint(tmp_path):
     loaded = load_previous(tmp_path)
     assert loaded["fingerprint"] == fingerprint(snap)
     assert load_previous(tmp_path / "missing") is None
+
+
+def test_summary_shows_distinct_advisories_when_available():
+    aliased = copy.deepcopy(REPO)
+    aliased["vulnerabilities"] = {"count": 110, "advisories": 68, "scanned_packages": 9}
+    assert "| 68 |" in render_markdown(snapshot(aliased), None)
+
+
+def test_fingerprint_includes_report_format_so_rendering_fixes_regenerate_once(monkeypatch):
+    import lab.report as report
+    before = fingerprint(snapshot())
+    monkeypatch.setattr(report, "REPORT_FORMAT", report.REPORT_FORMAT + 1)
+    assert fingerprint(snapshot()) != before
