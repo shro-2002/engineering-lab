@@ -158,3 +158,22 @@ def test_parse_junit_refuses_utf16_smuggled_dtd(tmp_path):
     path = tmp_path / "j.xml"
     path.write_bytes('<?xml version="1.0" encoding="UTF-16"?><!DOCTYPE x><testsuite tests="1"/>'.encode("utf-16"))
     assert parse_junit(path) is None
+
+
+@pytest.mark.integration
+def test_run_isolated_kills_background_children(tmp_path):
+    """A process left running in the background by monitored code must not survive the step."""
+    from lab.regression import run_isolated
+    marker = tmp_path / "survivor"
+    script = f"import subprocess, sys; subprocess.Popen([sys.executable, '-c', " \
+             f"\"import time; time.sleep(1.5); open(r'{marker}', 'w').write('alive')\"])"
+    assert run_isolated([sys.executable, "-c", script], timeout=30).returncode == 0
+    import time
+    time.sleep(2.5)
+    assert not marker.exists()
+
+
+def test_run_isolated_propagates_timeout():
+    from lab.regression import run_isolated
+    with pytest.raises(subprocess.TimeoutExpired):
+        run_isolated([sys.executable, "-c", "import time; time.sleep(30)"], timeout=0.5)

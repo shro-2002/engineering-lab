@@ -5,7 +5,9 @@ Every command runs as an argv list (never a shell) with a scrubbed environment, 
 and one overall timeout. Only aggregate counts and timings leave this module; raw output is discarded.
 """
 
+import os
 import re
+import signal
 import subprocess
 import sys
 import tempfile
@@ -128,6 +130,21 @@ def _status(counts: dict | None, exit_code: int) -> str:
     return "passed" if counts["passed"] else "no-results"
 
 
+def run_isolated(cmd: list[str], *, timeout: float, **kwargs) -> subprocess.CompletedProcess:
+    """subprocess.run in a new session; afterwards the whole process group is killed, so a daemon
+    started by monitored code cannot outlive its step and tamper with the result or upload."""
+    proc = subprocess.Popen(cmd, start_new_session=True, **kwargs)
+    try:
+        returncode = proc.wait(timeout=timeout)
+    finally:
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except (ProcessLookupError, PermissionError):
+            pass
+        proc.wait()
+    return subprocess.CompletedProcess(cmd, returncode)
+
+
 class _Budget:
     def __init__(self, seconds: int, clock):
         self._deadline, self._clock = clock() + seconds, clock
@@ -139,11 +156,14 @@ class _Budget:
         return left
 
 
-def run_regression(spec: RegressionSpec, workdir: Path, *, python: str = sys.executable, runner=subprocess.run,
+def run_regression(spec: RegressionSpec, workdir: Path, *, python: str = sys.executable, runner=None,
                    clock=time.monotonic, create_venv: bool = True) -> dict:
     result = {"repo": spec.repo, "status": "error", "tests": 0, "passed": 0, "failed": 0, "errors": 0,
               "skipped": 0, "duration_s": None, "install_duration_s": None, "commit": None}
-    git = runner(["git", "rev-parse", "HEAD"], cwd=workdir, capture_output=True, text=True, timeout=30)
+    # git runs before any monitored code, with our own subprocess.run; monitored commands use run_isolated.
+    git = (runner or subprocess.run)(["git", "rev-parse", "HEAD"], cwd=workdir, capture_output=True, text=True,
+                                     timeout=30)
+    runner = runner or run_isolated
     result["commit"] = git.stdout.strip() if git.returncode == 0 else None
     budget = _Budget(spec.timeout_s, clock)
     with tempfile.TemporaryDirectory(prefix="lab-regression-") as tmp:

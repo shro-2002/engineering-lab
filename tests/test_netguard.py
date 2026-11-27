@@ -79,3 +79,32 @@ def test_sanitize_text_neutralises_markdown_and_control_chars_and_caps_length():
     assert sanitize_text("[click](http://x) <img> `code` *b* |t|") == \
         r"\[click\](http://x) \<img\> \`code\` \*b\* \|t\|"
     assert len(sanitize_text("x" * 1000)) == 300
+
+
+def test_pinned_connection_connects_to_validated_ip_not_a_fresh_lookup(monkeypatch):
+    from lab.netguard import _PinnedHTTPSConnection
+    seen = {}
+
+    def fake_create_connection(address, timeout):
+        seen["address"] = address
+        raise ConnectionRefusedError("stop here")
+    monkeypatch.setattr(socket, "create_connection", fake_create_connection)
+    conn = _PinnedHTTPSConnection("site.example", resolver=resolver_for("93.184.215.14"), timeout=1)
+    with pytest.raises(ConnectionRefusedError):
+        conn.connect()
+    assert seen["address"] == ("93.184.215.14", 443)
+
+
+def test_pinned_connection_refuses_rebound_private_address(monkeypatch):
+    from lab.netguard import _PinnedHTTPSConnection
+    monkeypatch.setattr(socket, "create_connection", lambda *a, **k: pytest.fail("must not connect"))
+    conn = _PinnedHTTPSConnection("site.example", resolver=resolver_for("10.0.0.7"), timeout=1)
+    with pytest.raises(UnsafeURL):
+        conn.connect()
+
+
+def test_safe_opener_uses_pinned_handler():
+    from lab.netguard import _PinnedHTTPSHandler
+    open_ = safe_opener(PUBLIC)
+    handlers = open_.__closure__[0].cell_contents.handlers
+    assert any(isinstance(h, _PinnedHTTPSHandler) for h in handlers)

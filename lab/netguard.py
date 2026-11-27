@@ -1,5 +1,7 @@
 """SSRF guard for outbound probes, plus sanitising of external strings before storage."""
 
+import functools
+import http.client
 import ipaddress
 import re
 import socket
@@ -16,8 +18,10 @@ class UnsafeURL(ValueError):
     """URL rejected by the SSRF policy."""
 
 
-def validate_public_https(url: str, resolver=socket.getaddrinfo) -> None:
-    """Allow only https on port 443 to hosts whose every resolved address is globally routable."""
+def validate_public_https(url: str, resolver=socket.getaddrinfo) -> list[str]:
+    """Allow only https on port 443 to hosts whose every resolved address is globally routable.
+
+    Returns the validated addresses so the caller can connect to exactly those (no DNS rebinding)."""
     parts = urllib.parse.urlsplit(url)
     if parts.scheme != "https":
         raise UnsafeURL(f"scheme '{parts.scheme}' not allowed")
@@ -38,6 +42,30 @@ def validate_public_https(url: str, resolver=socket.getaddrinfo) -> None:
         ip = ipaddress.ip_address(address.split("%")[0])
         if not ip.is_global or ip.is_multicast:
             raise UnsafeURL(f"{parts.hostname} resolves to non-public address {ip}")
+    return sorted(addresses)
+
+
+class _PinnedHTTPSConnection(http.client.HTTPSConnection):
+    """Resolve + validate once, then connect to that exact IP; SNI and certificate use the hostname."""
+
+    def __init__(self, host, *, resolver, **kwargs):
+        super().__init__(host, **kwargs)
+        self._resolver = resolver
+
+    def connect(self):
+        address = validate_public_https(f"https://{self.host}:{self.port}/", self._resolver)[0]
+        sock = socket.create_connection((address, self.port), self.timeout)
+        self.sock = self._context.wrap_socket(sock, server_hostname=self.host)
+
+
+class _PinnedHTTPSHandler(urllib.request.HTTPSHandler):
+    def __init__(self, resolver):
+        super().__init__()
+        self._resolver = resolver
+
+    def https_open(self, req):
+        return self.do_open(functools.partial(_PinnedHTTPSConnection, resolver=self._resolver), req,
+                            context=self._context)
 
 
 class _SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
@@ -54,7 +82,7 @@ class _SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
 
 def safe_opener(resolver=socket.getaddrinfo):
     """Opener callable compatible with lab.http.request(opener=...); validates every hop."""
-    opener = urllib.request.build_opener(_SafeRedirectHandler(resolver))
+    opener = urllib.request.build_opener(_SafeRedirectHandler(resolver), _PinnedHTTPSHandler(resolver))
 
     def open_(req, timeout):
         validate_public_https(req.full_url, resolver)

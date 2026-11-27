@@ -80,7 +80,7 @@ flowchart LR
 | One observation per day | `open(path, "x")`: a second run on the same IST day cannot overwrite or duplicate it. The writer job holds a shared concurrency lock across 08:00, 18:00 and manual runs |
 | Fallback retries only when needed | `fallback.yml` reads `main` with `contents: read`. It calls monitoring only if today's observation file is absent, and passes no secrets |
 | Monitored code can't reach secrets | Regression jobs: `permissions: {}`, no secrets, `persist-credentials: false`, scrubbed env. Results are validated before use; raw output is discarded |
-| No SSRF | Probes refuse non-https, non-443, credentials in the URL, and any host resolving to loopback, private, link-local (incl. 169.254.169.254), CGNAT or reserved space, on every redirect hop |
+| No SSRF | Probes refuse non-https, non-443, credentials in the URL, and any host resolving to loopback, private, link-local (incl. 169.254.169.254), CGNAT or reserved space, on every redirect hop; connections are pinned to the validated IP (no DNS rebinding) |
 
 ## Run locally
 
@@ -128,4 +128,4 @@ Exit codes: `0` ok, `1` collection failed or policy violation, `2` missing token
 - Regression rules need history (≥3 recent and ≥7 baseline days). Until then they report `insufficient_data` instead of guessing.
 - Vulnerability scanning covers npm and PyPI lockfiles with exact pins (up to 10 manifests per repo, outside `node_modules`/`vendor`). Other ecosystems show `n/a`.
 - Severity is the label OSV/GHSA states. CVSS vectors are not scored locally, so advisories without a label count as `UNKNOWN`.
-- The SSRF check resolves DNS before urllib connects again, so a DNS-rebinding attacker controlling a monitored homepage's DNS could race it. Accepted: the homepages are my own.
+- Test metrics are self-reported by each monitored repo's own code: bounded and validated, but not authenticated (see residual risks in [ARCHITECTURE.md](docs/ARCHITECTURE.md)).
