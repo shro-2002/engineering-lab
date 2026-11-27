@@ -3,11 +3,17 @@
 import json
 import re
 import tomllib
+import urllib.parse
+from concurrent.futures import ThreadPoolExecutor
 
-from lab.http import request
+from lab.http import HttpError, request
 
 OSV_BATCH_URL = "https://api.osv.dev/v1/querybatch"
 OSV_BATCH_LIMIT = 1000
+OSV_VULN_URL = "https://api.osv.dev/v1/vulns/{}"
+MAX_DETAIL_WORKERS = 8
+SEVERITY_RANK = {"UNKNOWN": 0, "LOW": 1, "MEDIUM": 2, "HIGH": 3, "CRITICAL": 4}
+SEVERITY_ALIASES = {"MODERATE": "MEDIUM"}
 PINNED_REQUIREMENT = re.compile(r"^\s*([A-Za-z0-9._-]+)(?:\[[^\]]*\])?\s*==\s*([A-Za-z0-9._+!-]+)")
 
 # Manifest file name -> (ecosystem, parser name). Only files that pin exact versions are scanned;
@@ -63,3 +69,54 @@ def query_osv(packages: list[tuple[str, str, str]], *, http=request) -> dict[tup
             if ids:
                 vulnerable[pkg] = ids
     return vulnerable
+
+
+def severity_of(detail: dict | None) -> str:
+    """Highest severity label OSV/GHSA metadata states for an advisory; UNKNOWN when none is stated."""
+    if not detail:
+        return "UNKNOWN"
+    labels = [(detail.get("database_specific") or {}).get("severity")]
+    for affected in detail.get("affected") or []:
+        labels.append((affected.get("database_specific") or {}).get("severity"))
+        labels.append((affected.get("ecosystem_specific") or {}).get("severity"))
+    best = "UNKNOWN"
+    for label in filter(None, labels):
+        norm = SEVERITY_ALIASES.get(str(label).upper(), str(label).upper())
+        if SEVERITY_RANK.get(norm, 0) > SEVERITY_RANK[best]:
+            best = norm
+    return best
+
+
+def fetch_details(ids: set[str], *, http=request) -> dict[str, dict | None]:
+    """Fetch advisory records concurrently. A failed lookup maps to None (recorded, never guessed)."""
+    def one(vuln_id):
+        try:
+            resp = http("GET", OSV_VULN_URL.format(urllib.parse.quote(vuln_id)))
+        except HttpError:
+            return vuln_id, None
+        return vuln_id, resp.json() if resp.status == 200 else None
+    with ThreadPoolExecutor(MAX_DETAIL_WORKERS) as pool:
+        return dict(pool.map(one, sorted(ids)))
+
+
+def summarize_severity(vulnerable: dict, details: dict) -> dict:
+    """Collapse alias IDs (e.g. PYSEC + GHSA for one flaw) into advisories and count them by severity."""
+    ids = sorted({i for found in vulnerable.values() for i in found})
+    parent = {i: i for i in ids}
+
+    def root(i):
+        while parent[i] != i:
+            i = parent[i]
+        return i
+    for i in ids:
+        for alias in (details.get(i) or {}).get("aliases") or []:
+            if alias in parent:
+                parent[root(alias)] = root(i)
+    groups: dict[str, list[str]] = {}
+    for i in ids:
+        groups.setdefault(root(i), []).append(i)
+    by_severity = {label: 0 for label in ("CRITICAL", "HIGH", "MEDIUM", "LOW", "UNKNOWN")}
+    for members in groups.values():
+        by_severity[max((severity_of(details.get(m)) for m in members), key=SEVERITY_RANK.get)] += 1
+    return {"advisories": len(groups), "by_severity": by_severity,
+            "severity_lookup_failures": sum(1 for i in ids if details.get(i) is None)}

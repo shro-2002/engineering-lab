@@ -26,6 +26,40 @@ repos = [
 # Optional deployment URL overrides (repo -> https URL). Default: repo homepage, then GitHub Pages.
 [deployments]
 
+# Regression tests: explicit allowlist. Commands come only from the fixed recipes in lab/regression.py
+# ("requirements" -> pip install -r FILE [-c CONSTRAINTS]; "pyproject-group" -> pip install -e . --group G).
+# Each job runs with permissions: {}, no secrets, scrubbed env, and a timeout.
+[[regression]]
+repo = "acceptguard"
+install = "pyproject-group"
+group = "dev"
+
+[[regression]]
+repo = "action-graph-ai"
+install = "requirements"
+requirements = "requirements.txt"
+
+[[regression]]
+repo = "disputedesk"
+install = "requirements"
+requirements = "requirements.txt"
+constraints = "constraints.txt"
+
+[[regression]]
+repo = "halflife"
+install = "pyproject-group"
+group = "dev"
+
+[[regression]]
+repo = "proofpath-ai"
+install = "requirements"
+requirements = "requirements.txt"
+
+[[regression]]
+repo = "vibespec"
+install = "requirements"
+requirements = "requirements-dev.txt"
+
 [pull_requests]
 # PRs are opened only when this is true AND the MAINTENANCE_TOKEN secret exists.
 enabled = true

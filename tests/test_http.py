@@ -75,3 +75,11 @@ def test_should_send_json_body_with_content_type():
         return FakeResp()
     request("POST", "https://x", data={"a": 1}, opener=opener)
     assert seen == {"body": b'{"a": 1}', "ctype": "application/json"}
+
+
+def test_should_cap_response_body_when_max_bytes_given():
+    class Endless(FakeResp):
+        def read(self, n=-1):
+            return b"x" * (n if n and n > 0 else 10_000_000)
+    resp = request("GET", "https://x", opener=scripted_opener(Endless()), max_bytes=1000)
+    assert len(resp.body) == 1000

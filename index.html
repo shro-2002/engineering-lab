@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>engineering-lab · portfolio health</title>
+  <link rel="stylesheet" href="dashboard/style.css">
+  <script src="dashboard/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#repos">Skip to repository table</a>
+  <header class="masthead">
+    <p class="eyebrow">engineering-lab · measured daily at 08:00 IST</p>
+    <h1>Portfolio health</h1>
+    <p class="lede" id="meta">Loading measurements…</p>
+  </header>
+  <main>
+    <section aria-labelledby="regressions-h" class="panel">
+      <h2 id="regressions-h">Active regressions</h2>
+      <ul id="regressions" class="regressions" aria-live="polite"></ul>
+    </section>
+    <section aria-labelledby="repos-h" class="panel">
+      <h2 id="repos-h">Repositories</h2>
+      <p class="hint">Select a repository to see its history. "No data" means not measured or not applicable, never assumed healthy.</p>
+      <div class="table-wrap">
+        <table id="repos">
+          <thead>
+            <tr>
+              <th scope="col">Repository</th>
+              <th scope="col">CI</th>
+              <th scope="col" class="num">Availability 7d / 30d / 90d</th>
+              <th scope="col" class="num">Latency p50 7d</th>
+              <th scope="col">Advisories by severity</th>
+              <th scope="col" class="num">Tests (latest)</th>
+              <th scope="col" class="num">Community</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="detail-h" class="panel" id="detail">
+      <h2 id="detail-h">History</h2>
+      <p class="hint" id="detail-note"></p>
+      <div class="charts" id="charts"></div>
+    </section>
+  </main>
+  <footer>
+    <p>Static page on GitHub Pages. Data: <a href="analytics/trends.json">analytics/trends.json</a>,
+      <a href="observations/latest.json">observations/latest.json</a>. Source:
+      <a href="https://github.com/shro-2002/engineering-lab">shro-2002/engineering-lab</a>.
+      No trackers, no external scripts, no LLM.</p>
+  </footer>
+  <div id="tooltip" class="tooltip" role="status" hidden></div>
+</body>
+</html>

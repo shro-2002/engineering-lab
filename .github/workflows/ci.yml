@@ -3,7 +3,7 @@ name: ci
 on:
   push:
     branches: [main]
-    paths-ignore: ["reports/**"]
+    paths-ignore: ["reports/**", "observations/**", "analytics/**"]
   pull_request:
 
 permissions:

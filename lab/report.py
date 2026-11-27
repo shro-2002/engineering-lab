@@ -5,7 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 
-VOLATILE_REPO_FIELDS = (("health", "days_since_push"), ("deployment", "latency_ms"))
+VOLATILE_REPO_FIELDS = (("health", "days_since_push"), ("deployment", "latency_ms"), ("deployment", "samples"))
 TRACKED_FIELDS = (
     ("ci", "conclusion"), ("vulnerabilities", "count"), ("deployment", "ok"), ("coverage", "percent"),
     ("health", "has_tests"), ("health", "license"), ("health", "open_issues"), ("health", "open_prs"),
@@ -69,6 +69,8 @@ def _cell_deploy(r):
     d = r.get("deployment") or {}
     if not d.get("url"):
         return "–"
+    if d.get("ok") is None:
+        return "not measured"
     return f"up {d['latency_ms']}ms" if d["ok"] else f"DOWN ({d['status']})"
 
 

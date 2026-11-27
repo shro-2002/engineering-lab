@@ -49,7 +49,7 @@ def _is_rate_limited(status, headers):
 
 
 def request(method, url, *, headers=None, data=None, timeout=DEFAULT_TIMEOUT_S, retries=DEFAULT_RETRIES,
-            opener=urllib.request.urlopen, sleep=time.sleep):
+            opener=urllib.request.urlopen, sleep=time.sleep, max_bytes=None):
     """Perform an HTTP request. Returns Response for any non-retryable status (caller inspects it).
 
     Retries network errors, 429, 5xx and primary rate-limit 403s with exponential backoff.
@@ -64,7 +64,8 @@ def request(method, url, *, headers=None, data=None, timeout=DEFAULT_TIMEOUT_S, 
         req = urllib.request.Request(url, data=body, headers=merged, method=method)
         try:
             with opener(req, timeout=timeout) as resp:
-                return Response(resp.status, resp.read(), {k.lower(): v for k, v in resp.headers.items()})
+                payload = resp.read(max_bytes) if max_bytes else resp.read()
+                return Response(resp.status, payload, {k.lower(): v for k, v in resp.headers.items()})
         except urllib.error.HTTPError as err:
             resp_headers = {k.lower(): v for k, v in (err.headers or {}).items()}
             if err.code not in RETRY_STATUSES and not _is_rate_limited(err.code, resp_headers):

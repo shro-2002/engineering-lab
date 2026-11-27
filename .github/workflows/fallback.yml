@@ -1,0 +1,62 @@
+name: fallback
+
+# 18:00 IST safety net: if today's (IST) observation is not on main, run monitoring once more.
+# If it is present, this workflow does nothing and creates no activity.
+on:
+  schedule:
+    - cron: "30 12 * * *" # 12:30 UTC = 18:00 IST
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      needed: ${{ steps.check.outputs.needed }}
+      date: ${{ steps.check.outputs.date }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Is today's observation recorded?
+        id: check
+        run: python -m lab check-today
+
+  retry:
+    needs: check
+    if: ${{ needs.check.outputs.needed == 'true' }}
+    # Same scopes daily-health already uses; this is a ceiling for the called jobs, not a grant.
+    # Secrets are not inherited, so the retry never opens improvement PRs.
+    permissions:
+      contents: write
+      issues: write
+    uses: ./.github/workflows/daily-health.yml
+    with:
+      trigger: fallback
+
+  # The fallback is the safety net, so its own failure must not be silent.
+  notify-failure:
+    needs: [check]
+    if: ${{ failure() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Open or update failure issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          WORKFLOW_LABEL: fallback check
+        run: scripts/notify-failure.sh

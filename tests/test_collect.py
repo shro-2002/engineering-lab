@@ -9,6 +9,18 @@ from lab.http import HttpError
 from tests.fakes import FakeGitHub, FakeHttp, json_response
 
 NOW = datetime(2026, 11, 27, tzinfo=timezone.utc)
+PUBLIC_IP = "93.184.215.14"
+
+
+def public_resolver(host, port, **kwargs):
+    return [(2, 1, 6, "", (PUBLIC_IP, port))]
+
+
+def no_sleep(seconds):
+    return None
+
+
+PROBE = {"resolver": public_resolver, "sleep": no_sleep}
 BASE = "/repos/shro-2002/demo"
 META = {"full_name": "shro-2002/demo", "name": "demo", "owner": {"login": "shro-2002", "type": "User"},
         "private": False, "visibility": "public", "fork": False, "default_branch": "main",
@@ -42,7 +54,7 @@ def http():
 
 
 def test_should_collect_all_sections_from_observed_data():
-    r = collect_repo(github(), "shro-2002", "demo", now=NOW, http=http())
+    r = collect_repo(github(), "shro-2002", "demo", now=NOW, **PROBE, http=http())
     assert r["errors"] == []
     assert r["health"]["open_prs"] == 1 and r["health"]["open_issues"] == 2
     assert r["health"]["has_tests"] and not r["health"]["has_dependabot"]
@@ -57,26 +69,26 @@ def test_should_collect_all_sections_from_observed_data():
 def test_should_abort_on_out_of_scope_repo():
     gh = github(**{BASE: {**META, "fork": True}})
     with pytest.raises(ScopeError):
-        collect_repo(gh, "shro-2002", "demo", now=NOW, http=http())
+        collect_repo(gh, "shro-2002", "demo", now=NOW, **PROBE, http=http())
 
 
 def test_should_record_errors_instead_of_failing_whole_repo():
     gh = github()
     gh.errors[f"{BASE}/community/profile"] = 500
-    r = collect_repo(gh, "shro-2002", "demo", now=NOW, http=http())
+    r = collect_repo(gh, "shro-2002", "demo", now=NOW, **PROBE, http=http())
     assert r["health"] is None
     assert r["errors"][0].startswith("health:")
     assert r["ci"]["conclusion"] == "failure"
 
 
 def test_should_report_missing_repo_as_error():
-    r = collect_repo(FakeGitHub(), "shro-2002", "gone", now=NOW, http=http())
+    r = collect_repo(FakeGitHub(), "shro-2002", "gone", now=NOW, **PROBE, http=http())
     assert r == {"repo": "gone", "errors": ["repository not found or not visible"]}
 
 
 def test_should_skip_ci_lookup_without_workflows():
     gh = github(**{f"{BASE}/git/trees/main": {"tree": []}})
-    r = collect_repo(gh, "shro-2002", "demo", now=NOW, http=http())
+    r = collect_repo(gh, "shro-2002", "demo", now=NOW, **PROBE, http=http())
     assert r["ci"]["has_workflows"] is False and r["vulnerabilities"]["scanned_packages"] == 0
 
 
@@ -95,11 +107,11 @@ def test_should_resolve_deployment_url(meta, override, expected):
 def test_should_mark_deployment_down_on_network_failure():
     def failing(*a, **k):
         raise HttpError("down", url="https://x", status=503)
-    assert check_deployment("https://x", http=failing)["ok"] is False
+    assert check_deployment("https://x", **PROBE, http=failing)["ok"] is False
 
 
 def test_should_mark_deployment_down_on_server_error_status():
-    result = check_deployment("https://x", http=lambda *a, **k: json_response({}, 404))
+    result = check_deployment("https://x", **PROBE, http=lambda *a, **k: json_response({}, 404))
     assert result["ok"] is False and result["status"] == 404
 
 
@@ -113,5 +125,41 @@ def test_should_record_malformed_deployment_url_as_error():
         if url.startswith("https://bad"):
             raise ValueError("URL can't contain control characters")
         return http()(method, url, **kw)
-    r = collect_repo(gh, "shro-2002", "demo", now=NOW, http=broken)
+    r = collect_repo(gh, "shro-2002", "demo", now=NOW, **PROBE, http=broken)
     assert r["deployment"] is None and r["errors"][0].startswith("deployment:")
+
+
+def test_deployment_majority_and_all_samples_recorded():
+    responses = iter([json_response({}, 200), json_response({}, 503), json_response({}, 200)])
+    ticks = iter(range(0, 100, 1))
+    r = check_deployment("https://x", http=lambda *a, **k: next(responses), clock=lambda: next(ticks) / 10,
+                         **PROBE)
+    assert r["ok"] is True and r["status"] == 200 and len(r["samples"]) == 3
+    assert [s["ok"] for s in r["samples"]] == [True, False, True]
+
+
+def test_deployment_to_private_address_is_blocked_not_probed():
+    calls = []
+    r = check_deployment("https://internal.example", http=lambda *a, **k: calls.append(a),
+                         resolver=lambda h, p, **k: [(2, 1, 6, "", ("169.254.169.254", p))], sleep=no_sleep)
+    assert r["ok"] is None and r["error"].startswith("blocked") and calls == []
+
+
+def test_vulnerability_severity_is_collected():
+    routes = http().routes
+    routes[("GET", "https://api.osv.dev/v1/vulns/")] = json_response(
+        {"aliases": [], "database_specific": {"severity": "CRITICAL"}})
+    from tests.fakes import FakeHttp
+    r = collect_repo(github(), "shro-2002", "demo", now=NOW, **PROBE, http=FakeHttp(routes))
+    assert r["vulnerabilities"]["advisories"] == 1
+    assert r["vulnerabilities"]["by_severity"]["CRITICAL"] == 1
+
+
+def test_blocked_redirect_is_a_failed_sample_not_a_lost_section():
+    from lab.netguard import UnsafeURL
+
+    def redirecting(*a, **k):
+        raise UnsafeURL("example resolves to non-public address 10.0.0.1")
+    r = check_deployment("https://x", http=redirecting, **PROBE)
+    assert r["ok"] is False and len(r["samples"]) == 3
+    assert r["samples"][0]["error"].startswith("blocked redirect")

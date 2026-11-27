@@ -8,6 +8,7 @@ dependencies = []  # runtime is Python stdlib only
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "--cov=lab --cov-report=term-missing --cov-fail-under=85"
+markers = ["integration: crosses module or process boundaries (real subprocess, multi-day pipeline)"]
 
 [tool.coverage.run]
 branch = true

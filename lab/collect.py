@@ -1,6 +1,8 @@
 """Collect observed health metrics for one repository. Read-only; never writes anywhere."""
 
 import re
+import socket
+import statistics
 import time
 import urllib.parse
 from datetime import datetime
@@ -8,10 +10,14 @@ from datetime import datetime
 from lab.github import GitHubError
 from lab.guard import assert_in_scope
 from lab.http import HttpError, request
-from lab.vulns import MANIFESTS, parse_manifest, query_osv
+from lab.netguard import UnsafeURL, safe_opener, sanitize_text, validate_public_https
+from lab.vulns import MANIFESTS, fetch_details, parse_manifest, query_osv, summarize_severity
 
 MAX_MANIFESTS_PER_REPO = 10
 DEPLOY_TIMEOUT_S = 15
+DEPLOY_SAMPLES = 3
+MAX_PROBE_BYTES = 1_000_000  # a slow-drip endless body cannot stall the job
+SAMPLE_GAP_S = 2.0
 SKIP_DIRS = re.compile(r"(^|/)(node_modules|vendor|\.venv|venv|dist|build)/")
 TEST_PATH = re.compile(
     r"(^|/)(tests?|__tests__|spec)/|(^|/)test_[^/]+\.py$|_test\.(py|go)$|\.(test|spec)\.[jt]sx?$")
@@ -23,7 +29,7 @@ def _section(errors: list, label: str, fn, default=None):
     try:
         return fn()
     except (GitHubError, HttpError, RuntimeError, ValueError, KeyError) as err:
-        errors.append(f"{label}: {err}")
+        errors.append(sanitize_text(f"{label}: {err}"))
         return default
 
 
@@ -68,7 +74,10 @@ def _vulnerabilities(gh, base: str, branch: str, paths: list[str], http) -> dict
             filename = path.rsplit("/", 1)[-1]
             packages |= {(MANIFESTS[filename], n, v) for n, v in parse_manifest(filename, raw.decode())}
     vulnerable = query_osv(sorted(packages), http=http) if packages else {}
+    all_ids = {i for ids in vulnerable.values() for i in ids}
+    details = fetch_details(all_ids, http=http) if all_ids else {}
     return {
+        **summarize_severity(vulnerable, details),
         "manifests": manifests,
         "ecosystems": sorted({eco for eco, _, _ in packages}),
         "scanned_packages": len(packages),
@@ -94,20 +103,44 @@ def deployment_url(meta: dict, override: str | None) -> str | None:
     return url if url and url.startswith("https://") else None
 
 
-def check_deployment(url: str | None, http=request, clock=time.monotonic) -> dict:
-    if not url:
-        return {"url": None, "ok": None, "status": None, "latency_ms": None, "error": None}
+def _probe(url: str, http, clock, opener) -> dict:
     start = clock()
     try:
-        resp = http("GET", url, timeout=DEPLOY_TIMEOUT_S, retries=1)
+        resp = http("GET", url, timeout=DEPLOY_TIMEOUT_S, retries=0, opener=opener, max_bytes=MAX_PROBE_BYTES)
     except HttpError as err:
-        return {"url": url, "ok": False, "status": err.status, "latency_ms": None, "error": str(err)}
+        return {"ok": False, "status": err.status, "latency_ms": None, "error": sanitize_text(err)}
+    except UnsafeURL as err:  # a redirect hop failed the SSRF policy: one failed sample, not a lost section
+        return {"ok": False, "status": None, "latency_ms": None, "error": sanitize_text(f"blocked redirect: {err}")}
     latency = round((clock() - start) * 1000)
-    return {"url": url, "ok": 200 <= resp.status < 400, "status": resp.status, "latency_ms": latency, "error": None}
+    return {"ok": 200 <= resp.status < 400, "status": resp.status, "latency_ms": latency, "error": None}
+
+
+def check_deployment(url: str | None, http=request, clock=time.monotonic, *, sleep=time.sleep,
+                     resolver=socket.getaddrinfo, samples: int = DEPLOY_SAMPLES) -> dict:
+    """Probe a deployment several times. ok = majority of samples healthy; every sample is kept."""
+    result = {"url": url, "ok": None, "status": None, "latency_ms": None, "error": None, "samples": []}
+    if not url:
+        return result
+    try:
+        validate_public_https(url, resolver)
+    except UnsafeURL as err:
+        return {**result, "error": sanitize_text(f"blocked: {err}")}
+    opener = safe_opener(resolver)
+    probes = []
+    for index in range(samples):
+        if index:
+            sleep(SAMPLE_GAP_S)
+        probes.append(_probe(url, http, clock, opener))
+    healthy = [p for p in probes if p["ok"]]
+    representative = healthy[-1] if len(healthy) * 2 > len(probes) else next(p for p in probes if not p["ok"])
+    latencies = [p["latency_ms"] for p in healthy]
+    return {**result, "ok": representative["ok"], "status": representative["status"],
+            "latency_ms": round(statistics.median(latencies)) if latencies else None,
+            "error": representative["error"], "samples": probes}
 
 
 def collect_repo(gh, owner: str, name: str, *, now: datetime, deploy_override: str | None = None,
-                 http=request) -> dict:
+                 http=request, resolver=socket.getaddrinfo, sleep=time.sleep) -> dict:
     """Collect one repo. ScopeError propagates (fatal); other failures land in 'errors'."""
     base = f"/repos/{owner}/{name}"
     meta = gh.get(base)
@@ -134,6 +167,7 @@ def collect_repo(gh, owner: str, name: str, *, now: datetime, deploy_override: s
         "vulnerabilities": _section(errors, "vulnerabilities",
                                     lambda: _vulnerabilities(gh, base, branch, paths, http)),
         "deployment": _section(errors, "deployment",
-                               lambda: check_deployment(deployment_url(meta, deploy_override), http=http)),
+                               lambda: check_deployment(deployment_url(meta, deploy_override), http=http,
+                                                        sleep=sleep, resolver=resolver)),
         "errors": errors,
     }
