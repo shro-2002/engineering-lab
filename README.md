@@ -96,12 +96,7 @@ Exit codes: `0` ok, `1` collection failed or policy violation, `2` missing token
    gh workflow run daily-health                            # unchanged: must NOT commit
    gh workflow run daily-health -f simulate_failure=true   # must open an automation-failure issue
    ```
-4. **Enable the schedule** by adding to `on:` in `.github/workflows/daily-health.yml`:
-   ```yaml
-   schedule:
-     - cron: "30 2 * * *" # 08:00 IST
-   ```
-   GitHub may start scheduled runs several minutes late under load; scheduled workflows are paused after 60 days without repository activity (report commits count as activity).
+4. **Schedule.** `.github/workflows/daily-health.yml` runs on `cron: "30 2 * * *"` (08:00 IST). It was enabled only after the four checks above passed on 2026-11-27. GitHub may start scheduled runs several minutes late under load, and pauses scheduled workflows after 60 days without repository activity (report commits count as activity). To pause: `gh workflow disable daily-health`.
 
 ## Configuration
 

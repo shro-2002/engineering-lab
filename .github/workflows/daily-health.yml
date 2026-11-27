@@ -1,7 +1,8 @@
 name: daily-health
 
 on:
-  # SCHEDULE_PLACEHOLDER: the daily trigger is added only after manual end-to-end verification.
+  schedule:
+    - cron: "30 2 * * *" # 02:30 UTC = 08:00 IST (UTC+5:30)
   workflow_dispatch:
     inputs:
       dry_run:
