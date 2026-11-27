@@ -386,8 +386,8 @@
       "title": "Tests exist but no published coverage"
     }
   ],
-  "fingerprint": "7e987c74eba1c2ab8324c8009219f268d36d3fe7a7c623498ee91946a74ca8b8",
-  "generated_at": "2026-11-27T16:20:33+00:00",
+  "fingerprint": "5f3b166dc5884f65201de69875ec78633cae376baee336d37fc989297f53a239",
+  "generated_at": "2026-11-27T16:52:40+00:00",
   "repos": [
     {
       "archived": false,
@@ -406,6 +406,7 @@
         "error": null,
         "latency_ms": null,
         "ok": null,
+        "samples": [],
         "status": null,
         "url": null
       },
@@ -426,6 +427,14 @@
       "repo": "acceptguard",
       "url": "https://github.com/shro-2002/acceptguard",
       "vulnerabilities": {
+        "advisories": 0,
+        "by_severity": {
+          "CRITICAL": 0,
+          "HIGH": 0,
+          "LOW": 0,
+          "MEDIUM": 0,
+          "UNKNOWN": 0
+        },
         "count": 0,
         "ecosystems": [
           "PyPI"
@@ -434,6 +443,7 @@
           "uv.lock"
         ],
         "scanned_packages": 47,
+        "severity_lookup_failures": 0,
         "vulnerable": []
       }
     },
@@ -454,6 +464,7 @@
         "error": null,
         "latency_ms": null,
         "ok": null,
+        "samples": [],
         "status": null,
         "url": null
       },
@@ -474,6 +485,14 @@
       "repo": "action-graph-ai",
       "url": "https://github.com/shro-2002/action-graph-ai",
       "vulnerabilities": {
+        "advisories": 0,
+        "by_severity": {
+          "CRITICAL": 0,
+          "HIGH": 0,
+          "LOW": 0,
+          "MEDIUM": 0,
+          "UNKNOWN": 0
+        },
         "count": 0,
         "ecosystems": [
           "PyPI"
@@ -482,6 +501,7 @@
           "requirements.txt"
         ],
         "scanned_packages": 8,
+        "severity_lookup_failures": 0,
         "vulnerable": []
       }
     },
@@ -500,8 +520,28 @@
       "default_branch": "main",
       "deployment": {
         "error": null,
-        "latency_ms": 323,
+        "latency_ms": 383,
         "ok": true,
+        "samples": [
+          {
+            "error": null,
+            "latency_ms": 400,
+            "ok": true,
+            "status": 200
+          },
+          {
+            "error": null,
+            "latency_ms": 360,
+            "ok": true,
+            "status": 200
+          },
+          {
+            "error": null,
+            "latency_ms": 383,
+            "ok": true,
+            "status": 200
+          }
+        ],
         "status": 200,
         "url": "https://agentdoor.shop"
       },
@@ -522,6 +562,14 @@
       "repo": "agentdoor",
       "url": "https://github.com/shro-2002/agentdoor",
       "vulnerabilities": {
+        "advisories": 0,
+        "by_severity": {
+          "CRITICAL": 0,
+          "HIGH": 0,
+          "LOW": 0,
+          "MEDIUM": 0,
+          "UNKNOWN": 0
+        },
         "count": 0,
         "ecosystems": [
           "npm"
@@ -531,6 +579,7 @@
           "spike/package-lock.json"
         ],
         "scanned_packages": 255,
+        "severity_lookup_failures": 0,
         "vulnerable": []
       }
     },
@@ -551,6 +600,7 @@
         "error": null,
         "latency_ms": null,
         "ok": null,
+        "samples": [],
         "status": null,
         "url": null
       },
@@ -571,6 +621,14 @@
       "repo": "amanshift",
       "url": "https://github.com/shro-2002/amanshift",
       "vulnerabilities": {
+        "advisories": 2,
+        "by_severity": {
+          "CRITICAL": 0,
+          "HIGH": 0,
+          "LOW": 0,
+          "MEDIUM": 2,
+          "UNKNOWN": 0
+        },
         "count": 2,
         "ecosystems": [
           "PyPI",
@@ -581,6 +639,7 @@
           "web/package-lock.json"
         ],
         "scanned_packages": 546,
+        "severity_lookup_failures": 0,
         "vulnerable": [
           {
             "ecosystem": "npm",
@@ -618,6 +677,7 @@
         "error": null,
         "latency_ms": null,
         "ok": null,
+        "samples": [],
         "status": null,
         "url": null
       },
@@ -638,6 +698,14 @@
       "repo": "auditglimmer",
       "url": "https://github.com/shro-2002/auditglimmer",
       "vulnerabilities": {
+        "advisories": 8,
+        "by_severity": {
+          "CRITICAL": 0,
+          "HIGH": 0,
+          "LOW": 0,
+          "MEDIUM": 8,
+          "UNKNOWN": 0
+        },
         "count": 8,
         "ecosystems": [
           "PyPI",
@@ -649,6 +717,7 @@
           "frontend/package-lock.json"
         ],
         "scanned_packages": 504,
+        "severity_lookup_failures": 0,
         "vulnerable": [
           {
             "ecosystem": "npm",
@@ -692,6 +761,7 @@
         "error": null,
         "latency_ms": null,
         "ok": null,
+        "samples": [],
         "status": null,
         "url": null
       },
@@ -712,6 +782,14 @@
       "repo": "countersign",
       "url": "https://github.com/shro-2002/countersign",
       "vulnerabilities": {
+        "advisories": 9,
+        "by_severity": {
+          "CRITICAL": 1,
+          "HIGH": 3,
+          "LOW": 0,
+          "MEDIUM": 5,
+          "UNKNOWN": 0
+        },
         "count": 9,
         "ecosystems": [
           "PyPI",
@@ -722,6 +800,7 @@
           "web/package-lock.json"
         ],
         "scanned_packages": 65,
+        "severity_lookup_failures": 0,
         "vulnerable": [
           {
             "ecosystem": "npm",
@@ -766,6 +845,7 @@
         "error": null,
         "latency_ms": null,
         "ok": null,
+        "samples": [],
         "status": null,
         "url": null
       },
@@ -786,6 +866,14 @@
       "repo": "disputedesk",
       "url": "https://github.com/shro-2002/disputedesk",
       "vulnerabilities": {
+        "advisories": 0,
+        "by_severity": {
+          "CRITICAL": 0,
+          "HIGH": 0,
+          "LOW": 0,
+          "MEDIUM": 0,
+          "UNKNOWN": 0
+        },
         "count": 0,
         "ecosystems": [
           "PyPI"
@@ -794,6 +882,7 @@
           "requirements.txt"
         ],
         "scanned_packages": 6,
+        "severity_lookup_failures": 0,
         "vulnerable": []
       }
     },
@@ -814,6 +903,7 @@
         "error": null,
         "latency_ms": null,
         "ok": null,
+        "samples": [],
         "status": null,
         "url": null
       },
@@ -834,10 +924,19 @@
       "repo": "driftlint",
       "url": "https://github.com/shro-2002/driftlint",
       "vulnerabilities": {
+        "advisories": 0,
+        "by_severity": {
+          "CRITICAL": 0,
+          "HIGH": 0,
+          "LOW": 0,
+          "MEDIUM": 0,
+          "UNKNOWN": 0
+        },
         "count": 0,
         "ecosystems": [],
         "manifests": [],
         "scanned_packages": 0,
+        "severity_lookup_failures": 0,
         "vulnerable": []
       }
     },
@@ -858,6 +957,7 @@
         "error": null,
         "latency_ms": null,
         "ok": null,
+        "samples": [],
         "status": null,
         "url": null
       },
@@ -878,6 +978,14 @@
       "repo": "halflife",
       "url": "https://github.com/shro-2002/halflife",
       "vulnerabilities": {
+        "advisories": 7,
+        "by_severity": {
+          "CRITICAL": 0,
+          "HIGH": 2,
+          "LOW": 1,
+          "MEDIUM": 4,
+          "UNKNOWN": 0
+        },
         "count": 14,
         "ecosystems": [
           "PyPI"
@@ -886,6 +994,7 @@
           "uv.lock"
         ],
         "scanned_packages": 60,
+        "severity_lookup_failures": 0,
         "vulnerable": [
           {
             "ecosystem": "PyPI",
@@ -942,6 +1051,7 @@
         "error": null,
         "latency_ms": null,
         "ok": null,
+        "samples": [],
         "status": null,
         "url": null
       },
@@ -962,10 +1072,19 @@
       "repo": "KinSync",
       "url": "https://github.com/shro-2002/KinSync",
       "vulnerabilities": {
+        "advisories": 0,
+        "by_severity": {
+          "CRITICAL": 0,
+          "HIGH": 0,
+          "LOW": 0,
+          "MEDIUM": 0,
+          "UNKNOWN": 0
+        },
         "count": 0,
         "ecosystems": [],
         "manifests": [],
         "scanned_packages": 0,
+        "severity_lookup_failures": 0,
         "vulnerable": []
       }
     },
@@ -984,8 +1103,28 @@
       "default_branch": "main",
       "deployment": {
         "error": null,
-        "latency_ms": 143,
+        "latency_ms": 17,
         "ok": true,
+        "samples": [
+          {
+            "error": null,
+            "latency_ms": 52,
+            "ok": true,
+            "status": 200
+          },
+          {
+            "error": null,
+            "latency_ms": 17,
+            "ok": true,
+            "status": 200
+          },
+          {
+            "error": null,
+            "latency_ms": 12,
+            "ok": true,
+            "status": 200
+          }
+        ],
         "status": 200,
         "url": "https://shro-2002.github.io/metric-mirage/"
       },
@@ -1006,6 +1145,14 @@
       "repo": "metric-mirage",
       "url": "https://github.com/shro-2002/metric-mirage",
       "vulnerabilities": {
+        "advisories": 0,
+        "by_severity": {
+          "CRITICAL": 0,
+          "HIGH": 0,
+          "LOW": 0,
+          "MEDIUM": 0,
+          "UNKNOWN": 0
+        },
         "count": 0,
         "ecosystems": [
           "npm"
@@ -1014,6 +1161,7 @@
           "package-lock.json"
         ],
         "scanned_packages": 158,
+        "severity_lookup_failures": 0,
         "vulnerable": []
       }
     },
@@ -1034,6 +1182,7 @@
         "error": null,
         "latency_ms": null,
         "ok": null,
+        "samples": [],
         "status": null,
         "url": null
       },
@@ -1054,6 +1203,14 @@
       "repo": "payops-sentinel",
       "url": "https://github.com/shro-2002/payops-sentinel",
       "vulnerabilities": {
+        "advisories": 5,
+        "by_severity": {
+          "CRITICAL": 0,
+          "HIGH": 2,
+          "LOW": 0,
+          "MEDIUM": 3,
+          "UNKNOWN": 0
+        },
         "count": 5,
         "ecosystems": [
           "PyPI",
@@ -1064,6 +1221,7 @@
           "frontend/package-lock.json"
         ],
         "scanned_packages": 430,
+        "severity_lookup_failures": 0,
         "vulnerable": [
           {
             "ecosystem": "npm",
@@ -1104,6 +1262,7 @@
         "error": null,
         "latency_ms": null,
         "ok": null,
+        "samples": [],
         "status": null,
         "url": null
       },
@@ -1124,6 +1283,14 @@
       "repo": "proofpath-ai",
       "url": "https://github.com/shro-2002/proofpath-ai",
       "vulnerabilities": {
+        "advisories": 0,
+        "by_severity": {
+          "CRITICAL": 0,
+          "HIGH": 0,
+          "LOW": 0,
+          "MEDIUM": 0,
+          "UNKNOWN": 0
+        },
         "count": 0,
         "ecosystems": [
           "PyPI"
@@ -1132,6 +1299,7 @@
           "requirements.txt"
         ],
         "scanned_packages": 7,
+        "severity_lookup_failures": 0,
         "vulnerable": []
       }
     },
@@ -1152,6 +1320,7 @@
         "error": null,
         "latency_ms": null,
         "ok": null,
+        "samples": [],
         "status": null,
         "url": null
       },
@@ -1172,6 +1341,14 @@
       "repo": "rewardshield",
       "url": "https://github.com/shro-2002/rewardshield",
       "vulnerabilities": {
+        "advisories": 68,
+        "by_severity": {
+          "CRITICAL": 7,
+          "HIGH": 39,
+          "LOW": 2,
+          "MEDIUM": 20,
+          "UNKNOWN": 0
+        },
         "count": 110,
         "ecosystems": [
           "PyPI"
@@ -1180,6 +1357,7 @@
           "uv.lock"
         ],
         "scanned_packages": 286,
+        "severity_lookup_failures": 0,
         "vulnerable": [
           {
             "ecosystem": "PyPI",
@@ -1346,6 +1524,7 @@
         "error": null,
         "latency_ms": null,
         "ok": null,
+        "samples": [],
         "status": null,
         "url": null
       },
@@ -1366,6 +1545,14 @@
       "repo": "rsna-knee-abnormality-detection",
       "url": "https://github.com/shro-2002/rsna-knee-abnormality-detection",
       "vulnerabilities": {
+        "advisories": 43,
+        "by_severity": {
+          "CRITICAL": 5,
+          "HIGH": 24,
+          "LOW": 0,
+          "MEDIUM": 14,
+          "UNKNOWN": 0
+        },
         "count": 62,
         "ecosystems": [
           "PyPI"
@@ -1374,6 +1561,7 @@
           "requirements.txt"
         ],
         "scanned_packages": 9,
+        "severity_lookup_failures": 0,
         "vulnerable": [
           {
             "ecosystem": "PyPI",
@@ -1462,8 +1650,28 @@
       "default_branch": "main",
       "deployment": {
         "error": null,
-        "latency_ms": 257,
+        "latency_ms": 101,
         "ok": true,
+        "samples": [
+          {
+            "error": null,
+            "latency_ms": 207,
+            "ok": true,
+            "status": 200
+          },
+          {
+            "error": null,
+            "latency_ms": 99,
+            "ok": true,
+            "status": 200
+          },
+          {
+            "error": null,
+            "latency_ms": 101,
+            "ok": true,
+            "status": 200
+          }
+        ],
         "status": 200,
         "url": "https://territory-qloo.netlify.app"
       },
@@ -1484,6 +1692,14 @@
       "repo": "territory",
       "url": "https://github.com/shro-2002/territory",
       "vulnerabilities": {
+        "advisories": 8,
+        "by_severity": {
+          "CRITICAL": 0,
+          "HIGH": 0,
+          "LOW": 0,
+          "MEDIUM": 8,
+          "UNKNOWN": 0
+        },
         "count": 8,
         "ecosystems": [
           "npm"
@@ -1492,6 +1708,7 @@
           "package-lock.json"
         ],
         "scanned_packages": 534,
+        "severity_lookup_failures": 0,
         "vulnerable": [
           {
             "ecosystem": "npm",
@@ -1535,6 +1752,7 @@
         "error": null,
         "latency_ms": null,
         "ok": null,
+        "samples": [],
         "status": null,
         "url": null
       },
@@ -1555,10 +1773,19 @@
       "repo": "vibespec",
       "url": "https://github.com/shro-2002/vibespec",
       "vulnerabilities": {
+        "advisories": 0,
+        "by_severity": {
+          "CRITICAL": 0,
+          "HIGH": 0,
+          "LOW": 0,
+          "MEDIUM": 0,
+          "UNKNOWN": 0
+        },
         "count": 0,
         "ecosystems": [],
         "manifests": [],
         "scanned_packages": 0,
+        "severity_lookup_failures": 0,
         "vulnerable": []
       }
     }
