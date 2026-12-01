@@ -12,7 +12,7 @@ Status is updated in [VALIDATION.md](VALIDATION.md) after verification.
 | 1.1 | Each successful monitoring run writes `observations/YYYY/MM/YYYY-MM-DD.json` covering all 17 configured repositories. | T, P |
 | 1.2 | Each observation stores `measured_at` (UTC ISO-8601, taken when measurements ran), the workflow `run_id`, and the `trigger` (`schedule`, `fallback`, `manual`). | T, P |
 | 1.3 | Per repo it records: deployment probe samples (status, latency, error), CI conclusion, advisory count by severity, health fields, and regression test results when allowlisted. | T |
-| 1.4 | At most one observation exists per IST calendar day. A second run the same day writes no observation file and creates no observation commit. Enforced by an exclusive create (`open(..., "x")`), not only an existence check. | T, P |
+| 1.4 | At most one observation exists per UTC calendar day (IST until 2026-12-02; see AUDIT A10). A second run the same day writes no observation file and creates no observation commit. Enforced by an exclusive create (`open(..., "x")`), not only an existence check. | T, P |
 | 1.5 | Observations live in `observations/`, separate from change-triggered `reports/`. Report deduplication (fingerprint) is unchanged. | T |
 | 1.6 | If more than half the repositories fail to collect, no observation is written and the run fails, so the 18:00 fallback retries. | T |
 
@@ -48,7 +48,7 @@ Status is updated in [VALIDATION.md](VALIDATION.md) after verification.
 | ID | Acceptance criterion | Check |
 |---|---|---|
 | 4.1 | Monitoring runs on `cron: "30 2 * * *"` (08:00 IST). | P |
-| 4.2 | A fallback workflow runs on `cron: "30 12 * * *"` (18:00 IST). It reads `main` and retries monitoring only if today's (IST) observation is absent. | T, P |
+| 4.2 | A fallback workflow runs on `cron: "30 12 * * *"` (18:00 IST). It reads `main` and retries monitoring only if today's (UTC) observation is absent. | T, P |
 | 4.3 | Commits are authored by `shro-2002 <96790181+shro-2002@users.noreply.github.com>`, and GitHub links them to the account (`author.login == shro-2002`). | P |
 | 4.4 | No empty commits: the commit step exits when nothing is staged. A commit happens only when a new observation or a changed report exists. | T, P |
 

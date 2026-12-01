@@ -204,3 +204,10 @@ def test_regression_run_writes_result_and_refuses_unlisted_repo(workspace, monke
 def test_invalid_regression_config_fails_run(workspace):
     (workspace / "config.toml").write_text(CONFIG + '[[regression]]\nrepo = "a"\ninstall = "curl | sh"\n')
     assert run(workspace) == 1
+
+
+def test_observation_day_is_utc_so_late_runs_land_on_the_commit_date():
+    from datetime import datetime, timezone
+    # 2026-11-29 20:47 UTC is already 2026-11-30 in IST; the commit is dated 2026-11-29 (UTC).
+    assert cli.today_utc(datetime(2026, 11, 29, 20, 47, tzinfo=timezone.utc)) == "2026-11-29"
+    assert cli.today_utc(datetime(2026, 12, 1, 2, 58, tzinfo=timezone.utc)) == "2026-12-01"

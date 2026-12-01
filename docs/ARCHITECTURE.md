@@ -14,7 +14,7 @@ flowchart TB
         end
         matrix --> health["health<br/>contents: write · concurrency: daily-health-write"]
         health --> col["collect 17 repos<br/>GitHub API · OSV · Codecov · SSRF-guarded probes ×3"]
-        col --> obs["observations/DATE.json<br/>exclusive create: once per IST day"]
+        col --> obs["observations/DATE.json<br/>exclusive create: once per UTC day"]
         col --> rep["reports/ (only if fingerprint changed)"]
         obs --> ana["analytics/trends.json<br/>7/30/90 d windows + regressions"]
         obs & rep & ana --> commit["one commit as shro-2002 (noreply)<br/>skipped when nothing staged"]
@@ -29,7 +29,7 @@ flowchart TB
 
 | Path | Written when | Content |
 |---|---|---|
-| `observations/YYYY/MM/YYYY-MM-DD.json` | First successful run of each IST day | Raw daily measurements, including failures |
+| `observations/YYYY/MM/YYYY-MM-DD.json` | First successful run of each UTC day (IST days before 2026-12-02) | Raw daily measurements, including failures |
 | `observations/latest.json` | Same commit | Copy of the newest observation |
 | `analytics/trends.json` | Same commit | Windows, regressions, `insufficient_data`, per-day series for charts |
 | `reports/…` | Observations changed (Phase 1 fingerprint) | Human-readable report |

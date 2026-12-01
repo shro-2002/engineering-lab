@@ -8,7 +8,6 @@ import sys
 import tomllib
 from datetime import datetime, timezone
 from pathlib import Path
-from zoneinfo import ZoneInfo
 
 from lab import improve
 from lab.analytics import build_trends
@@ -21,7 +20,6 @@ from lab.observations import build_observation, has_observation, load_observatio
 from lab.regression import RegressionConfigError, parse_specs, run_regression
 from lab.report import build_snapshot, fingerprint, load_previous, render_markdown, write_report
 
-REPORT_TZ = ZoneInfo("Asia/Kolkata")
 DEFAULT_MAX_ERROR_RATIO = 0.5
 TRIGGERS = ("schedule", "fallback", "manual")
 log = logging.getLogger("lab")
@@ -38,8 +36,11 @@ def load_config(path: Path) -> dict:
     return cfg
 
 
-def today_ist(now: datetime) -> str:
-    return now.astimezone(REPORT_TZ).date().isoformat()
+def today_utc(now: datetime) -> str:
+    """Observation day key. UTC, because workflow commits are stamped UTC and the GitHub contribution
+    graph dates them by that timestamp: one observation per UTC day = one commit per graph day,
+    even when GitHub starts a scheduled run many hours late (observed: up to 14.5 h)."""
+    return now.astimezone(timezone.utc).date().isoformat()
 
 
 def _emit(name: str, text: str) -> None:
@@ -79,7 +80,7 @@ def _write_report(args, snapshot: dict) -> tuple[bool, str]:
 
 
 def _write_observation(args, cfg: dict, results: list[dict], now: datetime, date: str) -> bool:
-    """Record today's measurement once per IST day, then refresh rolling analytics."""
+    """Record today's measurement once per UTC day, then refresh rolling analytics."""
     obs_dir = Path(args.observations_dir)
     if args.dry_run or has_observation(obs_dir, date):
         if not args.dry_run:
@@ -120,7 +121,7 @@ def run(args: argparse.Namespace) -> int:
         log.error("GITHUB_TOKEN is not set")
         return 2
     now = datetime.now(timezone.utc)
-    date = args.date or today_ist(now)
+    date = args.date or today_utc(now)
     results = collect_all(cfg, GitHub(token), now)
     findings = evaluate(results, stale_days=cfg.get("thresholds", {}).get("stale_days", 180))
     snapshot = build_snapshot(date, now.isoformat(timespec="seconds"), results, findings)
@@ -136,7 +137,7 @@ def run(args: argparse.Namespace) -> int:
 
 
 def check_today(args: argparse.Namespace) -> int:
-    date = args.date or today_ist(datetime.now(timezone.utc))
+    date = args.date or today_utc(datetime.now(timezone.utc))
     needed = not has_observation(Path(args.observations_dir), date)
     log.info("observation for %s %s", date, "MISSING: retry needed" if needed else "present: nothing to do")
     _emit("GITHUB_OUTPUT", f"needed={'true' if needed else 'false'}\ndate={date}\n")
@@ -184,7 +185,7 @@ def _parser() -> argparse.ArgumentParser:
     run_p.add_argument("--trigger", choices=TRIGGERS, default="manual")
     run_p.add_argument("--date", help="override report date (YYYY-MM-DD)")
     run_p.add_argument("--dry-run", action="store_true", help="print report; write nothing; open no PRs")
-    check_p = sub.add_parser("check-today", help="is today's (IST) observation recorded?")
+    check_p = sub.add_parser("check-today", help="is today's (UTC) observation recorded?")
     check_p.add_argument("--observations-dir", default="observations")
     check_p.add_argument("--date")
     matrix_p = sub.add_parser("regression-matrix", help="emit allowlisted regression repos as a matrix")

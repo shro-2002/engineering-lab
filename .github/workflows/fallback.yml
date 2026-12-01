@@ -1,6 +1,6 @@
 name: fallback
 
-# 18:00 IST safety net: if today's (IST) observation is not on main, run monitoring once more.
+# 18:00 IST safety net: if today's (UTC day) observation is not on main, run monitoring once more.
 # If it is present, this workflow does nothing and creates no activity.
 on:
   schedule:

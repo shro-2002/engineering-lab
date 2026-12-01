@@ -17,8 +17,9 @@ Rule: fix only confirmed critical or high issues; document everything else.
 | A4 | Docs accuracy | README diagram, least-privilege, concurrency, retries and secrets rows predated Phase 2 hardening; README step 2 still invited adding `MAINTENANCE_TOKEN` | Medium | Corrected |
 | A5 | PR generation | `pull_requests.enabled` was `true`, so adding the secret would have activated PRs without the separate review you asked for | Medium | Set to `false` per owner instruction; a test asserts it |
 | A6 | Dashboard | The 7d/30d/90d availability columns show identical values until history exceeds 7 days. The header states days of history, but the columns don't | Low | Documented (limitation L6) |
-| A7 | Attribution | Workflow commits are timestamped UTC (`+0000`). Manual runs between 00:00 and 05:30 IST record the new IST date but commit on the previous UTC date, and that day's 08:00 run then has nothing to commit. Scheduled runs (02:30, 12:30 UTC) are unaffected | Low | Documented; avoid manual runs in that window |
+| A7 | Attribution | Observation days were keyed in IST while commits are stamped UTC, so runs crossing midnight IST were dated a different day on the contribution graph | Low → **Resolved by A10** |
 | A8 | Recovery | A regression job that fails is recorded as `missing` in an observation that still commits, so the fallback does not retry tests, and nothing alerts | Low | Documented (by design: the observation is honest and the run is not re-done) |
+| A10 | Attribution (post-freeze, owner-approved 2026-12-02) | GitHub started scheduled runs up to 14.5 h late. Combined with IST day keys, this left **2026-11-30 with no commit on the graph** although that day's observation existed | High | **Fixed**: observation days are UTC days (`today_utc`), the same calendar the commit timestamps use, so the first successful run in each UTC day commits once. Remaining limit: a UTC day in which GitHub runs neither workflow has no commit |
 | A9 | CI cache | `ci.yml` restores a pip cache that a compromised regression job could seed after the existing entry is evicted (7 days without pushes) | Low | Documented under A2; the CI token is read-only and has no secrets |
 
 ## GitHub Actions usage and storage
@@ -105,5 +106,5 @@ All values on the dashboard were recomputed independently from the raw observati
 - **L5** Regression rules need ≥3 recent and ≥7 baseline days. Until about 2026-12-04 / 2027-01-03 most report `insufficient_data`.
 - **L6** 7/30/90-day columns coincide until the history is long enough (A6).
 - **L7** A day with no successful run is a permanent gap; no backfill by design.
-- **L8** Manual runs between 00:00 and 05:30 IST misalign the commit date (A7).
+- **L8** Observation files before 2026-12-02 are IST days; from 2026-12-02 they are UTC days (A10). A UTC day with no successful run has no commit.
 - **L9** Historical reports before `REPORT_FORMAT = 2` count raw advisory IDs (A1).

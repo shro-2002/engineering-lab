@@ -1,4 +1,4 @@
-"""Daily observation store: one genuine measurement file per IST calendar day."""
+"""Daily observation store: one genuine measurement file per UTC calendar day."""
 
 import json
 import re

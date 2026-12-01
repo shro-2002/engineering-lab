@@ -19,7 +19,7 @@ flowchart LR
     plan --> health["health (contents: write)<br/>stdlib only, no cache"]
     reg -->|validated artifacts| health
     health --> collect["Collectors (read-only)<br/>GitHub API · OSV.dev · Codecov · pinned HTTPS probes"]
-    collect --> obs["observations/DATE.json<br/>once per IST day"]
+    collect --> obs["observations/DATE.json<br/>once per UTC day"]
     collect --> fp{"report fingerprint<br/>changed?"}
     fp -->|yes| rep["reports/"]
     obs --> trends["analytics/trends.json"]
@@ -42,7 +42,7 @@ Full data flow, trust boundaries and permissions: [docs/ARCHITECTURE.md](docs/AR
 | [`lab/report.py`](lab/report.py) | Snapshot, fingerprint, Markdown/JSON rendering, change log against the previous report |
 | [`lab/improve.py`](lab/improve.py) | Plans and opens configuration-only PRs under an allowlist policy |
 | [`lab/netguard.py`](lab/netguard.py) | SSRF policy for probes (https/443, public IPs only, every redirect re-checked); sanitising of external strings |
-| [`lab/observations.py`](lab/observations.py) | One observation per IST day (exclusive create); strict validation of untrusted test-result artifacts |
+| [`lab/observations.py`](lab/observations.py) | One observation per UTC day (exclusive create); strict validation of untrusted test-result artifacts |
 | [`lab/regression.py`](lab/regression.py) | Allowlisted test execution: fixed recipes, argv only, scrubbed env, throwaway `HOME`, timeout, counts only |
 | [`lab/analytics.py`](lab/analytics.py) | 7/30/90-day windows, regression rules, explicit `insufficient_data` |
 | [`index.html`](index.html), [`dashboard/`](dashboard/) | Static GitHub Pages dashboard, no dependencies, CSP `'self'` |
@@ -78,7 +78,7 @@ Full data flow, trust boundaries and permissions: [docs/ARCHITECTURE.md](docs/AR
 | Concurrency | The writer job holds `concurrency: daily-health-write` (queue, never cancel a running writer). GitHub keeps at most one *pending* run per group, so if three writers overlap the middle one is cancelled; the other two cover the day |
 | Secrets | Only `GITHUB_TOKEN` (built in). `MAINTENANCE_TOKEN` is intentionally **not configured**, and `pull_requests.enabled = false` until the PR path passes a separate security review |
 | Failure notification | `notify-failure` job opens an `automation-failure` issue assigned to the owner (or comments on the open one). GitHub also emails the owner when a scheduled run fails |
-| One observation per day | `open(path, "x")`: a second run on the same IST day cannot overwrite or duplicate it. The writer job holds a shared concurrency lock across 08:00, 18:00 and manual runs |
+| One observation per day | `open(path, "x")`: a second run on the same UTC day cannot overwrite or duplicate it. The writer job holds a shared concurrency lock across 08:00, 18:00 and manual runs |
 | Fallback retries only when needed | `fallback.yml` reads `main` with `contents: read`. It calls monitoring only if today's observation file is absent, and passes no secrets |
 | Monitored code can't reach secrets | Regression jobs get no secrets, a token with no scopes, `persist-credentials: false` and a scrubbed env. Limit: hosted runners allow passwordless `sudo`, so code there can read the runner's artifact/cache token. It cannot write to any repository. Its results are validated but self-reported (see [ARCHITECTURE.md](docs/ARCHITECTURE.md) residual risks) |
 | No SSRF | Probes refuse non-https, non-443, credentials in the URL, and any host resolving to loopback, private, link-local (incl. 169.254.169.254), CGNAT or reserved space, on every redirect hop; connections are pinned to the validated IP (no DNS rebinding) |
