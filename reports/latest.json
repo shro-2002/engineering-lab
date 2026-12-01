@@ -1,13 +1,21 @@
 {
-  "date": "2026-11-28",
+  "date": "2026-12-01",
   "findings": [
+    {
+      "action": "Upgrade affected packages to patched versions and re-run tests.",
+      "kind": "app",
+      "repo": "agentdoor",
+      "rule": "vulnerable-dependencies",
+      "severity": "high",
+      "title": "1 distinct known advisories across 1 pinned packages (cross-spawn@7.0.6)"
+    },
     {
       "action": "Upgrade affected packages to patched versions and re-run tests.",
       "kind": "app",
       "repo": "amanshift",
       "rule": "vulnerable-dependencies",
       "severity": "high",
-      "title": "2 distinct known advisories across 2 pinned packages (glob@11.1.0, minimatch@10.2.6)"
+      "title": "5 distinct known advisories across 4 pinned packages (cross-spawn@7.0.6, glob@11.1.0, minimatch@10.2.6, terser@5.51.2)"
     },
     {
       "action": "Upgrade affected packages to patched versions and re-run tests.",
@@ -15,7 +23,7 @@
       "repo": "auditglimmer",
       "rule": "vulnerable-dependencies",
       "severity": "high",
-      "title": "8 distinct known advisories across 2 pinned packages (minimatch@10.2.6, next@16.4.3)"
+      "title": "10 distinct known advisories across 3 pinned packages (cross-spawn@7.0.6, minimatch@10.2.6, next@16.4.3)"
     },
     {
       "action": "Upgrade affected packages to patched versions and re-run tests.",
@@ -39,7 +47,7 @@
       "repo": "payops-sentinel",
       "rule": "vulnerable-dependencies",
       "severity": "high",
-      "title": "5 distinct known advisories across 2 pinned packages (minimatch@10.2.6, postcss@8.4.31)"
+      "title": "7 distinct known advisories across 3 pinned packages (cross-spawn@7.0.6, minimatch@10.2.6, postcss@8.4.31)"
     },
     {
       "action": "Upgrade affected packages to patched versions and re-run tests.",
@@ -63,7 +71,7 @@
       "repo": "territory",
       "rule": "vulnerable-dependencies",
       "severity": "high",
-      "title": "8 distinct known advisories across 2 pinned packages (minimatch@10.2.6, next@16.4.2)"
+      "title": "10 distinct known advisories across 3 pinned packages (cross-spawn@7.0.6, minimatch@10.2.6, next@16.4.2)"
     },
     {
       "action": "Add a CI workflow that runs tests on push and PR.",
@@ -386,8 +394,8 @@
       "title": "Tests exist but no published coverage"
     }
   ],
-  "fingerprint": "b0dc7c5bba3eb4de1acce8c97c8f114ce2b3dba8745566b2e145d14772fbcf5a",
-  "generated_at": "2026-11-28T10:46:19+00:00",
+  "fingerprint": "a0aa4641a20c77e4445b2fc5cce63ccf65fcbf1ceef91cfb7d209bdc4b2f6f3d",
+  "generated_at": "2026-12-01T19:46:53+00:00",
   "repos": [
     {
       "archived": false,
@@ -413,7 +421,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 3,
+        "days_since_push": 7,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -471,7 +479,7 @@
       "errors": [],
       "health": {
         "community_score": 28,
-        "days_since_push": 27,
+        "days_since_push": 31,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -520,24 +528,24 @@
       "default_branch": "main",
       "deployment": {
         "error": null,
-        "latency_ms": 165,
+        "latency_ms": 297,
         "ok": true,
         "samples": [
           {
             "error": null,
-            "latency_ms": 239,
+            "latency_ms": 287,
             "ok": true,
             "status": 200
           },
           {
             "error": null,
-            "latency_ms": 165,
+            "latency_ms": 297,
             "ok": true,
             "status": 200
           },
           {
             "error": null,
-            "latency_ms": 164,
+            "latency_ms": 360,
             "ok": true,
             "status": 200
           }
@@ -548,7 +556,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 6,
+        "days_since_push": 9,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -562,15 +570,15 @@
       "repo": "agentdoor",
       "url": "https://github.com/shro-2002/agentdoor",
       "vulnerabilities": {
-        "advisories": 0,
+        "advisories": 1,
         "by_severity": {
-          "CRITICAL": 0,
+          "CRITICAL": 1,
           "HIGH": 0,
           "LOW": 0,
           "MEDIUM": 0,
           "UNKNOWN": 0
         },
-        "count": 0,
+        "count": 1,
         "ecosystems": [
           "npm"
         ],
@@ -580,7 +588,16 @@
         ],
         "scanned_packages": 255,
         "severity_lookup_failures": 0,
-        "vulnerable": []
+        "vulnerable": [
+          {
+            "ecosystem": "npm",
+            "ids": [
+              "GHSA-ghv9-86vm-4v8m"
+            ],
+            "package": "cross-spawn",
+            "version": "7.0.6"
+          }
+        ]
       }
     },
     {
@@ -607,7 +624,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 6,
+        "days_since_push": 9,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -621,15 +638,15 @@
       "repo": "amanshift",
       "url": "https://github.com/shro-2002/amanshift",
       "vulnerabilities": {
-        "advisories": 2,
+        "advisories": 5,
         "by_severity": {
-          "CRITICAL": 0,
+          "CRITICAL": 1,
           "HIGH": 0,
           "LOW": 0,
-          "MEDIUM": 2,
+          "MEDIUM": 4,
           "UNKNOWN": 0
         },
-        "count": 2,
+        "count": 5,
         "ecosystems": [
           "PyPI",
           "npm"
@@ -644,6 +661,14 @@
           {
             "ecosystem": "npm",
             "ids": [
+              "GHSA-ghv9-86vm-4v8m"
+            ],
+            "package": "cross-spawn",
+            "version": "7.0.6"
+          },
+          {
+            "ecosystem": "npm",
+            "ids": [
               "GHSA-3g3m-2fjr-6pw4"
             ],
             "package": "glob",
@@ -652,10 +677,19 @@
           {
             "ecosystem": "npm",
             "ids": [
+              "GHSA-c859-jr93-m5j4",
               "GHSA-g3hv-75wg-m249"
             ],
             "package": "minimatch",
             "version": "10.2.6"
+          },
+          {
+            "ecosystem": "npm",
+            "ids": [
+              "GHSA-6jpm-p5cq-9q44"
+            ],
+            "package": "terser",
+            "version": "5.51.2"
           }
         ]
       }
@@ -684,7 +718,7 @@
       "errors": [],
       "health": {
         "community_score": 57,
-        "days_since_push": 26,
+        "days_since_push": 30,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": true,
@@ -698,15 +732,15 @@
       "repo": "auditglimmer",
       "url": "https://github.com/shro-2002/auditglimmer",
       "vulnerabilities": {
-        "advisories": 8,
+        "advisories": 10,
         "by_severity": {
-          "CRITICAL": 0,
+          "CRITICAL": 1,
           "HIGH": 0,
           "LOW": 0,
-          "MEDIUM": 8,
+          "MEDIUM": 9,
           "UNKNOWN": 0
         },
-        "count": 8,
+        "count": 10,
         "ecosystems": [
           "PyPI",
           "npm"
@@ -722,6 +756,15 @@
           {
             "ecosystem": "npm",
             "ids": [
+              "GHSA-ghv9-86vm-4v8m"
+            ],
+            "package": "cross-spawn",
+            "version": "7.0.6"
+          },
+          {
+            "ecosystem": "npm",
+            "ids": [
+              "GHSA-c859-jr93-m5j4",
               "GHSA-g3hv-75wg-m249"
             ],
             "package": "minimatch",
@@ -768,7 +811,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 41,
+        "days_since_push": 45,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -852,7 +895,7 @@
       "errors": [],
       "health": {
         "community_score": 28,
-        "days_since_push": 6,
+        "days_since_push": 9,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -910,7 +953,7 @@
       "errors": [],
       "health": {
         "community_score": 100,
-        "days_since_push": 43,
+        "days_since_push": 47,
         "has_dependabot": true,
         "has_readme": true,
         "has_security_policy": true,
@@ -964,7 +1007,7 @@
       "errors": [],
       "health": {
         "community_score": 57,
-        "days_since_push": 13,
+        "days_since_push": 16,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -1058,7 +1101,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 39,
+        "days_since_push": 42,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -1103,12 +1146,12 @@
       "default_branch": "main",
       "deployment": {
         "error": null,
-        "latency_ms": 38,
+        "latency_ms": 39,
         "ok": true,
         "samples": [
           {
             "error": null,
-            "latency_ms": 288,
+            "latency_ms": 135,
             "ok": true,
             "status": 200
           },
@@ -1120,7 +1163,7 @@
           },
           {
             "error": null,
-            "latency_ms": 34,
+            "latency_ms": 39,
             "ok": true,
             "status": 200
           }
@@ -1131,7 +1174,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 35,
+        "days_since_push": 38,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -1189,7 +1232,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 6,
+        "days_since_push": 9,
         "has_dependabot": true,
         "has_readme": true,
         "has_security_policy": false,
@@ -1203,15 +1246,15 @@
       "repo": "payops-sentinel",
       "url": "https://github.com/shro-2002/payops-sentinel",
       "vulnerabilities": {
-        "advisories": 5,
+        "advisories": 7,
         "by_severity": {
-          "CRITICAL": 0,
+          "CRITICAL": 1,
           "HIGH": 2,
           "LOW": 0,
-          "MEDIUM": 3,
+          "MEDIUM": 4,
           "UNKNOWN": 0
         },
-        "count": 5,
+        "count": 7,
         "ecosystems": [
           "PyPI",
           "npm"
@@ -1226,6 +1269,15 @@
           {
             "ecosystem": "npm",
             "ids": [
+              "GHSA-ghv9-86vm-4v8m"
+            ],
+            "package": "cross-spawn",
+            "version": "7.0.6"
+          },
+          {
+            "ecosystem": "npm",
+            "ids": [
+              "GHSA-c859-jr93-m5j4",
               "GHSA-g3hv-75wg-m249"
             ],
             "package": "minimatch",
@@ -1269,7 +1321,7 @@
       "errors": [],
       "health": {
         "community_score": 28,
-        "days_since_push": 6,
+        "days_since_push": 10,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -1327,7 +1379,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 6,
+        "days_since_push": 9,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -1531,7 +1583,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 41,
+        "days_since_push": 44,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -1650,24 +1702,24 @@
       "default_branch": "main",
       "deployment": {
         "error": null,
-        "latency_ms": 307,
+        "latency_ms": 322,
         "ok": true,
         "samples": [
           {
             "error": null,
-            "latency_ms": 458,
+            "latency_ms": 612,
             "ok": true,
             "status": 200
           },
           {
             "error": null,
-            "latency_ms": 307,
+            "latency_ms": 322,
             "ok": true,
             "status": 200
           },
           {
             "error": null,
-            "latency_ms": 220,
+            "latency_ms": 313,
             "ok": true,
             "status": 200
           }
@@ -1678,7 +1730,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 34,
+        "days_since_push": 37,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -1692,15 +1744,15 @@
       "repo": "territory",
       "url": "https://github.com/shro-2002/territory",
       "vulnerabilities": {
-        "advisories": 8,
+        "advisories": 10,
         "by_severity": {
-          "CRITICAL": 0,
+          "CRITICAL": 1,
           "HIGH": 0,
           "LOW": 0,
-          "MEDIUM": 8,
+          "MEDIUM": 9,
           "UNKNOWN": 0
         },
-        "count": 8,
+        "count": 10,
         "ecosystems": [
           "npm"
         ],
@@ -1713,6 +1765,15 @@
           {
             "ecosystem": "npm",
             "ids": [
+              "GHSA-ghv9-86vm-4v8m"
+            ],
+            "package": "cross-spawn",
+            "version": "7.0.6"
+          },
+          {
+            "ecosystem": "npm",
+            "ids": [
+              "GHSA-c859-jr93-m5j4",
               "GHSA-g3hv-75wg-m249"
             ],
             "package": "minimatch",
@@ -1759,7 +1820,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 33,
+        "days_since_push": 37,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
