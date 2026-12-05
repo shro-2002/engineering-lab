@@ -1,7 +1,7 @@
 {
-  "end_date": "2026-12-04",
-  "generated_at": "2026-12-04T03:30:01+00:00",
-  "observation_days": 8,
+  "end_date": "2026-12-05",
+  "generated_at": "2026-12-05T11:02:32+00:00",
+  "observation_days": 9,
   "regressions": [
     {
       "baseline": 0,
@@ -53,7 +53,7 @@
           "advisories_latest": 0,
           "availability": null,
           "ci_success_rate": null,
-          "days_observed": 8,
+          "days_observed": 9,
           "latency_p50_ms": null,
           "latency_p95_ms": null,
           "measurement_failures": 0,
@@ -79,7 +79,7 @@
           "advisories_latest": 0,
           "availability": null,
           "ci_success_rate": null,
-          "days_observed": 8,
+          "days_observed": 9,
           "latency_p50_ms": null,
           "latency_p95_ms": null,
           "measurement_failures": 0,
@@ -97,13 +97,13 @@
           "advisories_latest": 0,
           "availability": null,
           "ci_success_rate": null,
-          "days_observed": 8,
+          "days_observed": 9,
           "latency_p50_ms": null,
           "latency_p95_ms": null,
           "measurement_failures": 0,
           "test_duration_median_s": 2.92,
           "test_pass_rate": 1.0,
-          "test_runs": 8
+          "test_runs": 9
         },
         "7": {
           "advisories_delta": 0,
@@ -114,7 +114,7 @@
           "latency_p50_ms": null,
           "latency_p95_ms": null,
           "measurement_failures": 0,
-          "test_duration_median_s": 2.92,
+          "test_duration_median_s": 3.02,
           "test_pass_rate": 1.0,
           "test_runs": 7
         },
@@ -123,13 +123,13 @@
           "advisories_latest": 0,
           "availability": null,
           "ci_success_rate": null,
-          "days_observed": 8,
+          "days_observed": 9,
           "latency_p50_ms": null,
           "latency_p95_ms": null,
           "measurement_failures": 0,
           "test_duration_median_s": 2.92,
           "test_pass_rate": 1.0,
-          "test_runs": 8
+          "test_runs": 9
         }
       }
     },
@@ -141,13 +141,13 @@
           "advisories_latest": 0,
           "availability": null,
           "ci_success_rate": null,
-          "days_observed": 8,
+          "days_observed": 9,
           "latency_p50_ms": null,
           "latency_p95_ms": null,
           "measurement_failures": 0,
-          "test_duration_median_s": 3.59,
+          "test_duration_median_s": 3.62,
           "test_pass_rate": 1.0,
-          "test_runs": 8
+          "test_runs": 9
         },
         "7": {
           "advisories_delta": 0,
@@ -167,13 +167,13 @@
           "advisories_latest": 0,
           "availability": null,
           "ci_success_rate": null,
-          "days_observed": 8,
+          "days_observed": 9,
           "latency_p50_ms": null,
           "latency_p95_ms": null,
           "measurement_failures": 0,
-          "test_duration_median_s": 3.59,
+          "test_duration_median_s": 3.62,
           "test_pass_rate": 1.0,
-          "test_runs": 8
+          "test_runs": 9
         }
       }
     },
@@ -188,9 +188,9 @@
           "advisories_latest": 2,
           "availability": 1.0,
           "ci_success_rate": 1.0,
-          "days_observed": 8,
-          "latency_p50_ms": 383,
-          "latency_p95_ms": 541,
+          "days_observed": 9,
+          "latency_p50_ms": 418,
+          "latency_p95_ms": 569,
           "measurement_failures": 0,
           "test_duration_median_s": null,
           "test_pass_rate": null,
@@ -202,8 +202,8 @@
           "availability": 1.0,
           "ci_success_rate": 1.0,
           "days_observed": 7,
-          "latency_p50_ms": 418,
-          "latency_p95_ms": 541,
+          "latency_p50_ms": 423,
+          "latency_p95_ms": 569,
           "measurement_failures": 0,
           "test_duration_median_s": null,
           "test_pass_rate": null,
@@ -214,9 +214,9 @@
           "advisories_latest": 2,
           "availability": 1.0,
           "ci_success_rate": 1.0,
-          "days_observed": 8,
-          "latency_p50_ms": 383,
-          "latency_p95_ms": 541,
+          "days_observed": 9,
+          "latency_p50_ms": 418,
+          "latency_p95_ms": 569,
           "measurement_failures": 0,
           "test_duration_median_s": null,
           "test_pass_rate": null,
@@ -232,7 +232,7 @@
           "advisories_latest": 6,
           "availability": null,
           "ci_success_rate": 1.0,
-          "days_observed": 8,
+          "days_observed": 9,
           "latency_p50_ms": null,
           "latency_p95_ms": null,
           "measurement_failures": 0,
@@ -258,7 +258,7 @@
           "advisories_latest": 6,
           "availability": null,
           "ci_success_rate": 1.0,
-          "days_observed": 8,
+          "days_observed": 9,
           "latency_p50_ms": null,
           "latency_p95_ms": null,
           "measurement_failures": 0,
@@ -276,7 +276,7 @@
           "advisories_latest": 11,
           "availability": null,
           "ci_success_rate": null,
-          "days_observed": 8,
+          "days_observed": 9,
           "latency_p50_ms": null,
           "latency_p95_ms": null,
           "measurement_failures": 0,
@@ -302,7 +302,7 @@
           "advisories_latest": 11,
           "availability": null,
           "ci_success_rate": null,
-          "days_observed": 8,
+          "days_observed": 9,
           "latency_p50_ms": null,
           "latency_p95_ms": null,
           "measurement_failures": 0,
@@ -320,7 +320,7 @@
           "advisories_latest": 9,
           "availability": null,
           "ci_success_rate": null,
-          "days_observed": 8,
+          "days_observed": 9,
           "latency_p50_ms": null,
           "latency_p95_ms": null,
           "measurement_failures": 0,
@@ -346,7 +346,7 @@
           "advisories_latest": 9,
           "availability": null,
           "ci_success_rate": null,
-          "days_observed": 8,
+          "days_observed": 9,
           "latency_p50_ms": null,
           "latency_p95_ms": null,
           "measurement_failures": 0,
@@ -364,13 +364,13 @@
           "advisories_latest": 0,
           "availability": null,
           "ci_success_rate": 1.0,
-          "days_observed": 8,
+          "days_observed": 9,
           "latency_p50_ms": null,
           "latency_p95_ms": null,
           "measurement_failures": 0,
           "test_duration_median_s": 3.17,
           "test_pass_rate": 1.0,
-          "test_runs": 8
+          "test_runs": 9
         },
         "7": {
           "advisories_delta": 0,
@@ -390,13 +390,13 @@
           "advisories_latest": 0,
           "availability": null,
           "ci_success_rate": 1.0,
-          "days_observed": 8,
+          "days_observed": 9,
           "latency_p50_ms": null,
           "latency_p95_ms": null,
           "measurement_failures": 0,
           "test_duration_median_s": 3.17,
           "test_pass_rate": 1.0,
-          "test_runs": 8
+          "test_runs": 9
         }
       }
     },
@@ -408,7 +408,7 @@
           "advisories_latest": 0,
           "availability": null,
           "ci_success_rate": 1.0,
-          "days_observed": 8,
+          "days_observed": 9,
           "latency_p50_ms": null,
           "latency_p95_ms": null,
           "measurement_failures": 0,
@@ -434,7 +434,7 @@
           "advisories_latest": 0,
           "availability": null,
           "ci_success_rate": 1.0,
-          "days_observed": 8,
+          "days_observed": 9,
           "latency_p50_ms": null,
           "latency_p95_ms": null,
           "measurement_failures": 0,
@@ -452,13 +452,13 @@
           "advisories_latest": 7,
           "availability": null,
           "ci_success_rate": 1.0,
-          "days_observed": 8,
+          "days_observed": 9,
           "latency_p50_ms": null,
           "latency_p95_ms": null,
           "measurement_failures": 0,
-          "test_duration_median_s": 6.73,
+          "test_duration_median_s": 6.93,
           "test_pass_rate": 1.0,
-          "test_runs": 8
+          "test_runs": 9
         },
         "7": {
           "advisories_delta": 0,
@@ -469,7 +469,7 @@
           "latency_p50_ms": null,
           "latency_p95_ms": null,
           "measurement_failures": 0,
-          "test_duration_median_s": 6.53,
+          "test_duration_median_s": 6.93,
           "test_pass_rate": 1.0,
           "test_runs": 7
         },
@@ -478,13 +478,13 @@
           "advisories_latest": 7,
           "availability": null,
           "ci_success_rate": 1.0,
-          "days_observed": 8,
+          "days_observed": 9,
           "latency_p50_ms": null,
           "latency_p95_ms": null,
           "measurement_failures": 0,
-          "test_duration_median_s": 6.73,
+          "test_duration_median_s": 6.93,
           "test_pass_rate": 1.0,
-          "test_runs": 8
+          "test_runs": 9
         }
       }
     },
@@ -499,9 +499,9 @@
           "advisories_latest": 0,
           "availability": 1.0,
           "ci_success_rate": 1.0,
-          "days_observed": 8,
-          "latency_p50_ms": 36,
-          "latency_p95_ms": 157,
+          "days_observed": 9,
+          "latency_p50_ms": 38,
+          "latency_p95_ms": 179,
           "measurement_failures": 0,
           "test_duration_median_s": null,
           "test_pass_rate": null,
@@ -513,7 +513,7 @@
           "availability": 1.0,
           "ci_success_rate": 1.0,
           "days_observed": 7,
-          "latency_p50_ms": 36,
+          "latency_p50_ms": 64,
           "latency_p95_ms": 157,
           "measurement_failures": 0,
           "test_duration_median_s": null,
@@ -525,9 +525,9 @@
           "advisories_latest": 0,
           "availability": 1.0,
           "ci_success_rate": 1.0,
-          "days_observed": 8,
-          "latency_p50_ms": 36,
-          "latency_p95_ms": 157,
+          "days_observed": 9,
+          "latency_p50_ms": 38,
+          "latency_p95_ms": 179,
           "measurement_failures": 0,
           "test_duration_median_s": null,
           "test_pass_rate": null,
@@ -543,7 +543,7 @@
           "advisories_latest": 8,
           "availability": null,
           "ci_success_rate": 1.0,
-          "days_observed": 8,
+          "days_observed": 9,
           "latency_p50_ms": null,
           "latency_p95_ms": null,
           "measurement_failures": 0,
@@ -569,7 +569,7 @@
           "advisories_latest": 8,
           "availability": null,
           "ci_success_rate": 1.0,
-          "days_observed": 8,
+          "days_observed": 9,
           "latency_p50_ms": null,
           "latency_p95_ms": null,
           "measurement_failures": 0,
@@ -587,13 +587,13 @@
           "advisories_latest": 0,
           "availability": null,
           "ci_success_rate": null,
-          "days_observed": 8,
+          "days_observed": 9,
           "latency_p50_ms": null,
           "latency_p95_ms": null,
           "measurement_failures": 0,
-          "test_duration_median_s": 3.84,
+          "test_duration_median_s": 3.92,
           "test_pass_rate": 1.0,
-          "test_runs": 8
+          "test_runs": 9
         },
         "7": {
           "advisories_delta": 0,
@@ -613,13 +613,13 @@
           "advisories_latest": 0,
           "availability": null,
           "ci_success_rate": null,
-          "days_observed": 8,
+          "days_observed": 9,
           "latency_p50_ms": null,
           "latency_p95_ms": null,
           "measurement_failures": 0,
-          "test_duration_median_s": 3.84,
+          "test_duration_median_s": 3.92,
           "test_pass_rate": 1.0,
-          "test_runs": 8
+          "test_runs": 9
         }
       }
     },
@@ -631,7 +631,7 @@
           "advisories_latest": 68,
           "availability": null,
           "ci_success_rate": 1.0,
-          "days_observed": 8,
+          "days_observed": 9,
           "latency_p50_ms": null,
           "latency_p95_ms": null,
           "measurement_failures": 0,
@@ -657,7 +657,7 @@
           "advisories_latest": 68,
           "availability": null,
           "ci_success_rate": 1.0,
-          "days_observed": 8,
+          "days_observed": 9,
           "latency_p50_ms": null,
           "latency_p95_ms": null,
           "measurement_failures": 0,
@@ -675,7 +675,7 @@
           "advisories_latest": 43,
           "availability": null,
           "ci_success_rate": null,
-          "days_observed": 8,
+          "days_observed": 9,
           "latency_p50_ms": null,
           "latency_p95_ms": null,
           "measurement_failures": 0,
@@ -701,7 +701,7 @@
           "advisories_latest": 43,
           "availability": null,
           "ci_success_rate": null,
-          "days_observed": 8,
+          "days_observed": 9,
           "latency_p50_ms": null,
           "latency_p95_ms": null,
           "measurement_failures": 0,
@@ -722,9 +722,9 @@
           "advisories_latest": 11,
           "availability": 1.0,
           "ci_success_rate": 1.0,
-          "days_observed": 8,
-          "latency_p50_ms": 251,
-          "latency_p95_ms": 467,
+          "days_observed": 9,
+          "latency_p50_ms": 284,
+          "latency_p95_ms": 492,
           "measurement_failures": 0,
           "test_duration_median_s": null,
           "test_pass_rate": null,
@@ -737,7 +737,7 @@
           "ci_success_rate": 1.0,
           "days_observed": 7,
           "latency_p50_ms": 287,
-          "latency_p95_ms": 467,
+          "latency_p95_ms": 492,
           "measurement_failures": 0,
           "test_duration_median_s": null,
           "test_pass_rate": null,
@@ -748,9 +748,9 @@
           "advisories_latest": 11,
           "availability": 1.0,
           "ci_success_rate": 1.0,
-          "days_observed": 8,
-          "latency_p50_ms": 251,
-          "latency_p95_ms": 467,
+          "days_observed": 9,
+          "latency_p50_ms": 284,
+          "latency_p95_ms": 492,
           "measurement_failures": 0,
           "test_duration_median_s": null,
           "test_pass_rate": null,
@@ -766,13 +766,13 @@
           "advisories_latest": 0,
           "availability": null,
           "ci_success_rate": 1.0,
-          "days_observed": 8,
+          "days_observed": 9,
           "latency_p50_ms": null,
           "latency_p95_ms": null,
           "measurement_failures": 0,
           "test_duration_median_s": 3.42,
           "test_pass_rate": 1.0,
-          "test_runs": 8
+          "test_runs": 9
         },
         "7": {
           "advisories_delta": 0,
@@ -792,13 +792,13 @@
           "advisories_latest": 0,
           "availability": null,
           "ci_success_rate": 1.0,
-          "days_observed": 8,
+          "days_observed": 9,
           "latency_p50_ms": null,
           "latency_p95_ms": null,
           "measurement_failures": 0,
           "test_duration_median_s": 3.42,
           "test_pass_rate": 1.0,
-          "test_runs": 8
+          "test_runs": 9
         }
       }
     }
@@ -950,6 +950,25 @@
         },
         "ci": null,
         "date": "2026-12-04",
+        "failures": 0,
+        "latency_p50_ms": null,
+        "test_duration_s": null,
+        "test_pass_rate": null,
+        "test_status": null,
+        "tests": null
+      },
+      {
+        "advisories": 0,
+        "availability": null,
+        "by_severity": {
+          "CRITICAL": 0,
+          "HIGH": 0,
+          "LOW": 0,
+          "MEDIUM": 0,
+          "UNKNOWN": 0
+        },
+        "ci": null,
+        "date": "2026-12-05",
         "failures": 0,
         "latency_p50_ms": null,
         "test_duration_s": null,
@@ -1110,6 +1129,25 @@
         "test_pass_rate": 1.0,
         "test_status": "passed",
         "tests": 141
+      },
+      {
+        "advisories": 0,
+        "availability": null,
+        "by_severity": {
+          "CRITICAL": 0,
+          "HIGH": 0,
+          "LOW": 0,
+          "MEDIUM": 0,
+          "UNKNOWN": 0
+        },
+        "ci": null,
+        "date": "2026-12-05",
+        "failures": 0,
+        "latency_p50_ms": null,
+        "test_duration_s": 3.02,
+        "test_pass_rate": 1.0,
+        "test_status": "passed",
+        "tests": 141
       }
     ],
     "action-graph-ai": [
@@ -1261,6 +1299,25 @@
         "failures": 0,
         "latency_p50_ms": null,
         "test_duration_s": 3.57,
+        "test_pass_rate": 1.0,
+        "test_status": "passed",
+        "tests": 34
+      },
+      {
+        "advisories": 0,
+        "availability": null,
+        "by_severity": {
+          "CRITICAL": 0,
+          "HIGH": 0,
+          "LOW": 0,
+          "MEDIUM": 0,
+          "UNKNOWN": 0
+        },
+        "ci": null,
+        "date": "2026-12-05",
+        "failures": 0,
+        "latency_p50_ms": null,
+        "test_duration_s": 3.87,
         "test_pass_rate": 1.0,
         "test_status": "passed",
         "tests": 34
@@ -1418,6 +1475,25 @@
         "test_pass_rate": null,
         "test_status": null,
         "tests": null
+      },
+      {
+        "advisories": 2,
+        "availability": 1.0,
+        "by_severity": {
+          "CRITICAL": 1,
+          "HIGH": 1,
+          "LOW": 0,
+          "MEDIUM": 0,
+          "UNKNOWN": 0
+        },
+        "ci": "success",
+        "date": "2026-12-05",
+        "failures": 0,
+        "latency_p50_ms": 514,
+        "test_duration_s": null,
+        "test_pass_rate": null,
+        "test_status": null,
+        "tests": null
       }
     ],
     "amanshift": [
@@ -1566,6 +1642,25 @@
         },
         "ci": "success",
         "date": "2026-12-04",
+        "failures": 0,
+        "latency_p50_ms": null,
+        "test_duration_s": null,
+        "test_pass_rate": null,
+        "test_status": null,
+        "tests": null
+      },
+      {
+        "advisories": 6,
+        "availability": null,
+        "by_severity": {
+          "CRITICAL": 1,
+          "HIGH": 1,
+          "LOW": 0,
+          "MEDIUM": 4,
+          "UNKNOWN": 0
+        },
+        "ci": "success",
+        "date": "2026-12-05",
         "failures": 0,
         "latency_p50_ms": null,
         "test_duration_s": null,
@@ -1726,6 +1821,25 @@
         "test_pass_rate": null,
         "test_status": null,
         "tests": null
+      },
+      {
+        "advisories": 11,
+        "availability": null,
+        "by_severity": {
+          "CRITICAL": 1,
+          "HIGH": 1,
+          "LOW": 0,
+          "MEDIUM": 9,
+          "UNKNOWN": 0
+        },
+        "ci": null,
+        "date": "2026-12-05",
+        "failures": 0,
+        "latency_p50_ms": null,
+        "test_duration_s": null,
+        "test_pass_rate": null,
+        "test_status": null,
+        "tests": null
       }
     ],
     "countersign": [
@@ -1874,6 +1988,25 @@
         },
         "ci": null,
         "date": "2026-12-04",
+        "failures": 0,
+        "latency_p50_ms": null,
+        "test_duration_s": null,
+        "test_pass_rate": null,
+        "test_status": null,
+        "tests": null
+      },
+      {
+        "advisories": 9,
+        "availability": null,
+        "by_severity": {
+          "CRITICAL": 1,
+          "HIGH": 3,
+          "LOW": 0,
+          "MEDIUM": 5,
+          "UNKNOWN": 0
+        },
+        "ci": null,
+        "date": "2026-12-05",
         "failures": 0,
         "latency_p50_ms": null,
         "test_duration_s": null,
@@ -2034,6 +2167,25 @@
         "test_pass_rate": 1.0,
         "test_status": "passed",
         "tests": 349
+      },
+      {
+        "advisories": 0,
+        "availability": null,
+        "by_severity": {
+          "CRITICAL": 0,
+          "HIGH": 0,
+          "LOW": 0,
+          "MEDIUM": 0,
+          "UNKNOWN": 0
+        },
+        "ci": "success",
+        "date": "2026-12-05",
+        "failures": 0,
+        "latency_p50_ms": null,
+        "test_duration_s": 3.67,
+        "test_pass_rate": 1.0,
+        "test_status": "passed",
+        "tests": 349
       }
     ],
     "driftlint": [
@@ -2182,6 +2334,25 @@
         },
         "ci": "success",
         "date": "2026-12-04",
+        "failures": 0,
+        "latency_p50_ms": null,
+        "test_duration_s": null,
+        "test_pass_rate": null,
+        "test_status": null,
+        "tests": null
+      },
+      {
+        "advisories": 0,
+        "availability": null,
+        "by_severity": {
+          "CRITICAL": 0,
+          "HIGH": 0,
+          "LOW": 0,
+          "MEDIUM": 0,
+          "UNKNOWN": 0
+        },
+        "ci": "success",
+        "date": "2026-12-05",
         "failures": 0,
         "latency_p50_ms": null,
         "test_duration_s": null,
@@ -2342,6 +2513,25 @@
         "test_pass_rate": 1.0,
         "test_status": "passed",
         "tests": 160
+      },
+      {
+        "advisories": 7,
+        "availability": null,
+        "by_severity": {
+          "CRITICAL": 0,
+          "HIGH": 2,
+          "LOW": 1,
+          "MEDIUM": 4,
+          "UNKNOWN": 0
+        },
+        "ci": "success",
+        "date": "2026-12-05",
+        "failures": 0,
+        "latency_p50_ms": null,
+        "test_duration_s": 7.43,
+        "test_pass_rate": 1.0,
+        "test_status": "passed",
+        "tests": 160
       }
     ],
     "metric-mirage": [
@@ -2496,6 +2686,25 @@
         "test_pass_rate": null,
         "test_status": null,
         "tests": null
+      },
+      {
+        "advisories": 0,
+        "availability": 1.0,
+        "by_severity": {
+          "CRITICAL": 0,
+          "HIGH": 0,
+          "LOW": 0,
+          "MEDIUM": 0,
+          "UNKNOWN": 0
+        },
+        "ci": "success",
+        "date": "2026-12-05",
+        "failures": 0,
+        "latency_p50_ms": 75,
+        "test_duration_s": null,
+        "test_pass_rate": null,
+        "test_status": null,
+        "tests": null
       }
     ],
     "payops-sentinel": [
@@ -2644,6 +2853,25 @@
         },
         "ci": "success",
         "date": "2026-12-04",
+        "failures": 0,
+        "latency_p50_ms": null,
+        "test_duration_s": null,
+        "test_pass_rate": null,
+        "test_status": null,
+        "tests": null
+      },
+      {
+        "advisories": 8,
+        "availability": null,
+        "by_severity": {
+          "CRITICAL": 1,
+          "HIGH": 3,
+          "LOW": 0,
+          "MEDIUM": 4,
+          "UNKNOWN": 0
+        },
+        "ci": "success",
+        "date": "2026-12-05",
         "failures": 0,
         "latency_p50_ms": null,
         "test_duration_s": null,
@@ -2804,6 +3032,25 @@
         "test_pass_rate": 1.0,
         "test_status": "passed",
         "tests": 33
+      },
+      {
+        "advisories": 0,
+        "availability": null,
+        "by_severity": {
+          "CRITICAL": 0,
+          "HIGH": 0,
+          "LOW": 0,
+          "MEDIUM": 0,
+          "UNKNOWN": 0
+        },
+        "ci": null,
+        "date": "2026-12-05",
+        "failures": 0,
+        "latency_p50_ms": null,
+        "test_duration_s": 3.97,
+        "test_pass_rate": 1.0,
+        "test_status": "passed",
+        "tests": 33
       }
     ],
     "rewardshield": [
@@ -2952,6 +3199,25 @@
         },
         "ci": "success",
         "date": "2026-12-04",
+        "failures": 0,
+        "latency_p50_ms": null,
+        "test_duration_s": null,
+        "test_pass_rate": null,
+        "test_status": null,
+        "tests": null
+      },
+      {
+        "advisories": 68,
+        "availability": null,
+        "by_severity": {
+          "CRITICAL": 7,
+          "HIGH": 39,
+          "LOW": 2,
+          "MEDIUM": 20,
+          "UNKNOWN": 0
+        },
+        "ci": "success",
+        "date": "2026-12-05",
         "failures": 0,
         "latency_p50_ms": null,
         "test_duration_s": null,
@@ -3112,6 +3378,25 @@
         "test_pass_rate": null,
         "test_status": null,
         "tests": null
+      },
+      {
+        "advisories": 43,
+        "availability": null,
+        "by_severity": {
+          "CRITICAL": 5,
+          "HIGH": 24,
+          "LOW": 0,
+          "MEDIUM": 14,
+          "UNKNOWN": 0
+        },
+        "ci": null,
+        "date": "2026-12-05",
+        "failures": 0,
+        "latency_p50_ms": null,
+        "test_duration_s": null,
+        "test_pass_rate": null,
+        "test_status": null,
+        "tests": null
       }
     ],
     "territory": [
@@ -3262,6 +3547,25 @@
         "date": "2026-12-04",
         "failures": 0,
         "latency_p50_ms": 164,
+        "test_duration_s": null,
+        "test_pass_rate": null,
+        "test_status": null,
+        "tests": null
+      },
+      {
+        "advisories": 11,
+        "availability": 1.0,
+        "by_severity": {
+          "CRITICAL": 1,
+          "HIGH": 1,
+          "LOW": 0,
+          "MEDIUM": 9,
+          "UNKNOWN": 0
+        },
+        "ci": "success",
+        "date": "2026-12-05",
+        "failures": 0,
+        "latency_p50_ms": 358,
         "test_duration_s": null,
         "test_pass_rate": null,
         "test_status": null,
@@ -3417,6 +3721,25 @@
         "failures": 0,
         "latency_p50_ms": null,
         "test_duration_s": 3.62,
+        "test_pass_rate": 1.0,
+        "test_status": "passed",
+        "tests": 59
+      },
+      {
+        "advisories": 0,
+        "availability": null,
+        "by_severity": {
+          "CRITICAL": 0,
+          "HIGH": 0,
+          "LOW": 0,
+          "MEDIUM": 0,
+          "UNKNOWN": 0
+        },
+        "ci": "success",
+        "date": "2026-12-05",
+        "failures": 0,
+        "latency_p50_ms": null,
+        "test_duration_s": 3.22,
         "test_pass_rate": 1.0,
         "test_status": "passed",
         "tests": 59
