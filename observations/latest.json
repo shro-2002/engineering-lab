@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-06",
-  "measured_at": "2026-12-06T10:44:30+00:00",
+  "date": "2026-12-07",
+  "measured_at": "2026-12-07T11:56:52+00:00",
   "repos": [
     {
       "ci": {
@@ -22,7 +22,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 11,
+        "days_since_push": 12,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -34,10 +34,10 @@
       "repo": "acceptguard",
       "tests": {
         "commit": "5692e148f4b094b160cc3738b9e4ae218f9b98b3",
-        "duration_s": 3.42,
+        "duration_s": 2.57,
         "errors": 0,
         "failed": 0,
-        "install_duration_s": 16.43,
+        "install_duration_s": 11.26,
         "pass_rate": 1.0,
         "passed": 141,
         "skipped": 0,
@@ -78,7 +78,7 @@
       "errors": [],
       "health": {
         "community_score": 28,
-        "days_since_push": 35,
+        "days_since_push": 36,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -90,10 +90,10 @@
       "repo": "action-graph-ai",
       "tests": {
         "commit": "8ac7e8e611374e8328a80ffced2452540adaf41a",
-        "duration_s": 3.22,
+        "duration_s": 4.18,
         "errors": 0,
         "failed": 0,
-        "install_duration_s": 88.44,
+        "install_duration_s": 103.94,
         "pass_rate": 1.0,
         "passed": 34,
         "skipped": 0,
@@ -125,24 +125,24 @@
       },
       "deployment": {
         "error": null,
-        "latency_ms": 291,
+        "latency_ms": 418,
         "ok": true,
         "samples": [
           {
             "error": null,
-            "latency_ms": 291,
+            "latency_ms": 444,
             "ok": true,
             "status": 200
           },
           {
             "error": null,
-            "latency_ms": 307,
+            "latency_ms": 418,
             "ok": true,
             "status": 200
           },
           {
             "error": null,
-            "latency_ms": 192,
+            "latency_ms": 268,
             "ok": true,
             "status": 200
           }
@@ -153,7 +153,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 14,
+        "days_since_push": 15,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -198,7 +198,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 14,
+        "days_since_push": 15,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -243,7 +243,7 @@
       "errors": [],
       "health": {
         "community_score": 57,
-        "days_since_push": 34,
+        "days_since_push": 35,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": true,
@@ -288,7 +288,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 49,
+        "days_since_push": 50,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -333,7 +333,7 @@
       "errors": [],
       "health": {
         "community_score": 28,
-        "days_since_push": 14,
+        "days_since_push": 15,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -345,10 +345,10 @@
       "repo": "disputedesk",
       "tests": {
         "commit": "45d700eee750733ae27deef6e91b8c2264620b62",
-        "duration_s": 3.87,
+        "duration_s": 2.97,
         "errors": 0,
         "failed": 0,
-        "install_duration_s": 10.71,
+        "install_duration_s": 12.42,
         "pass_rate": 1.0,
         "passed": 349,
         "skipped": 0,
@@ -389,7 +389,7 @@
       "errors": [],
       "health": {
         "community_score": 100,
-        "days_since_push": 51,
+        "days_since_push": 52,
         "has_dependabot": true,
         "has_readme": true,
         "has_security_policy": true,
@@ -434,7 +434,7 @@
       "errors": [],
       "health": {
         "community_score": 57,
-        "days_since_push": 21,
+        "days_since_push": 22,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -446,10 +446,10 @@
       "repo": "halflife",
       "tests": {
         "commit": "398b80131a5b8b8f7040b6599f8cc5178a718a22",
-        "duration_s": 4.33,
+        "duration_s": 4.62,
         "errors": 0,
         "failed": 0,
-        "install_duration_s": 15.67,
+        "install_duration_s": 15.87,
         "pass_rate": 1.0,
         "passed": 160,
         "skipped": 0,
@@ -490,7 +490,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 47,
+        "days_since_push": 48,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -526,24 +526,24 @@
       },
       "deployment": {
         "error": null,
-        "latency_ms": 29,
+        "latency_ms": 15,
         "ok": true,
         "samples": [
           {
             "error": null,
-            "latency_ms": 274,
+            "latency_ms": 64,
             "ok": true,
             "status": 200
           },
           {
             "error": null,
-            "latency_ms": 26,
+            "latency_ms": 15,
             "ok": true,
             "status": 200
           },
           {
             "error": null,
-            "latency_ms": 29,
+            "latency_ms": 11,
             "ok": true,
             "status": 200
           }
@@ -554,7 +554,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 43,
+        "days_since_push": 44,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -599,7 +599,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 14,
+        "days_since_push": 15,
         "has_dependabot": true,
         "has_readme": true,
         "has_security_policy": false,
@@ -644,7 +644,7 @@
       "errors": [],
       "health": {
         "community_score": 28,
-        "days_since_push": 14,
+        "days_since_push": 15,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -656,10 +656,10 @@
       "repo": "proofpath-ai",
       "tests": {
         "commit": "3cea28324890eb4e09288826a2ffeee374a041f5",
-        "duration_s": 2.82,
+        "duration_s": 4.33,
         "errors": 0,
         "failed": 0,
-        "install_duration_s": 8.15,
+        "install_duration_s": 12.02,
         "pass_rate": 1.0,
         "passed": 33,
         "skipped": 0,
@@ -700,7 +700,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 14,
+        "days_since_push": 15,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -745,7 +745,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 49,
+        "days_since_push": 50,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -781,24 +781,24 @@
       },
       "deployment": {
         "error": null,
-        "latency_ms": 375,
+        "latency_ms": 224,
         "ok": true,
         "samples": [
           {
             "error": null,
-            "latency_ms": 481,
+            "latency_ms": 235,
             "ok": true,
             "status": 200
           },
           {
             "error": null,
-            "latency_ms": 375,
+            "latency_ms": 195,
             "ok": true,
             "status": 200
           },
           {
             "error": null,
-            "latency_ms": 340,
+            "latency_ms": 224,
             "ok": true,
             "status": 200
           }
@@ -809,7 +809,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 42,
+        "days_since_push": 43,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -854,7 +854,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 41,
+        "days_since_push": 42,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -866,10 +866,10 @@
       "repo": "vibespec",
       "tests": {
         "commit": "86d3aaa9810e0482bea4bfd172f9dd8888b22b25",
-        "duration_s": 3.27,
+        "duration_s": 3.32,
         "errors": 0,
         "failed": 0,
-        "install_duration_s": 4.95,
+        "install_duration_s": 5.45,
         "pass_rate": 1.0,
         "passed": 59,
         "skipped": 0,
@@ -891,7 +891,7 @@
       }
     }
   ],
-  "run_id": "47639867198",
+  "run_id": "47814680398",
   "schema": 1,
   "trigger": "schedule"
 }
