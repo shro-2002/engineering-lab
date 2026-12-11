@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-06",
+  "date": "2026-12-11",
   "findings": [
     {
       "action": "Upgrade affected packages to patched versions and re-run tests.",
@@ -55,7 +55,7 @@
       "repo": "rewardshield",
       "rule": "vulnerable-dependencies",
       "severity": "high",
-      "title": "98 distinct known advisories across 6 pinned packages (chromadb@1.5.9, filelock@4.2.10, pillow@11.3.0, setuptools@81.0.0, sqlitedict@2.1.0)"
+      "title": "102 distinct known advisories across 7 pinned packages (chromadb@1.5.9, filelock@4.2.10, orjson@3.13.0, pillow@11.3.0, setuptools@81.0.0)"
     },
     {
       "action": "Upgrade affected packages to patched versions and re-run tests.",
@@ -394,8 +394,8 @@
       "title": "Tests exist but no published coverage"
     }
   ],
-  "fingerprint": "9c4801af4bdc787e71b684803076a7bc1771098042a8b98a303e375e0b22458c",
-  "generated_at": "2026-12-06T10:44:30+00:00",
+  "fingerprint": "43bd7e4f6edf6870b068cee38b86ddb2d494e52fa058d39662a7768e663b18d3",
+  "generated_at": "2026-12-11T06:06:56+00:00",
   "repos": [
     {
       "archived": false,
@@ -421,7 +421,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 11,
+        "days_since_push": 16,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -479,7 +479,7 @@
       "errors": [],
       "health": {
         "community_score": 28,
-        "days_since_push": 35,
+        "days_since_push": 40,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -528,24 +528,24 @@
       "default_branch": "main",
       "deployment": {
         "error": null,
-        "latency_ms": 291,
+        "latency_ms": 296,
         "ok": true,
         "samples": [
           {
             "error": null,
-            "latency_ms": 291,
+            "latency_ms": 296,
             "ok": true,
             "status": 200
           },
           {
             "error": null,
-            "latency_ms": 307,
+            "latency_ms": 287,
             "ok": true,
             "status": 200
           },
           {
             "error": null,
-            "latency_ms": 192,
+            "latency_ms": 360,
             "ok": true,
             "status": 200
           }
@@ -556,7 +556,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 14,
+        "days_since_push": 18,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -626,7 +626,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 14,
+        "days_since_push": 18,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -760,7 +760,7 @@
       "errors": [],
       "health": {
         "community_score": 57,
-        "days_since_push": 34,
+        "days_since_push": 39,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": true,
@@ -855,7 +855,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 49,
+        "days_since_push": 54,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -939,7 +939,7 @@
       "errors": [],
       "health": {
         "community_score": 28,
-        "days_since_push": 14,
+        "days_since_push": 18,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -997,7 +997,7 @@
       "errors": [],
       "health": {
         "community_score": 100,
-        "days_since_push": 51,
+        "days_since_push": 56,
         "has_dependabot": true,
         "has_readme": true,
         "has_security_policy": true,
@@ -1051,7 +1051,7 @@
       "errors": [],
       "health": {
         "community_score": 57,
-        "days_since_push": 21,
+        "days_since_push": 25,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -1145,7 +1145,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 47,
+        "days_since_push": 52,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -1190,24 +1190,24 @@
       "default_branch": "main",
       "deployment": {
         "error": null,
-        "latency_ms": 29,
+        "latency_ms": 40,
         "ok": true,
         "samples": [
           {
             "error": null,
-            "latency_ms": 274,
+            "latency_ms": 152,
             "ok": true,
             "status": 200
           },
           {
             "error": null,
-            "latency_ms": 26,
+            "latency_ms": 39,
             "ok": true,
             "status": 200
           },
           {
             "error": null,
-            "latency_ms": 29,
+            "latency_ms": 40,
             "ok": true,
             "status": 200
           }
@@ -1218,7 +1218,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 43,
+        "days_since_push": 47,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -1276,7 +1276,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 14,
+        "days_since_push": 18,
         "has_dependabot": true,
         "has_readme": true,
         "has_security_policy": false,
@@ -1367,7 +1367,7 @@
       "errors": [],
       "health": {
         "community_score": 28,
-        "days_since_push": 14,
+        "days_since_push": 19,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -1425,7 +1425,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 14,
+        "days_since_push": 18,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -1439,15 +1439,15 @@
       "repo": "rewardshield",
       "url": "https://github.com/shro-2002/rewardshield",
       "vulnerabilities": {
-        "advisories": 98,
+        "advisories": 102,
         "by_severity": {
           "CRITICAL": 7,
           "HIGH": 39,
           "LOW": 27,
           "MEDIUM": 25,
-          "UNKNOWN": 0
+          "UNKNOWN": 4
         },
-        "count": 140,
+        "count": 144,
         "ecosystems": [
           "PyPI"
         ],
@@ -1508,6 +1508,17 @@
             ],
             "package": "filelock",
             "version": "4.2.10"
+          },
+          {
+            "ecosystem": "PyPI",
+            "ids": [
+              "PYSEC-2026-4403",
+              "PYSEC-2026-4404",
+              "PYSEC-2026-4405",
+              "PYSEC-2026-4406"
+            ],
+            "package": "orjson",
+            "version": "3.13.0"
           },
           {
             "ecosystem": "PyPI",
@@ -1666,7 +1677,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 49,
+        "days_since_push": 53,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -1785,24 +1796,24 @@
       "default_branch": "main",
       "deployment": {
         "error": null,
-        "latency_ms": 375,
+        "latency_ms": 312,
         "ok": true,
         "samples": [
           {
             "error": null,
-            "latency_ms": 481,
+            "latency_ms": 523,
             "ok": true,
             "status": 200
           },
           {
             "error": null,
-            "latency_ms": 375,
+            "latency_ms": 312,
             "ok": true,
             "status": 200
           },
           {
             "error": null,
-            "latency_ms": 340,
+            "latency_ms": 309,
             "ok": true,
             "status": 200
           }
@@ -1813,7 +1824,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 42,
+        "days_since_push": 47,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -1905,7 +1916,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 41,
+        "days_since_push": 46,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
