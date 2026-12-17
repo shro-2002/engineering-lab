@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-15",
+  "date": "2026-12-17",
   "findings": [
     {
       "action": "Upgrade affected packages to patched versions and re-run tests.",
@@ -44,6 +44,14 @@
     {
       "action": "Upgrade affected packages to patched versions and re-run tests.",
       "kind": "app",
+      "repo": "metric-mirage",
+      "rule": "vulnerable-dependencies",
+      "severity": "high",
+      "title": "1 distinct known advisories across 1 pinned packages (vite@8.3.4)"
+    },
+    {
+      "action": "Upgrade affected packages to patched versions and re-run tests.",
+      "kind": "app",
       "repo": "payops-sentinel",
       "rule": "vulnerable-dependencies",
       "severity": "high",
@@ -71,7 +79,7 @@
       "repo": "territory",
       "rule": "vulnerable-dependencies",
       "severity": "high",
-      "title": "13 distinct known advisories across 5 pinned packages (cross-spawn@7.0.6, minimatch@10.2.6, next@16.4.2, semver@6.3.1, semver@7.8.5)"
+      "title": "14 distinct known advisories across 6 pinned packages (cross-spawn@7.0.6, minimatch@10.2.6, next@16.4.2, semver@6.3.1, semver@7.8.5)"
     },
     {
       "action": "Add a CI workflow that runs tests on push and PR.",
@@ -394,8 +402,8 @@
       "title": "Tests exist but no published coverage"
     }
   ],
-  "fingerprint": "8b04a32d55524d6f1487c8ae3f70caa8edff85d9522c0ff1db70b24ddbf5cf41",
-  "generated_at": "2026-12-15T22:00:47+00:00",
+  "fingerprint": "bb3fdbb6f8117cdb8f4fe47f9e2224cde6bb8cd3efc3e22acaa40ee0df6ae0b9",
+  "generated_at": "2026-12-17T08:45:39+00:00",
   "repos": [
     {
       "archived": false,
@@ -421,7 +429,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 21,
+        "days_since_push": 22,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -479,7 +487,7 @@
       "errors": [],
       "health": {
         "community_score": 28,
-        "days_since_push": 45,
+        "days_since_push": 46,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -528,24 +536,24 @@
       "default_branch": "main",
       "deployment": {
         "error": null,
-        "latency_ms": 515,
+        "latency_ms": 347,
         "ok": true,
         "samples": [
           {
             "error": null,
-            "latency_ms": 517,
+            "latency_ms": 347,
             "ok": true,
             "status": 200
           },
           {
             "error": null,
-            "latency_ms": 514,
+            "latency_ms": 348,
             "ok": true,
             "status": 200
           },
           {
             "error": null,
-            "latency_ms": 515,
+            "latency_ms": 191,
             "ok": true,
             "status": 200
           }
@@ -556,7 +564,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 23,
+        "days_since_push": 25,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -626,7 +634,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 23,
+        "days_since_push": 25,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -760,7 +768,7 @@
       "errors": [],
       "health": {
         "community_score": 57,
-        "days_since_push": 44,
+        "days_since_push": 45,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": true,
@@ -871,7 +879,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 59,
+        "days_since_push": 60,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -963,7 +971,7 @@
       "errors": [],
       "health": {
         "community_score": 28,
-        "days_since_push": 23,
+        "days_since_push": 25,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -1021,7 +1029,7 @@
       "errors": [],
       "health": {
         "community_score": 100,
-        "days_since_push": 61,
+        "days_since_push": 62,
         "has_dependabot": true,
         "has_readme": true,
         "has_security_policy": true,
@@ -1075,7 +1083,7 @@
       "errors": [],
       "health": {
         "community_score": 57,
-        "days_since_push": 30,
+        "days_since_push": 32,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -1169,7 +1177,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 57,
+        "days_since_push": 58,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -1214,24 +1222,24 @@
       "default_branch": "main",
       "deployment": {
         "error": null,
-        "latency_ms": 25,
+        "latency_ms": 42,
         "ok": true,
         "samples": [
           {
             "error": null,
-            "latency_ms": 70,
+            "latency_ms": 135,
             "ok": true,
             "status": 200
           },
           {
             "error": null,
-            "latency_ms": 24,
+            "latency_ms": 39,
             "ok": true,
             "status": 200
           },
           {
             "error": null,
-            "latency_ms": 25,
+            "latency_ms": 42,
             "ok": true,
             "status": 200
           }
@@ -1242,7 +1250,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 52,
+        "days_since_push": 53,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -1256,15 +1264,15 @@
       "repo": "metric-mirage",
       "url": "https://github.com/shro-2002/metric-mirage",
       "vulnerabilities": {
-        "advisories": 0,
+        "advisories": 1,
         "by_severity": {
-          "CRITICAL": 0,
+          "CRITICAL": 1,
           "HIGH": 0,
           "LOW": 0,
           "MEDIUM": 0,
           "UNKNOWN": 0
         },
-        "count": 0,
+        "count": 1,
         "ecosystems": [
           "npm"
         ],
@@ -1273,7 +1281,16 @@
         ],
         "scanned_packages": 158,
         "severity_lookup_failures": 0,
-        "vulnerable": []
+        "vulnerable": [
+          {
+            "ecosystem": "npm",
+            "ids": [
+              "GHSA-p4f5-76q4-ffq7"
+            ],
+            "package": "vite",
+            "version": "8.3.4"
+          }
+        ]
       }
     },
     {
@@ -1300,7 +1317,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 23,
+        "days_since_push": 25,
         "has_dependabot": true,
         "has_readme": true,
         "has_security_policy": false,
@@ -1391,7 +1408,7 @@
       "errors": [],
       "health": {
         "community_score": 28,
-        "days_since_push": 24,
+        "days_since_push": 25,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -1449,7 +1466,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 23,
+        "days_since_push": 25,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -1701,7 +1718,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 58,
+        "days_since_push": 59,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -1820,24 +1837,24 @@
       "default_branch": "main",
       "deployment": {
         "error": null,
-        "latency_ms": 220,
+        "latency_ms": 318,
         "ok": true,
         "samples": [
           {
             "error": null,
-            "latency_ms": 2763,
+            "latency_ms": 431,
             "ok": true,
             "status": 200
           },
           {
             "error": null,
-            "latency_ms": 220,
+            "latency_ms": 318,
             "ok": true,
             "status": 200
           },
           {
             "error": null,
-            "latency_ms": 59,
+            "latency_ms": 301,
             "ok": true,
             "status": 200
           }
@@ -1848,7 +1865,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 51,
+        "days_since_push": 53,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -1862,15 +1879,15 @@
       "repo": "territory",
       "url": "https://github.com/shro-2002/territory",
       "vulnerabilities": {
-        "advisories": 13,
+        "advisories": 14,
         "by_severity": {
-          "CRITICAL": 1,
+          "CRITICAL": 2,
           "HIGH": 2,
           "LOW": 0,
           "MEDIUM": 10,
           "UNKNOWN": 0
         },
-        "count": 14,
+        "count": 15,
         "ecosystems": [
           "npm"
         ],
@@ -1928,6 +1945,14 @@
             ],
             "package": "semver",
             "version": "7.8.5"
+          },
+          {
+            "ecosystem": "npm",
+            "ids": [
+              "GHSA-p4f5-76q4-ffq7"
+            ],
+            "package": "vite",
+            "version": "8.3.5"
           }
         ]
       }
@@ -1956,7 +1981,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 51,
+        "days_since_push": 52,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
