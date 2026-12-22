@@ -1,11 +1,27 @@
 {
-  "end_date": "2026-12-21",
-  "generated_at": "2026-12-21T09:27:24+00:00",
-  "observation_days": 25,
+  "end_date": "2026-12-22",
+  "generated_at": "2026-12-22T09:24:16+00:00",
+  "observation_days": 26,
   "regressions": [
     {
+      "baseline": 0,
+      "current": 1,
+      "detail": "advisories vs a week ago",
+      "metric": "advisories",
+      "repo": "acceptguard",
+      "severity": "high"
+    },
+    {
+      "baseline": 3,
+      "current": 4,
+      "detail": "advisories vs a week ago",
+      "metric": "advisories",
+      "repo": "agentdoor",
+      "severity": "high"
+    },
+    {
       "baseline": 12,
-      "current": 13,
+      "current": 14,
       "detail": "advisories vs a week ago",
       "metric": "advisories",
       "repo": "auditglimmer",
@@ -20,11 +36,35 @@
       "severity": "high"
     },
     {
+      "baseline": 7,
+      "current": 8,
+      "detail": "advisories vs a week ago",
+      "metric": "advisories",
+      "repo": "halflife",
+      "severity": "high"
+    },
+    {
       "baseline": 0,
-      "current": 1,
+      "current": 3,
       "detail": "advisories vs a week ago",
       "metric": "advisories",
       "repo": "metric-mirage",
+      "severity": "high"
+    },
+    {
+      "baseline": 102,
+      "current": 104,
+      "detail": "advisories vs a week ago",
+      "metric": "advisories",
+      "repo": "rewardshield",
+      "severity": "high"
+    },
+    {
+      "baseline": 43,
+      "current": 44,
+      "detail": "advisories vs a week ago",
+      "metric": "advisories",
+      "repo": "rsna-knee-abnormality-detection",
       "severity": "high"
     },
     {
@@ -45,7 +85,7 @@
           "advisories_latest": 0,
           "availability": null,
           "ci_success_rate": null,
-          "days_observed": 25,
+          "days_observed": 26,
           "latency_p50_ms": null,
           "latency_p95_ms": null,
           "measurement_failures": 0,
@@ -71,7 +111,7 @@
           "advisories_latest": 0,
           "availability": null,
           "ci_success_rate": null,
-          "days_observed": 25,
+          "days_observed": 26,
           "latency_p50_ms": null,
           "latency_p95_ms": null,
           "measurement_failures": 0,
@@ -85,43 +125,43 @@
       "insufficient_data": [],
       "windows": {
         "30": {
-          "advisories_delta": 0,
-          "advisories_latest": 0,
+          "advisories_delta": 1,
+          "advisories_latest": 1,
           "availability": null,
           "ci_success_rate": null,
-          "days_observed": 25,
+          "days_observed": 26,
           "latency_p50_ms": null,
           "latency_p95_ms": null,
           "measurement_failures": 0,
-          "test_duration_median_s": 2.92,
+          "test_duration_median_s": 2.87,
           "test_pass_rate": 1.0,
-          "test_runs": 25
+          "test_runs": 26
         },
         "7": {
-          "advisories_delta": 0,
-          "advisories_latest": 0,
+          "advisories_delta": 1,
+          "advisories_latest": 1,
           "availability": null,
           "ci_success_rate": null,
           "days_observed": 7,
           "latency_p50_ms": null,
           "latency_p95_ms": null,
           "measurement_failures": 0,
-          "test_duration_median_s": 2.67,
+          "test_duration_median_s": 2.52,
           "test_pass_rate": 1.0,
           "test_runs": 7
         },
         "90": {
-          "advisories_delta": 0,
-          "advisories_latest": 0,
+          "advisories_delta": 1,
+          "advisories_latest": 1,
           "availability": null,
           "ci_success_rate": null,
-          "days_observed": 25,
+          "days_observed": 26,
           "latency_p50_ms": null,
           "latency_p95_ms": null,
           "measurement_failures": 0,
-          "test_duration_median_s": 2.92,
+          "test_duration_median_s": 2.87,
           "test_pass_rate": 1.0,
-          "test_runs": 25
+          "test_runs": 26
         }
       }
     },
@@ -133,453 +173,13 @@
           "advisories_latest": 0,
           "availability": null,
           "ci_success_rate": null,
-          "days_observed": 25,
+          "days_observed": 26,
           "latency_p50_ms": null,
           "latency_p95_ms": null,
           "measurement_failures": 0,
-          "test_duration_median_s": 3.57,
+          "test_duration_median_s": 3.44,
           "test_pass_rate": 1.0,
-          "test_runs": 25
-        },
-        "7": {
-          "advisories_delta": 0,
-          "advisories_latest": 0,
-          "availability": null,
-          "ci_success_rate": null,
-          "days_observed": 7,
-          "latency_p50_ms": null,
-          "latency_p95_ms": null,
-          "measurement_failures": 0,
-          "test_duration_median_s": 3.62,
-          "test_pass_rate": 1.0,
-          "test_runs": 7
-        },
-        "90": {
-          "advisories_delta": 0,
-          "advisories_latest": 0,
-          "availability": null,
-          "ci_success_rate": null,
-          "days_observed": 25,
-          "latency_p50_ms": null,
-          "latency_p95_ms": null,
-          "measurement_failures": 0,
-          "test_duration_median_s": 3.57,
-          "test_pass_rate": 1.0,
-          "test_runs": 25
-        }
-      }
-    },
-    "agentdoor": {
-      "insufficient_data": [],
-      "windows": {
-        "30": {
-          "advisories_delta": 3,
-          "advisories_latest": 3,
-          "availability": 1.0,
-          "ci_success_rate": 1.0,
-          "days_observed": 25,
-          "latency_p50_ms": 418,
-          "latency_p95_ms": 555,
-          "measurement_failures": 0,
-          "test_duration_median_s": null,
-          "test_pass_rate": null,
-          "test_runs": 0
-        },
-        "7": {
-          "advisories_delta": 0,
-          "advisories_latest": 3,
-          "availability": 1.0,
-          "ci_success_rate": 1.0,
-          "days_observed": 7,
-          "latency_p50_ms": 462,
-          "latency_p95_ms": 509,
-          "measurement_failures": 0,
-          "test_duration_median_s": null,
-          "test_pass_rate": null,
-          "test_runs": 0
-        },
-        "90": {
-          "advisories_delta": 3,
-          "advisories_latest": 3,
-          "availability": 1.0,
-          "ci_success_rate": 1.0,
-          "days_observed": 25,
-          "latency_p50_ms": 418,
-          "latency_p95_ms": 555,
-          "measurement_failures": 0,
-          "test_duration_median_s": null,
-          "test_pass_rate": null,
-          "test_runs": 0
-        }
-      }
-    },
-    "amanshift": {
-      "insufficient_data": [],
-      "windows": {
-        "30": {
-          "advisories_delta": 36,
-          "advisories_latest": 38,
-          "availability": null,
-          "ci_success_rate": 1.0,
-          "days_observed": 25,
-          "latency_p50_ms": null,
-          "latency_p95_ms": null,
-          "measurement_failures": 0,
-          "test_duration_median_s": null,
-          "test_pass_rate": null,
-          "test_runs": 0
-        },
-        "7": {
-          "advisories_delta": 0,
-          "advisories_latest": 38,
-          "availability": null,
-          "ci_success_rate": 1.0,
-          "days_observed": 7,
-          "latency_p50_ms": null,
-          "latency_p95_ms": null,
-          "measurement_failures": 0,
-          "test_duration_median_s": null,
-          "test_pass_rate": null,
-          "test_runs": 0
-        },
-        "90": {
-          "advisories_delta": 36,
-          "advisories_latest": 38,
-          "availability": null,
-          "ci_success_rate": 1.0,
-          "days_observed": 25,
-          "latency_p50_ms": null,
-          "latency_p95_ms": null,
-          "measurement_failures": 0,
-          "test_duration_median_s": null,
-          "test_pass_rate": null,
-          "test_runs": 0
-        }
-      }
-    },
-    "auditglimmer": {
-      "insufficient_data": [],
-      "windows": {
-        "30": {
-          "advisories_delta": 5,
-          "advisories_latest": 13,
-          "availability": null,
-          "ci_success_rate": null,
-          "days_observed": 25,
-          "latency_p50_ms": null,
-          "latency_p95_ms": null,
-          "measurement_failures": 0,
-          "test_duration_median_s": null,
-          "test_pass_rate": null,
-          "test_runs": 0
-        },
-        "7": {
-          "advisories_delta": 1,
-          "advisories_latest": 13,
-          "availability": null,
-          "ci_success_rate": null,
-          "days_observed": 7,
-          "latency_p50_ms": null,
-          "latency_p95_ms": null,
-          "measurement_failures": 0,
-          "test_duration_median_s": null,
-          "test_pass_rate": null,
-          "test_runs": 0
-        },
-        "90": {
-          "advisories_delta": 5,
-          "advisories_latest": 13,
-          "availability": null,
-          "ci_success_rate": null,
-          "days_observed": 25,
-          "latency_p50_ms": null,
-          "latency_p95_ms": null,
-          "measurement_failures": 0,
-          "test_duration_median_s": null,
-          "test_pass_rate": null,
-          "test_runs": 0
-        }
-      }
-    },
-    "countersign": {
-      "insufficient_data": [],
-      "windows": {
-        "30": {
-          "advisories_delta": 1,
-          "advisories_latest": 10,
-          "availability": null,
-          "ci_success_rate": null,
-          "days_observed": 25,
-          "latency_p50_ms": null,
-          "latency_p95_ms": null,
-          "measurement_failures": 0,
-          "test_duration_median_s": null,
-          "test_pass_rate": null,
-          "test_runs": 0
-        },
-        "7": {
-          "advisories_delta": 1,
-          "advisories_latest": 10,
-          "availability": null,
-          "ci_success_rate": null,
-          "days_observed": 7,
-          "latency_p50_ms": null,
-          "latency_p95_ms": null,
-          "measurement_failures": 0,
-          "test_duration_median_s": null,
-          "test_pass_rate": null,
-          "test_runs": 0
-        },
-        "90": {
-          "advisories_delta": 1,
-          "advisories_latest": 10,
-          "availability": null,
-          "ci_success_rate": null,
-          "days_observed": 25,
-          "latency_p50_ms": null,
-          "latency_p95_ms": null,
-          "measurement_failures": 0,
-          "test_duration_median_s": null,
-          "test_pass_rate": null,
-          "test_runs": 0
-        }
-      }
-    },
-    "disputedesk": {
-      "insufficient_data": [],
-      "windows": {
-        "30": {
-          "advisories_delta": 0,
-          "advisories_latest": 0,
-          "availability": null,
-          "ci_success_rate": 1.0,
-          "days_observed": 25,
-          "latency_p50_ms": null,
-          "latency_p95_ms": null,
-          "measurement_failures": 0,
-          "test_duration_median_s": 3.17,
-          "test_pass_rate": 1.0,
-          "test_runs": 25
-        },
-        "7": {
-          "advisories_delta": 0,
-          "advisories_latest": 0,
-          "availability": null,
-          "ci_success_rate": 1.0,
-          "days_observed": 7,
-          "latency_p50_ms": null,
-          "latency_p95_ms": null,
-          "measurement_failures": 0,
-          "test_duration_median_s": 2.77,
-          "test_pass_rate": 1.0,
-          "test_runs": 7
-        },
-        "90": {
-          "advisories_delta": 0,
-          "advisories_latest": 0,
-          "availability": null,
-          "ci_success_rate": 1.0,
-          "days_observed": 25,
-          "latency_p50_ms": null,
-          "latency_p95_ms": null,
-          "measurement_failures": 0,
-          "test_duration_median_s": 3.17,
-          "test_pass_rate": 1.0,
-          "test_runs": 25
-        }
-      }
-    },
-    "driftlint": {
-      "insufficient_data": [],
-      "windows": {
-        "30": {
-          "advisories_delta": 0,
-          "advisories_latest": 0,
-          "availability": null,
-          "ci_success_rate": 1.0,
-          "days_observed": 25,
-          "latency_p50_ms": null,
-          "latency_p95_ms": null,
-          "measurement_failures": 0,
-          "test_duration_median_s": null,
-          "test_pass_rate": null,
-          "test_runs": 0
-        },
-        "7": {
-          "advisories_delta": 0,
-          "advisories_latest": 0,
-          "availability": null,
-          "ci_success_rate": 1.0,
-          "days_observed": 7,
-          "latency_p50_ms": null,
-          "latency_p95_ms": null,
-          "measurement_failures": 0,
-          "test_duration_median_s": null,
-          "test_pass_rate": null,
-          "test_runs": 0
-        },
-        "90": {
-          "advisories_delta": 0,
-          "advisories_latest": 0,
-          "availability": null,
-          "ci_success_rate": 1.0,
-          "days_observed": 25,
-          "latency_p50_ms": null,
-          "latency_p95_ms": null,
-          "measurement_failures": 0,
-          "test_duration_median_s": null,
-          "test_pass_rate": null,
-          "test_runs": 0
-        }
-      }
-    },
-    "halflife": {
-      "insufficient_data": [],
-      "windows": {
-        "30": {
-          "advisories_delta": 0,
-          "advisories_latest": 7,
-          "availability": null,
-          "ci_success_rate": 1.0,
-          "days_observed": 25,
-          "latency_p50_ms": null,
-          "latency_p95_ms": null,
-          "measurement_failures": 0,
-          "test_duration_median_s": 6.13,
-          "test_pass_rate": 1.0,
-          "test_runs": 25
-        },
-        "7": {
-          "advisories_delta": 0,
-          "advisories_latest": 7,
-          "availability": null,
-          "ci_success_rate": 1.0,
-          "days_observed": 7,
-          "latency_p50_ms": null,
-          "latency_p95_ms": null,
-          "measurement_failures": 0,
-          "test_duration_median_s": 6.18,
-          "test_pass_rate": 1.0,
-          "test_runs": 7
-        },
-        "90": {
-          "advisories_delta": 0,
-          "advisories_latest": 7,
-          "availability": null,
-          "ci_success_rate": 1.0,
-          "days_observed": 25,
-          "latency_p50_ms": null,
-          "latency_p95_ms": null,
-          "measurement_failures": 0,
-          "test_duration_median_s": 6.13,
-          "test_pass_rate": 1.0,
-          "test_runs": 25
-        }
-      }
-    },
-    "metric-mirage": {
-      "insufficient_data": [],
-      "windows": {
-        "30": {
-          "advisories_delta": 1,
-          "advisories_latest": 1,
-          "availability": 1.0,
-          "ci_success_rate": 1.0,
-          "days_observed": 25,
-          "latency_p50_ms": 40,
-          "latency_p95_ms": 157,
-          "measurement_failures": 0,
-          "test_duration_median_s": null,
-          "test_pass_rate": null,
-          "test_runs": 0
-        },
-        "7": {
-          "advisories_delta": 1,
-          "advisories_latest": 1,
-          "availability": 1.0,
-          "ci_success_rate": 1.0,
-          "days_observed": 7,
-          "latency_p50_ms": 50,
-          "latency_p95_ms": 136,
-          "measurement_failures": 0,
-          "test_duration_median_s": null,
-          "test_pass_rate": null,
-          "test_runs": 0
-        },
-        "90": {
-          "advisories_delta": 1,
-          "advisories_latest": 1,
-          "availability": 1.0,
-          "ci_success_rate": 1.0,
-          "days_observed": 25,
-          "latency_p50_ms": 40,
-          "latency_p95_ms": 157,
-          "measurement_failures": 0,
-          "test_duration_median_s": null,
-          "test_pass_rate": null,
-          "test_runs": 0
-        }
-      }
-    },
-    "payops-sentinel": {
-      "insufficient_data": [],
-      "windows": {
-        "30": {
-          "advisories_delta": 4,
-          "advisories_latest": 9,
-          "availability": null,
-          "ci_success_rate": 1.0,
-          "days_observed": 25,
-          "latency_p50_ms": null,
-          "latency_p95_ms": null,
-          "measurement_failures": 0,
-          "test_duration_median_s": null,
-          "test_pass_rate": null,
-          "test_runs": 0
-        },
-        "7": {
-          "advisories_delta": 0,
-          "advisories_latest": 9,
-          "availability": null,
-          "ci_success_rate": 1.0,
-          "days_observed": 7,
-          "latency_p50_ms": null,
-          "latency_p95_ms": null,
-          "measurement_failures": 0,
-          "test_duration_median_s": null,
-          "test_pass_rate": null,
-          "test_runs": 0
-        },
-        "90": {
-          "advisories_delta": 4,
-          "advisories_latest": 9,
-          "availability": null,
-          "ci_success_rate": 1.0,
-          "days_observed": 25,
-          "latency_p50_ms": null,
-          "latency_p95_ms": null,
-          "measurement_failures": 0,
-          "test_duration_median_s": null,
-          "test_pass_rate": null,
-          "test_runs": 0
-        }
-      }
-    },
-    "proofpath-ai": {
-      "insufficient_data": [],
-      "windows": {
-        "30": {
-          "advisories_delta": 0,
-          "advisories_latest": 0,
-          "availability": null,
-          "ci_success_rate": null,
-          "days_observed": 25,
-          "latency_p50_ms": null,
-          "latency_p95_ms": null,
-          "measurement_failures": 0,
-          "test_duration_median_s": 3.87,
-          "test_pass_rate": 1.0,
-          "test_runs": 25
+          "test_runs": 26
         },
         "7": {
           "advisories_delta": 0,
@@ -599,25 +199,69 @@
           "advisories_latest": 0,
           "availability": null,
           "ci_success_rate": null,
-          "days_observed": 25,
+          "days_observed": 26,
           "latency_p50_ms": null,
           "latency_p95_ms": null,
           "measurement_failures": 0,
-          "test_duration_median_s": 3.87,
+          "test_duration_median_s": 3.44,
           "test_pass_rate": 1.0,
-          "test_runs": 25
+          "test_runs": 26
         }
       }
     },
-    "rewardshield": {
+    "agentdoor": {
       "insufficient_data": [],
       "windows": {
         "30": {
-          "advisories_delta": 34,
-          "advisories_latest": 102,
+          "advisories_delta": 4,
+          "advisories_latest": 4,
+          "availability": 1.0,
+          "ci_success_rate": 1.0,
+          "days_observed": 26,
+          "latency_p50_ms": 418,
+          "latency_p95_ms": 555,
+          "measurement_failures": 0,
+          "test_duration_median_s": null,
+          "test_pass_rate": null,
+          "test_runs": 0
+        },
+        "7": {
+          "advisories_delta": 1,
+          "advisories_latest": 4,
+          "availability": 1.0,
+          "ci_success_rate": 1.0,
+          "days_observed": 7,
+          "latency_p50_ms": 478,
+          "latency_p95_ms": 525,
+          "measurement_failures": 0,
+          "test_duration_median_s": null,
+          "test_pass_rate": null,
+          "test_runs": 0
+        },
+        "90": {
+          "advisories_delta": 4,
+          "advisories_latest": 4,
+          "availability": 1.0,
+          "ci_success_rate": 1.0,
+          "days_observed": 26,
+          "latency_p50_ms": 418,
+          "latency_p95_ms": 555,
+          "measurement_failures": 0,
+          "test_duration_median_s": null,
+          "test_pass_rate": null,
+          "test_runs": 0
+        }
+      }
+    },
+    "amanshift": {
+      "insufficient_data": [],
+      "windows": {
+        "30": {
+          "advisories_delta": 35,
+          "advisories_latest": 37,
           "availability": null,
           "ci_success_rate": 1.0,
-          "days_observed": 25,
+          "days_observed": 26,
           "latency_p50_ms": null,
           "latency_p95_ms": null,
           "measurement_failures": 0,
@@ -626,8 +270,8 @@
           "test_runs": 0
         },
         "7": {
-          "advisories_delta": 0,
-          "advisories_latest": 102,
+          "advisories_delta": -1,
+          "advisories_latest": 37,
           "availability": null,
           "ci_success_rate": 1.0,
           "days_observed": 7,
@@ -639,11 +283,407 @@
           "test_runs": 0
         },
         "90": {
-          "advisories_delta": 34,
-          "advisories_latest": 102,
+          "advisories_delta": 35,
+          "advisories_latest": 37,
           "availability": null,
           "ci_success_rate": 1.0,
-          "days_observed": 25,
+          "days_observed": 26,
+          "latency_p50_ms": null,
+          "latency_p95_ms": null,
+          "measurement_failures": 0,
+          "test_duration_median_s": null,
+          "test_pass_rate": null,
+          "test_runs": 0
+        }
+      }
+    },
+    "auditglimmer": {
+      "insufficient_data": [],
+      "windows": {
+        "30": {
+          "advisories_delta": 6,
+          "advisories_latest": 14,
+          "availability": null,
+          "ci_success_rate": null,
+          "days_observed": 26,
+          "latency_p50_ms": null,
+          "latency_p95_ms": null,
+          "measurement_failures": 0,
+          "test_duration_median_s": null,
+          "test_pass_rate": null,
+          "test_runs": 0
+        },
+        "7": {
+          "advisories_delta": 1,
+          "advisories_latest": 14,
+          "availability": null,
+          "ci_success_rate": null,
+          "days_observed": 7,
+          "latency_p50_ms": null,
+          "latency_p95_ms": null,
+          "measurement_failures": 0,
+          "test_duration_median_s": null,
+          "test_pass_rate": null,
+          "test_runs": 0
+        },
+        "90": {
+          "advisories_delta": 6,
+          "advisories_latest": 14,
+          "availability": null,
+          "ci_success_rate": null,
+          "days_observed": 26,
+          "latency_p50_ms": null,
+          "latency_p95_ms": null,
+          "measurement_failures": 0,
+          "test_duration_median_s": null,
+          "test_pass_rate": null,
+          "test_runs": 0
+        }
+      }
+    },
+    "countersign": {
+      "insufficient_data": [],
+      "windows": {
+        "30": {
+          "advisories_delta": 1,
+          "advisories_latest": 10,
+          "availability": null,
+          "ci_success_rate": null,
+          "days_observed": 26,
+          "latency_p50_ms": null,
+          "latency_p95_ms": null,
+          "measurement_failures": 0,
+          "test_duration_median_s": null,
+          "test_pass_rate": null,
+          "test_runs": 0
+        },
+        "7": {
+          "advisories_delta": 0,
+          "advisories_latest": 10,
+          "availability": null,
+          "ci_success_rate": null,
+          "days_observed": 7,
+          "latency_p50_ms": null,
+          "latency_p95_ms": null,
+          "measurement_failures": 0,
+          "test_duration_median_s": null,
+          "test_pass_rate": null,
+          "test_runs": 0
+        },
+        "90": {
+          "advisories_delta": 1,
+          "advisories_latest": 10,
+          "availability": null,
+          "ci_success_rate": null,
+          "days_observed": 26,
+          "latency_p50_ms": null,
+          "latency_p95_ms": null,
+          "measurement_failures": 0,
+          "test_duration_median_s": null,
+          "test_pass_rate": null,
+          "test_runs": 0
+        }
+      }
+    },
+    "disputedesk": {
+      "insufficient_data": [],
+      "windows": {
+        "30": {
+          "advisories_delta": 0,
+          "advisories_latest": 0,
+          "availability": null,
+          "ci_success_rate": 1.0,
+          "days_observed": 26,
+          "latency_p50_ms": null,
+          "latency_p95_ms": null,
+          "measurement_failures": 0,
+          "test_duration_median_s": 3.17,
+          "test_pass_rate": 1.0,
+          "test_runs": 26
+        },
+        "7": {
+          "advisories_delta": 0,
+          "advisories_latest": 0,
+          "availability": null,
+          "ci_success_rate": 1.0,
+          "days_observed": 7,
+          "latency_p50_ms": null,
+          "latency_p95_ms": null,
+          "measurement_failures": 0,
+          "test_duration_median_s": 2.97,
+          "test_pass_rate": 1.0,
+          "test_runs": 7
+        },
+        "90": {
+          "advisories_delta": 0,
+          "advisories_latest": 0,
+          "availability": null,
+          "ci_success_rate": 1.0,
+          "days_observed": 26,
+          "latency_p50_ms": null,
+          "latency_p95_ms": null,
+          "measurement_failures": 0,
+          "test_duration_median_s": 3.17,
+          "test_pass_rate": 1.0,
+          "test_runs": 26
+        }
+      }
+    },
+    "driftlint": {
+      "insufficient_data": [],
+      "windows": {
+        "30": {
+          "advisories_delta": 0,
+          "advisories_latest": 0,
+          "availability": null,
+          "ci_success_rate": 1.0,
+          "days_observed": 26,
+          "latency_p50_ms": null,
+          "latency_p95_ms": null,
+          "measurement_failures": 0,
+          "test_duration_median_s": null,
+          "test_pass_rate": null,
+          "test_runs": 0
+        },
+        "7": {
+          "advisories_delta": 0,
+          "advisories_latest": 0,
+          "availability": null,
+          "ci_success_rate": 1.0,
+          "days_observed": 7,
+          "latency_p50_ms": null,
+          "latency_p95_ms": null,
+          "measurement_failures": 0,
+          "test_duration_median_s": null,
+          "test_pass_rate": null,
+          "test_runs": 0
+        },
+        "90": {
+          "advisories_delta": 0,
+          "advisories_latest": 0,
+          "availability": null,
+          "ci_success_rate": 1.0,
+          "days_observed": 26,
+          "latency_p50_ms": null,
+          "latency_p95_ms": null,
+          "measurement_failures": 0,
+          "test_duration_median_s": null,
+          "test_pass_rate": null,
+          "test_runs": 0
+        }
+      }
+    },
+    "halflife": {
+      "insufficient_data": [],
+      "windows": {
+        "30": {
+          "advisories_delta": 1,
+          "advisories_latest": 8,
+          "availability": null,
+          "ci_success_rate": 1.0,
+          "days_observed": 26,
+          "latency_p50_ms": null,
+          "latency_p95_ms": null,
+          "measurement_failures": 0,
+          "test_duration_median_s": 6.11,
+          "test_pass_rate": 1.0,
+          "test_runs": 26
+        },
+        "7": {
+          "advisories_delta": 1,
+          "advisories_latest": 8,
+          "availability": null,
+          "ci_success_rate": 1.0,
+          "days_observed": 7,
+          "latency_p50_ms": null,
+          "latency_p95_ms": null,
+          "measurement_failures": 0,
+          "test_duration_median_s": 6.03,
+          "test_pass_rate": 1.0,
+          "test_runs": 7
+        },
+        "90": {
+          "advisories_delta": 1,
+          "advisories_latest": 8,
+          "availability": null,
+          "ci_success_rate": 1.0,
+          "days_observed": 26,
+          "latency_p50_ms": null,
+          "latency_p95_ms": null,
+          "measurement_failures": 0,
+          "test_duration_median_s": 6.11,
+          "test_pass_rate": 1.0,
+          "test_runs": 26
+        }
+      }
+    },
+    "metric-mirage": {
+      "insufficient_data": [],
+      "windows": {
+        "30": {
+          "advisories_delta": 3,
+          "advisories_latest": 3,
+          "availability": 1.0,
+          "ci_success_rate": 1.0,
+          "days_observed": 26,
+          "latency_p50_ms": 39,
+          "latency_p95_ms": 157,
+          "measurement_failures": 0,
+          "test_duration_median_s": null,
+          "test_pass_rate": null,
+          "test_runs": 0
+        },
+        "7": {
+          "advisories_delta": 3,
+          "advisories_latest": 3,
+          "availability": 1.0,
+          "ci_success_rate": 1.0,
+          "days_observed": 7,
+          "latency_p50_ms": 50,
+          "latency_p95_ms": 135,
+          "measurement_failures": 0,
+          "test_duration_median_s": null,
+          "test_pass_rate": null,
+          "test_runs": 0
+        },
+        "90": {
+          "advisories_delta": 3,
+          "advisories_latest": 3,
+          "availability": 1.0,
+          "ci_success_rate": 1.0,
+          "days_observed": 26,
+          "latency_p50_ms": 39,
+          "latency_p95_ms": 157,
+          "measurement_failures": 0,
+          "test_duration_median_s": null,
+          "test_pass_rate": null,
+          "test_runs": 0
+        }
+      }
+    },
+    "payops-sentinel": {
+      "insufficient_data": [],
+      "windows": {
+        "30": {
+          "advisories_delta": 4,
+          "advisories_latest": 9,
+          "availability": null,
+          "ci_success_rate": 1.0,
+          "days_observed": 26,
+          "latency_p50_ms": null,
+          "latency_p95_ms": null,
+          "measurement_failures": 0,
+          "test_duration_median_s": null,
+          "test_pass_rate": null,
+          "test_runs": 0
+        },
+        "7": {
+          "advisories_delta": 0,
+          "advisories_latest": 9,
+          "availability": null,
+          "ci_success_rate": 1.0,
+          "days_observed": 7,
+          "latency_p50_ms": null,
+          "latency_p95_ms": null,
+          "measurement_failures": 0,
+          "test_duration_median_s": null,
+          "test_pass_rate": null,
+          "test_runs": 0
+        },
+        "90": {
+          "advisories_delta": 4,
+          "advisories_latest": 9,
+          "availability": null,
+          "ci_success_rate": 1.0,
+          "days_observed": 26,
+          "latency_p50_ms": null,
+          "latency_p95_ms": null,
+          "measurement_failures": 0,
+          "test_duration_median_s": null,
+          "test_pass_rate": null,
+          "test_runs": 0
+        }
+      }
+    },
+    "proofpath-ai": {
+      "insufficient_data": [],
+      "windows": {
+        "30": {
+          "advisories_delta": 0,
+          "advisories_latest": 0,
+          "availability": null,
+          "ci_success_rate": null,
+          "days_observed": 26,
+          "latency_p50_ms": null,
+          "latency_p95_ms": null,
+          "measurement_failures": 0,
+          "test_duration_median_s": 3.82,
+          "test_pass_rate": 1.0,
+          "test_runs": 26
+        },
+        "7": {
+          "advisories_delta": 0,
+          "advisories_latest": 0,
+          "availability": null,
+          "ci_success_rate": null,
+          "days_observed": 7,
+          "latency_p50_ms": null,
+          "latency_p95_ms": null,
+          "measurement_failures": 0,
+          "test_duration_median_s": 3.27,
+          "test_pass_rate": 1.0,
+          "test_runs": 7
+        },
+        "90": {
+          "advisories_delta": 0,
+          "advisories_latest": 0,
+          "availability": null,
+          "ci_success_rate": null,
+          "days_observed": 26,
+          "latency_p50_ms": null,
+          "latency_p95_ms": null,
+          "measurement_failures": 0,
+          "test_duration_median_s": 3.82,
+          "test_pass_rate": 1.0,
+          "test_runs": 26
+        }
+      }
+    },
+    "rewardshield": {
+      "insufficient_data": [],
+      "windows": {
+        "30": {
+          "advisories_delta": 36,
+          "advisories_latest": 104,
+          "availability": null,
+          "ci_success_rate": 1.0,
+          "days_observed": 26,
+          "latency_p50_ms": null,
+          "latency_p95_ms": null,
+          "measurement_failures": 0,
+          "test_duration_median_s": null,
+          "test_pass_rate": null,
+          "test_runs": 0
+        },
+        "7": {
+          "advisories_delta": 2,
+          "advisories_latest": 104,
+          "availability": null,
+          "ci_success_rate": 1.0,
+          "days_observed": 7,
+          "latency_p50_ms": null,
+          "latency_p95_ms": null,
+          "measurement_failures": 0,
+          "test_duration_median_s": null,
+          "test_pass_rate": null,
+          "test_runs": 0
+        },
+        "90": {
+          "advisories_delta": 36,
+          "advisories_latest": 104,
+          "availability": null,
+          "ci_success_rate": 1.0,
+          "days_observed": 26,
           "latency_p50_ms": null,
           "latency_p95_ms": null,
           "measurement_failures": 0,
@@ -657,11 +697,11 @@
       "insufficient_data": [],
       "windows": {
         "30": {
-          "advisories_delta": 0,
-          "advisories_latest": 43,
+          "advisories_delta": 1,
+          "advisories_latest": 44,
           "availability": null,
           "ci_success_rate": null,
-          "days_observed": 25,
+          "days_observed": 26,
           "latency_p50_ms": null,
           "latency_p95_ms": null,
           "measurement_failures": 0,
@@ -670,8 +710,8 @@
           "test_runs": 0
         },
         "7": {
-          "advisories_delta": 0,
-          "advisories_latest": 43,
+          "advisories_delta": 1,
+          "advisories_latest": 44,
           "availability": null,
           "ci_success_rate": null,
           "days_observed": 7,
@@ -683,11 +723,11 @@
           "test_runs": 0
         },
         "90": {
-          "advisories_delta": 0,
-          "advisories_latest": 43,
+          "advisories_delta": 1,
+          "advisories_latest": 44,
           "availability": null,
           "ci_success_rate": null,
-          "days_observed": 25,
+          "days_observed": 26,
           "latency_p50_ms": null,
           "latency_p95_ms": null,
           "measurement_failures": 0,
@@ -705,8 +745,8 @@
           "advisories_latest": 14,
           "availability": 1.0,
           "ci_success_rate": 1.0,
-          "days_observed": 25,
-          "latency_p50_ms": 304,
+          "days_observed": 26,
+          "latency_p50_ms": 302,
           "latency_p95_ms": 586,
           "measurement_failures": 0,
           "test_duration_median_s": null,
@@ -714,13 +754,13 @@
           "test_runs": 0
         },
         "7": {
-          "advisories_delta": 2,
+          "advisories_delta": 1,
           "advisories_latest": 14,
           "availability": 1.0,
           "ci_success_rate": 1.0,
           "days_observed": 7,
-          "latency_p50_ms": 318,
-          "latency_p95_ms": 504,
+          "latency_p50_ms": 304,
+          "latency_p95_ms": 495,
           "measurement_failures": 0,
           "test_duration_median_s": null,
           "test_pass_rate": null,
@@ -731,8 +771,8 @@
           "advisories_latest": 14,
           "availability": 1.0,
           "ci_success_rate": 1.0,
-          "days_observed": 25,
-          "latency_p50_ms": 304,
+          "days_observed": 26,
+          "latency_p50_ms": 302,
           "latency_p95_ms": 586,
           "measurement_failures": 0,
           "test_duration_median_s": null,
@@ -749,13 +789,13 @@
           "advisories_latest": 0,
           "availability": null,
           "ci_success_rate": 1.0,
-          "days_observed": 25,
+          "days_observed": 26,
           "latency_p50_ms": null,
           "latency_p95_ms": null,
           "measurement_failures": 0,
           "test_duration_median_s": 3.42,
           "test_pass_rate": 1.0,
-          "test_runs": 25
+          "test_runs": 26
         },
         "7": {
           "advisories_delta": 0,
@@ -766,7 +806,7 @@
           "latency_p50_ms": null,
           "latency_p95_ms": null,
           "measurement_failures": 0,
-          "test_duration_median_s": 3.52,
+          "test_duration_median_s": 3.42,
           "test_pass_rate": 1.0,
           "test_runs": 7
         },
@@ -775,13 +815,13 @@
           "advisories_latest": 0,
           "availability": null,
           "ci_success_rate": 1.0,
-          "days_observed": 25,
+          "days_observed": 26,
           "latency_p50_ms": null,
           "latency_p95_ms": null,
           "measurement_failures": 0,
           "test_duration_median_s": 3.42,
           "test_pass_rate": 1.0,
-          "test_runs": 25
+          "test_runs": 26
         }
       }
     }
@@ -1256,6 +1296,25 @@
         },
         "ci": null,
         "date": "2026-12-21",
+        "failures": 0,
+        "latency_p50_ms": null,
+        "test_duration_s": null,
+        "test_pass_rate": null,
+        "test_status": null,
+        "tests": null
+      },
+      {
+        "advisories": 0,
+        "availability": null,
+        "by_severity": {
+          "CRITICAL": 0,
+          "HIGH": 0,
+          "LOW": 0,
+          "MEDIUM": 0,
+          "UNKNOWN": 0
+        },
+        "ci": null,
+        "date": "2026-12-22",
         "failures": 0,
         "latency_p50_ms": null,
         "test_duration_s": null,
@@ -1739,6 +1798,25 @@
         "test_pass_rate": 1.0,
         "test_status": "passed",
         "tests": 141
+      },
+      {
+        "advisories": 1,
+        "availability": null,
+        "by_severity": {
+          "CRITICAL": 0,
+          "HIGH": 0,
+          "LOW": 0,
+          "MEDIUM": 1,
+          "UNKNOWN": 0
+        },
+        "ci": null,
+        "date": "2026-12-22",
+        "failures": 0,
+        "latency_p50_ms": null,
+        "test_duration_s": 2.22,
+        "test_pass_rate": 1.0,
+        "test_status": "passed",
+        "tests": 141
       }
     ],
     "action-graph-ai": [
@@ -2213,6 +2291,25 @@
         "failures": 0,
         "latency_p50_ms": null,
         "test_duration_s": 2.77,
+        "test_pass_rate": 1.0,
+        "test_status": "passed",
+        "tests": 34
+      },
+      {
+        "advisories": 0,
+        "availability": null,
+        "by_severity": {
+          "CRITICAL": 0,
+          "HIGH": 0,
+          "LOW": 0,
+          "MEDIUM": 0,
+          "UNKNOWN": 0
+        },
+        "ci": null,
+        "date": "2026-12-22",
+        "failures": 0,
+        "latency_p50_ms": null,
+        "test_duration_s": 3.27,
         "test_pass_rate": 1.0,
         "test_status": "passed",
         "tests": 34
@@ -2693,6 +2790,25 @@
         "test_pass_rate": null,
         "test_status": null,
         "tests": null
+      },
+      {
+        "advisories": 4,
+        "availability": 1.0,
+        "by_severity": {
+          "CRITICAL": 1,
+          "HIGH": 3,
+          "LOW": 0,
+          "MEDIUM": 0,
+          "UNKNOWN": 0
+        },
+        "ci": "success",
+        "date": "2026-12-22",
+        "failures": 0,
+        "latency_p50_ms": 513,
+        "test_duration_s": null,
+        "test_pass_rate": null,
+        "test_status": null,
+        "tests": null
       }
     ],
     "amanshift": [
@@ -3164,6 +3280,25 @@
         },
         "ci": "success",
         "date": "2026-12-21",
+        "failures": 0,
+        "latency_p50_ms": null,
+        "test_duration_s": null,
+        "test_pass_rate": null,
+        "test_status": null,
+        "tests": null
+      },
+      {
+        "advisories": 37,
+        "availability": null,
+        "by_severity": {
+          "CRITICAL": 1,
+          "HIGH": 2,
+          "LOW": 25,
+          "MEDIUM": 9,
+          "UNKNOWN": 0
+        },
+        "ci": "success",
+        "date": "2026-12-22",
         "failures": 0,
         "latency_p50_ms": null,
         "test_duration_s": null,
@@ -3647,6 +3782,25 @@
         "test_pass_rate": null,
         "test_status": null,
         "tests": null
+      },
+      {
+        "advisories": 14,
+        "availability": null,
+        "by_severity": {
+          "CRITICAL": 1,
+          "HIGH": 2,
+          "LOW": 0,
+          "MEDIUM": 11,
+          "UNKNOWN": 0
+        },
+        "ci": null,
+        "date": "2026-12-22",
+        "failures": 0,
+        "latency_p50_ms": null,
+        "test_duration_s": null,
+        "test_pass_rate": null,
+        "test_status": null,
+        "tests": null
       }
     ],
     "countersign": [
@@ -4118,6 +4272,25 @@
         },
         "ci": null,
         "date": "2026-12-21",
+        "failures": 0,
+        "latency_p50_ms": null,
+        "test_duration_s": null,
+        "test_pass_rate": null,
+        "test_status": null,
+        "tests": null
+      },
+      {
+        "advisories": 10,
+        "availability": null,
+        "by_severity": {
+          "CRITICAL": 1,
+          "HIGH": 3,
+          "LOW": 0,
+          "MEDIUM": 6,
+          "UNKNOWN": 0
+        },
+        "ci": null,
+        "date": "2026-12-22",
         "failures": 0,
         "latency_p50_ms": null,
         "test_duration_s": null,
@@ -4601,6 +4774,25 @@
         "test_pass_rate": 1.0,
         "test_status": "passed",
         "tests": 349
+      },
+      {
+        "advisories": 0,
+        "availability": null,
+        "by_severity": {
+          "CRITICAL": 0,
+          "HIGH": 0,
+          "LOW": 0,
+          "MEDIUM": 0,
+          "UNKNOWN": 0
+        },
+        "ci": "success",
+        "date": "2026-12-22",
+        "failures": 0,
+        "latency_p50_ms": null,
+        "test_duration_s": 3.87,
+        "test_pass_rate": 1.0,
+        "test_status": "passed",
+        "tests": 349
       }
     ],
     "driftlint": [
@@ -5072,6 +5264,25 @@
         },
         "ci": "success",
         "date": "2026-12-21",
+        "failures": 0,
+        "latency_p50_ms": null,
+        "test_duration_s": null,
+        "test_pass_rate": null,
+        "test_status": null,
+        "tests": null
+      },
+      {
+        "advisories": 0,
+        "availability": null,
+        "by_severity": {
+          "CRITICAL": 0,
+          "HIGH": 0,
+          "LOW": 0,
+          "MEDIUM": 0,
+          "UNKNOWN": 0
+        },
+        "ci": "success",
+        "date": "2026-12-22",
         "failures": 0,
         "latency_p50_ms": null,
         "test_duration_s": null,
@@ -5555,6 +5766,25 @@
         "test_pass_rate": 1.0,
         "test_status": "passed",
         "tests": 160
+      },
+      {
+        "advisories": 8,
+        "availability": null,
+        "by_severity": {
+          "CRITICAL": 0,
+          "HIGH": 2,
+          "LOW": 1,
+          "MEDIUM": 5,
+          "UNKNOWN": 0
+        },
+        "ci": "success",
+        "date": "2026-12-22",
+        "failures": 0,
+        "latency_p50_ms": null,
+        "test_duration_s": 6.03,
+        "test_pass_rate": 1.0,
+        "test_status": "passed",
+        "tests": 160
       }
     ],
     "metric-mirage": [
@@ -6032,6 +6262,25 @@
         "test_pass_rate": null,
         "test_status": null,
         "tests": null
+      },
+      {
+        "advisories": 3,
+        "availability": 1.0,
+        "by_severity": {
+          "CRITICAL": 1,
+          "HIGH": 2,
+          "LOW": 0,
+          "MEDIUM": 0,
+          "UNKNOWN": 0
+        },
+        "ci": "success",
+        "date": "2026-12-22",
+        "failures": 0,
+        "latency_p50_ms": 15,
+        "test_duration_s": null,
+        "test_pass_rate": null,
+        "test_status": null,
+        "tests": null
       }
     ],
     "payops-sentinel": [
@@ -6503,6 +6752,25 @@
         },
         "ci": "success",
         "date": "2026-12-21",
+        "failures": 0,
+        "latency_p50_ms": null,
+        "test_duration_s": null,
+        "test_pass_rate": null,
+        "test_status": null,
+        "tests": null
+      },
+      {
+        "advisories": 9,
+        "availability": null,
+        "by_severity": {
+          "CRITICAL": 1,
+          "HIGH": 4,
+          "LOW": 0,
+          "MEDIUM": 4,
+          "UNKNOWN": 0
+        },
+        "ci": "success",
+        "date": "2026-12-22",
         "failures": 0,
         "latency_p50_ms": null,
         "test_duration_s": null,
@@ -6986,6 +7254,25 @@
         "test_pass_rate": 1.0,
         "test_status": "passed",
         "tests": 33
+      },
+      {
+        "advisories": 0,
+        "availability": null,
+        "by_severity": {
+          "CRITICAL": 0,
+          "HIGH": 0,
+          "LOW": 0,
+          "MEDIUM": 0,
+          "UNKNOWN": 0
+        },
+        "ci": null,
+        "date": "2026-12-22",
+        "failures": 0,
+        "latency_p50_ms": null,
+        "test_duration_s": 3.57,
+        "test_pass_rate": 1.0,
+        "test_status": "passed",
+        "tests": 33
       }
     ],
     "rewardshield": [
@@ -7457,6 +7744,25 @@
         },
         "ci": "success",
         "date": "2026-12-21",
+        "failures": 0,
+        "latency_p50_ms": null,
+        "test_duration_s": null,
+        "test_pass_rate": null,
+        "test_status": null,
+        "tests": null
+      },
+      {
+        "advisories": 104,
+        "availability": null,
+        "by_severity": {
+          "CRITICAL": 8,
+          "HIGH": 42,
+          "LOW": 27,
+          "MEDIUM": 27,
+          "UNKNOWN": 0
+        },
+        "ci": "success",
+        "date": "2026-12-22",
         "failures": 0,
         "latency_p50_ms": null,
         "test_duration_s": null,
@@ -7940,6 +8246,25 @@
         "test_pass_rate": null,
         "test_status": null,
         "tests": null
+      },
+      {
+        "advisories": 44,
+        "availability": null,
+        "by_severity": {
+          "CRITICAL": 5,
+          "HIGH": 24,
+          "LOW": 0,
+          "MEDIUM": 15,
+          "UNKNOWN": 0
+        },
+        "ci": null,
+        "date": "2026-12-22",
+        "failures": 0,
+        "latency_p50_ms": null,
+        "test_duration_s": null,
+        "test_pass_rate": null,
+        "test_status": null,
+        "tests": null
       }
     ],
     "territory": [
@@ -8413,6 +8738,25 @@
         "date": "2026-12-21",
         "failures": 0,
         "latency_p50_ms": 322,
+        "test_duration_s": null,
+        "test_pass_rate": null,
+        "test_status": null,
+        "tests": null
+      },
+      {
+        "advisories": 14,
+        "availability": 1.0,
+        "by_severity": {
+          "CRITICAL": 2,
+          "HIGH": 2,
+          "LOW": 0,
+          "MEDIUM": 10,
+          "UNKNOWN": 0
+        },
+        "ci": "success",
+        "date": "2026-12-22",
+        "failures": 0,
+        "latency_p50_ms": 168,
         "test_duration_s": null,
         "test_pass_rate": null,
         "test_status": null,
@@ -8891,6 +9235,25 @@
         "failures": 0,
         "latency_p50_ms": null,
         "test_duration_s": 3.52,
+        "test_pass_rate": 1.0,
+        "test_status": "passed",
+        "tests": 59
+      },
+      {
+        "advisories": 0,
+        "availability": null,
+        "by_severity": {
+          "CRITICAL": 0,
+          "HIGH": 0,
+          "LOW": 0,
+          "MEDIUM": 0,
+          "UNKNOWN": 0
+        },
+        "ci": "success",
+        "date": "2026-12-22",
+        "failures": 0,
+        "latency_p50_ms": null,
+        "test_duration_s": 3.37,
         "test_pass_rate": 1.0,
         "test_status": "passed",
         "tests": 59
