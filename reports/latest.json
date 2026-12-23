@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "findings": [
     {
       "action": "Upgrade affected packages to patched versions and re-run tests.",
@@ -7,7 +7,15 @@
       "repo": "acceptguard",
       "rule": "vulnerable-dependencies",
       "severity": "high",
-      "title": "1 distinct known advisories across 1 pinned packages (pillow@13.0.0)"
+      "title": "2 distinct known advisories across 2 pinned packages (pillow@13.0.0, pypdf@7.1.1)"
+    },
+    {
+      "action": "Check hosting provider status and recent deploys.",
+      "kind": "observe",
+      "repo": "agentdoor",
+      "rule": "deployment-down",
+      "severity": "high",
+      "title": "Deployment https://agentdoor.shop unhealthy (status 503)"
     },
     {
       "action": "Upgrade affected packages to patched versions and re-run tests.",
@@ -15,7 +23,7 @@
       "repo": "agentdoor",
       "rule": "vulnerable-dependencies",
       "severity": "high",
-      "title": "4 distinct known advisories across 2 pinned packages (cross-spawn@7.0.6, mysql2@3.24.6)"
+      "title": "5 distinct known advisories across 3 pinned packages (cross-spawn@7.0.6, hono@4.13.19, mysql2@3.24.6)"
     },
     {
       "action": "Upgrade affected packages to patched versions and re-run tests.",
@@ -63,7 +71,7 @@
       "repo": "payops-sentinel",
       "rule": "vulnerable-dependencies",
       "severity": "high",
-      "title": "9 distinct known advisories across 3 pinned packages (cross-spawn@7.0.6, minimatch@10.2.6, postcss@8.4.31)"
+      "title": "10 distinct known advisories across 4 pinned packages (cross-spawn@7.0.6, minimatch@10.2.6, postcss@8.4.31, postcss-selector-parser@6.1.5)"
     },
     {
       "action": "Upgrade affected packages to patched versions and re-run tests.",
@@ -410,8 +418,8 @@
       "title": "Tests exist but no published coverage"
     }
   ],
-  "fingerprint": "64cf32ccc93796cd2802e2c24b3d8390111539216fc4c54146e7390667dce043",
-  "generated_at": "2026-12-22T09:24:16+00:00",
+  "fingerprint": "3e2fb73536a03cf2d18f7833e57dcf5fa310005567a64d68bce2d572cb37a689",
+  "generated_at": "2026-12-23T09:00:50+00:00",
   "repos": [
     {
       "archived": false,
@@ -437,7 +445,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 27,
+        "days_since_push": 28,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -451,15 +459,15 @@
       "repo": "acceptguard",
       "url": "https://github.com/shro-2002/acceptguard",
       "vulnerabilities": {
-        "advisories": 1,
+        "advisories": 2,
         "by_severity": {
           "CRITICAL": 0,
-          "HIGH": 0,
+          "HIGH": 1,
           "LOW": 0,
           "MEDIUM": 1,
           "UNKNOWN": 0
         },
-        "count": 1,
+        "count": 2,
         "ecosystems": [
           "PyPI"
         ],
@@ -476,6 +484,14 @@
             ],
             "package": "pillow",
             "version": "13.0.0"
+          },
+          {
+            "ecosystem": "PyPI",
+            "ids": [
+              "GHSA-vxwm-8m4v-3m2w"
+            ],
+            "package": "pypdf",
+            "version": "7.1.1"
           }
         ]
       }
@@ -504,7 +520,7 @@
       "errors": [],
       "health": {
         "community_score": 28,
-        "days_since_push": 51,
+        "days_since_push": 52,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -552,36 +568,36 @@
       },
       "default_branch": "main",
       "deployment": {
-        "error": null,
-        "latency_ms": 513,
-        "ok": true,
+        "error": "GET https://agentdoor.shop -\\> HTTP 503",
+        "latency_ms": null,
+        "ok": false,
         "samples": [
           {
-            "error": null,
-            "latency_ms": 491,
-            "ok": true,
-            "status": 200
+            "error": "GET https://agentdoor.shop -\\> HTTP 503",
+            "latency_ms": null,
+            "ok": false,
+            "status": 503
           },
           {
-            "error": null,
-            "latency_ms": 513,
-            "ok": true,
-            "status": 200
+            "error": "GET https://agentdoor.shop -\\> HTTP 503",
+            "latency_ms": null,
+            "ok": false,
+            "status": 503
           },
           {
-            "error": null,
-            "latency_ms": 525,
-            "ok": true,
-            "status": 200
+            "error": "GET https://agentdoor.shop -\\> HTTP 503",
+            "latency_ms": null,
+            "ok": false,
+            "status": 503
           }
         ],
-        "status": 200,
+        "status": 503,
         "url": "https://agentdoor.shop"
       },
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 30,
+        "days_since_push": 31,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -595,15 +611,15 @@
       "repo": "agentdoor",
       "url": "https://github.com/shro-2002/agentdoor",
       "vulnerabilities": {
-        "advisories": 4,
+        "advisories": 5,
         "by_severity": {
           "CRITICAL": 1,
           "HIGH": 3,
-          "LOW": 0,
+          "LOW": 1,
           "MEDIUM": 0,
           "UNKNOWN": 0
         },
-        "count": 4,
+        "count": 5,
         "ecosystems": [
           "npm"
         ],
@@ -623,6 +639,14 @@
             ],
             "package": "cross-spawn",
             "version": "7.0.6"
+          },
+          {
+            "ecosystem": "npm",
+            "ids": [
+              "GHSA-fchq-xxfc-3c5m"
+            ],
+            "package": "hono",
+            "version": "4.13.19"
           },
           {
             "ecosystem": "npm",
@@ -659,7 +683,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 30,
+        "days_since_push": 31,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -792,7 +816,7 @@
       "errors": [],
       "health": {
         "community_score": 57,
-        "days_since_push": 50,
+        "days_since_push": 51,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": true,
@@ -911,7 +935,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 65,
+        "days_since_push": 66,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -1003,7 +1027,7 @@
       "errors": [],
       "health": {
         "community_score": 28,
-        "days_since_push": 30,
+        "days_since_push": 31,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -1061,7 +1085,7 @@
       "errors": [],
       "health": {
         "community_score": 100,
-        "days_since_push": 67,
+        "days_since_push": 68,
         "has_dependabot": true,
         "has_readme": true,
         "has_security_policy": true,
@@ -1115,7 +1139,7 @@
       "errors": [],
       "health": {
         "community_score": 57,
-        "days_since_push": 37,
+        "days_since_push": 38,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -1217,7 +1241,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 63,
+        "days_since_push": 64,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -1262,24 +1286,24 @@
       "default_branch": "main",
       "deployment": {
         "error": null,
-        "latency_ms": 15,
+        "latency_ms": 77,
         "ok": true,
         "samples": [
           {
             "error": null,
-            "latency_ms": 50,
+            "latency_ms": 145,
             "ok": true,
             "status": 200
           },
           {
             "error": null,
-            "latency_ms": 11,
+            "latency_ms": 75,
             "ok": true,
             "status": 200
           },
           {
             "error": null,
-            "latency_ms": 15,
+            "latency_ms": 77,
             "ok": true,
             "status": 200
           }
@@ -1290,7 +1314,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 58,
+        "days_since_push": 59,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -1373,7 +1397,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 30,
+        "days_since_push": 31,
         "has_dependabot": true,
         "has_readme": true,
         "has_security_policy": false,
@@ -1387,15 +1411,15 @@
       "repo": "payops-sentinel",
       "url": "https://github.com/shro-2002/payops-sentinel",
       "vulnerabilities": {
-        "advisories": 9,
+        "advisories": 10,
         "by_severity": {
           "CRITICAL": 1,
           "HIGH": 4,
           "LOW": 0,
-          "MEDIUM": 4,
+          "MEDIUM": 5,
           "UNKNOWN": 0
         },
-        "count": 9,
+        "count": 10,
         "ecosystems": [
           "PyPI",
           "npm"
@@ -1436,6 +1460,14 @@
             ],
             "package": "postcss",
             "version": "8.4.31"
+          },
+          {
+            "ecosystem": "npm",
+            "ids": [
+              "GHSA-67xj-gfww-g738"
+            ],
+            "package": "postcss-selector-parser",
+            "version": "6.1.5"
           }
         ]
       }
@@ -1464,7 +1496,7 @@
       "errors": [],
       "health": {
         "community_score": 28,
-        "days_since_push": 30,
+        "days_since_push": 31,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -1522,7 +1554,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 30,
+        "days_since_push": 31,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -1787,7 +1819,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 64,
+        "days_since_push": 65,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -1907,24 +1939,24 @@
       "default_branch": "main",
       "deployment": {
         "error": null,
-        "latency_ms": 168,
+        "latency_ms": 418,
         "ok": true,
         "samples": [
           {
             "error": null,
-            "latency_ms": 338,
+            "latency_ms": 604,
             "ok": true,
             "status": 200
           },
           {
             "error": null,
-            "latency_ms": 168,
+            "latency_ms": 365,
             "ok": true,
             "status": 200
           },
           {
             "error": null,
-            "latency_ms": 163,
+            "latency_ms": 418,
             "ok": true,
             "status": 200
           }
@@ -1935,7 +1967,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 58,
+        "days_since_push": 59,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -2051,7 +2083,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 57,
+        "days_since_push": 58,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
