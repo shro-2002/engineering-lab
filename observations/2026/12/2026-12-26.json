@@ -1,0 +1,897 @@
+{
+  "date": "2026-12-26",
+  "measured_at": "2026-12-26T08:57:06+00:00",
+  "repos": [
+    {
+      "ci": {
+        "conclusion": null,
+        "has_workflows": false
+      },
+      "coverage": {
+        "percent": null,
+        "source": null
+      },
+      "deployment": {
+        "error": null,
+        "latency_ms": null,
+        "ok": null,
+        "samples": [],
+        "status": null,
+        "url": null
+      },
+      "errors": [],
+      "health": {
+        "community_score": 42,
+        "days_since_push": 31,
+        "has_dependabot": false,
+        "has_readme": true,
+        "has_security_policy": false,
+        "has_tests": true,
+        "license": "MIT",
+        "open_issues": 0,
+        "open_prs": 0
+      },
+      "repo": "acceptguard",
+      "tests": {
+        "commit": "5692e148f4b094b160cc3738b9e4ae218f9b98b3",
+        "duration_s": 3.62,
+        "errors": 0,
+        "failed": 0,
+        "install_duration_s": 15.07,
+        "pass_rate": 1.0,
+        "passed": 141,
+        "skipped": 0,
+        "status": "passed",
+        "tests": 141
+      },
+      "vulnerabilities": {
+        "advisories": 2,
+        "by_severity": {
+          "CRITICAL": 0,
+          "HIGH": 1,
+          "LOW": 0,
+          "MEDIUM": 1,
+          "UNKNOWN": 0
+        },
+        "count": 2,
+        "scanned_packages": 47,
+        "severity_lookup_failures": 0
+      }
+    },
+    {
+      "ci": {
+        "conclusion": null,
+        "has_workflows": false
+      },
+      "coverage": {
+        "percent": null,
+        "source": null
+      },
+      "deployment": {
+        "error": null,
+        "latency_ms": null,
+        "ok": null,
+        "samples": [],
+        "status": null,
+        "url": null
+      },
+      "errors": [],
+      "health": {
+        "community_score": 28,
+        "days_since_push": 55,
+        "has_dependabot": false,
+        "has_readme": true,
+        "has_security_policy": false,
+        "has_tests": true,
+        "license": null,
+        "open_issues": 36,
+        "open_prs": 0
+      },
+      "repo": "action-graph-ai",
+      "tests": {
+        "commit": "8ac7e8e611374e8328a80ffced2452540adaf41a",
+        "duration_s": 3.37,
+        "errors": 0,
+        "failed": 0,
+        "install_duration_s": 86.09,
+        "pass_rate": 1.0,
+        "passed": 34,
+        "skipped": 0,
+        "status": "passed",
+        "tests": 34
+      },
+      "vulnerabilities": {
+        "advisories": 0,
+        "by_severity": {
+          "CRITICAL": 0,
+          "HIGH": 0,
+          "LOW": 0,
+          "MEDIUM": 0,
+          "UNKNOWN": 0
+        },
+        "count": 0,
+        "scanned_packages": 8,
+        "severity_lookup_failures": 0
+      }
+    },
+    {
+      "ci": {
+        "conclusion": "success",
+        "has_workflows": true
+      },
+      "coverage": {
+        "percent": null,
+        "source": null
+      },
+      "deployment": {
+        "error": "GET https://agentdoor.shop -\\> HTTP 503",
+        "latency_ms": null,
+        "ok": false,
+        "samples": [
+          {
+            "error": "GET https://agentdoor.shop -\\> HTTP 503",
+            "latency_ms": null,
+            "ok": false,
+            "status": 503
+          },
+          {
+            "error": "GET https://agentdoor.shop -\\> HTTP 503",
+            "latency_ms": null,
+            "ok": false,
+            "status": 503
+          },
+          {
+            "error": "GET https://agentdoor.shop -\\> HTTP 503",
+            "latency_ms": null,
+            "ok": false,
+            "status": 503
+          }
+        ],
+        "status": 503,
+        "url": "https://agentdoor.shop"
+      },
+      "errors": [],
+      "health": {
+        "community_score": 42,
+        "days_since_push": 34,
+        "has_dependabot": false,
+        "has_readme": true,
+        "has_security_policy": false,
+        "has_tests": true,
+        "license": "MIT",
+        "open_issues": 0,
+        "open_prs": 0
+      },
+      "repo": "agentdoor",
+      "tests": null,
+      "vulnerabilities": {
+        "advisories": 5,
+        "by_severity": {
+          "CRITICAL": 1,
+          "HIGH": 3,
+          "LOW": 1,
+          "MEDIUM": 0,
+          "UNKNOWN": 0
+        },
+        "count": 5,
+        "scanned_packages": 255,
+        "severity_lookup_failures": 0
+      }
+    },
+    {
+      "ci": {
+        "conclusion": "success",
+        "has_workflows": true
+      },
+      "coverage": {
+        "percent": null,
+        "source": null
+      },
+      "deployment": {
+        "error": null,
+        "latency_ms": null,
+        "ok": null,
+        "samples": [],
+        "status": null,
+        "url": null
+      },
+      "errors": [],
+      "health": {
+        "community_score": 42,
+        "days_since_push": 34,
+        "has_dependabot": false,
+        "has_readme": true,
+        "has_security_policy": false,
+        "has_tests": true,
+        "license": "MIT",
+        "open_issues": 0,
+        "open_prs": 0
+      },
+      "repo": "amanshift",
+      "tests": null,
+      "vulnerabilities": {
+        "advisories": 37,
+        "by_severity": {
+          "CRITICAL": 1,
+          "HIGH": 2,
+          "LOW": 25,
+          "MEDIUM": 9,
+          "UNKNOWN": 0
+        },
+        "count": 37,
+        "scanned_packages": 546,
+        "severity_lookup_failures": 0
+      }
+    },
+    {
+      "ci": {
+        "conclusion": null,
+        "has_workflows": false
+      },
+      "coverage": {
+        "percent": null,
+        "source": null
+      },
+      "deployment": {
+        "error": null,
+        "latency_ms": null,
+        "ok": null,
+        "samples": [],
+        "status": null,
+        "url": null
+      },
+      "errors": [],
+      "health": {
+        "community_score": 57,
+        "days_since_push": 54,
+        "has_dependabot": false,
+        "has_readme": true,
+        "has_security_policy": true,
+        "has_tests": true,
+        "license": "Apache-2.0",
+        "open_issues": 0,
+        "open_prs": 0
+      },
+      "repo": "auditglimmer",
+      "tests": null,
+      "vulnerabilities": {
+        "advisories": 14,
+        "by_severity": {
+          "CRITICAL": 1,
+          "HIGH": 2,
+          "LOW": 0,
+          "MEDIUM": 11,
+          "UNKNOWN": 0
+        },
+        "count": 15,
+        "scanned_packages": 504,
+        "severity_lookup_failures": 0
+      }
+    },
+    {
+      "ci": {
+        "conclusion": null,
+        "has_workflows": false
+      },
+      "coverage": {
+        "percent": null,
+        "source": null
+      },
+      "deployment": {
+        "error": null,
+        "latency_ms": null,
+        "ok": null,
+        "samples": [],
+        "status": null,
+        "url": null
+      },
+      "errors": [],
+      "health": {
+        "community_score": 42,
+        "days_since_push": 69,
+        "has_dependabot": false,
+        "has_readme": true,
+        "has_security_policy": false,
+        "has_tests": true,
+        "license": "MIT",
+        "open_issues": 0,
+        "open_prs": 1
+      },
+      "repo": "countersign",
+      "tests": null,
+      "vulnerabilities": {
+        "advisories": 10,
+        "by_severity": {
+          "CRITICAL": 1,
+          "HIGH": 3,
+          "LOW": 0,
+          "MEDIUM": 6,
+          "UNKNOWN": 0
+        },
+        "count": 10,
+        "scanned_packages": 65,
+        "severity_lookup_failures": 0
+      }
+    },
+    {
+      "ci": {
+        "conclusion": "success",
+        "has_workflows": true
+      },
+      "coverage": {
+        "percent": null,
+        "source": null
+      },
+      "deployment": {
+        "error": null,
+        "latency_ms": null,
+        "ok": null,
+        "samples": [],
+        "status": null,
+        "url": null
+      },
+      "errors": [],
+      "health": {
+        "community_score": 28,
+        "days_since_push": 34,
+        "has_dependabot": false,
+        "has_readme": true,
+        "has_security_policy": false,
+        "has_tests": true,
+        "license": null,
+        "open_issues": 0,
+        "open_prs": 0
+      },
+      "repo": "disputedesk",
+      "tests": {
+        "commit": "45d700eee750733ae27deef6e91b8c2264620b62",
+        "duration_s": 3.72,
+        "errors": 0,
+        "failed": 0,
+        "install_duration_s": 10.42,
+        "pass_rate": 1.0,
+        "passed": 349,
+        "skipped": 0,
+        "status": "passed",
+        "tests": 349
+      },
+      "vulnerabilities": {
+        "advisories": 0,
+        "by_severity": {
+          "CRITICAL": 0,
+          "HIGH": 0,
+          "LOW": 0,
+          "MEDIUM": 0,
+          "UNKNOWN": 0
+        },
+        "count": 0,
+        "scanned_packages": 6,
+        "severity_lookup_failures": 0
+      }
+    },
+    {
+      "ci": {
+        "conclusion": "success",
+        "has_workflows": true
+      },
+      "coverage": {
+        "percent": null,
+        "source": null
+      },
+      "deployment": {
+        "error": null,
+        "latency_ms": null,
+        "ok": null,
+        "samples": [],
+        "status": null,
+        "url": null
+      },
+      "errors": [],
+      "health": {
+        "community_score": 100,
+        "days_since_push": 71,
+        "has_dependabot": true,
+        "has_readme": true,
+        "has_security_policy": true,
+        "has_tests": true,
+        "license": "MIT",
+        "open_issues": 0,
+        "open_prs": 8
+      },
+      "repo": "driftlint",
+      "tests": null,
+      "vulnerabilities": {
+        "advisories": 0,
+        "by_severity": {
+          "CRITICAL": 0,
+          "HIGH": 0,
+          "LOW": 0,
+          "MEDIUM": 0,
+          "UNKNOWN": 0
+        },
+        "count": 0,
+        "scanned_packages": 0,
+        "severity_lookup_failures": 0
+      }
+    },
+    {
+      "ci": {
+        "conclusion": "success",
+        "has_workflows": true
+      },
+      "coverage": {
+        "percent": null,
+        "source": null
+      },
+      "deployment": {
+        "error": null,
+        "latency_ms": null,
+        "ok": null,
+        "samples": [],
+        "status": null,
+        "url": null
+      },
+      "errors": [],
+      "health": {
+        "community_score": 57,
+        "days_since_push": 41,
+        "has_dependabot": false,
+        "has_readme": true,
+        "has_security_policy": false,
+        "has_tests": true,
+        "license": "Apache-2.0",
+        "open_issues": 0,
+        "open_prs": 0
+      },
+      "repo": "halflife",
+      "tests": {
+        "commit": "398b80131a5b8b8f7040b6599f8cc5178a718a22",
+        "duration_s": 5.58,
+        "errors": 0,
+        "failed": 0,
+        "install_duration_s": 16.69,
+        "pass_rate": 1.0,
+        "passed": 160,
+        "skipped": 0,
+        "status": "passed",
+        "tests": 160
+      },
+      "vulnerabilities": {
+        "advisories": 8,
+        "by_severity": {
+          "CRITICAL": 0,
+          "HIGH": 2,
+          "LOW": 1,
+          "MEDIUM": 5,
+          "UNKNOWN": 0
+        },
+        "count": 15,
+        "scanned_packages": 60,
+        "severity_lookup_failures": 0
+      }
+    },
+    {
+      "ci": {
+        "conclusion": null,
+        "has_workflows": false
+      },
+      "coverage": {
+        "percent": null,
+        "source": null
+      },
+      "deployment": {
+        "error": null,
+        "latency_ms": null,
+        "ok": null,
+        "samples": [],
+        "status": null,
+        "url": null
+      },
+      "errors": [],
+      "health": {
+        "community_score": 42,
+        "days_since_push": 67,
+        "has_dependabot": false,
+        "has_readme": true,
+        "has_security_policy": false,
+        "has_tests": true,
+        "license": "MIT",
+        "open_issues": 0,
+        "open_prs": 0
+      },
+      "repo": "KinSync",
+      "tests": null,
+      "vulnerabilities": {
+        "advisories": 0,
+        "by_severity": {
+          "CRITICAL": 0,
+          "HIGH": 0,
+          "LOW": 0,
+          "MEDIUM": 0,
+          "UNKNOWN": 0
+        },
+        "count": 0,
+        "scanned_packages": 0,
+        "severity_lookup_failures": 0
+      }
+    },
+    {
+      "ci": {
+        "conclusion": "success",
+        "has_workflows": true
+      },
+      "coverage": {
+        "percent": null,
+        "source": null
+      },
+      "deployment": {
+        "error": null,
+        "latency_ms": 28,
+        "ok": true,
+        "samples": [
+          {
+            "error": null,
+            "latency_ms": 136,
+            "ok": true,
+            "status": 200
+          },
+          {
+            "error": null,
+            "latency_ms": 25,
+            "ok": true,
+            "status": 200
+          },
+          {
+            "error": null,
+            "latency_ms": 28,
+            "ok": true,
+            "status": 200
+          }
+        ],
+        "status": 200,
+        "url": "https://shro-2002.github.io/metric-mirage/"
+      },
+      "errors": [],
+      "health": {
+        "community_score": 42,
+        "days_since_push": 62,
+        "has_dependabot": false,
+        "has_readme": true,
+        "has_security_policy": false,
+        "has_tests": true,
+        "license": "MIT",
+        "open_issues": 0,
+        "open_prs": 0
+      },
+      "repo": "metric-mirage",
+      "tests": null,
+      "vulnerabilities": {
+        "advisories": 3,
+        "by_severity": {
+          "CRITICAL": 1,
+          "HIGH": 2,
+          "LOW": 0,
+          "MEDIUM": 0,
+          "UNKNOWN": 0
+        },
+        "count": 3,
+        "scanned_packages": 158,
+        "severity_lookup_failures": 0
+      }
+    },
+    {
+      "ci": {
+        "conclusion": "success",
+        "has_workflows": true
+      },
+      "coverage": {
+        "percent": null,
+        "source": null
+      },
+      "deployment": {
+        "error": null,
+        "latency_ms": null,
+        "ok": null,
+        "samples": [],
+        "status": null,
+        "url": null
+      },
+      "errors": [],
+      "health": {
+        "community_score": 42,
+        "days_since_push": 34,
+        "has_dependabot": true,
+        "has_readme": true,
+        "has_security_policy": false,
+        "has_tests": true,
+        "license": "MIT",
+        "open_issues": 0,
+        "open_prs": 9
+      },
+      "repo": "payops-sentinel",
+      "tests": null,
+      "vulnerabilities": {
+        "advisories": 10,
+        "by_severity": {
+          "CRITICAL": 1,
+          "HIGH": 4,
+          "LOW": 0,
+          "MEDIUM": 5,
+          "UNKNOWN": 0
+        },
+        "count": 10,
+        "scanned_packages": 430,
+        "severity_lookup_failures": 0
+      }
+    },
+    {
+      "ci": {
+        "conclusion": null,
+        "has_workflows": false
+      },
+      "coverage": {
+        "percent": null,
+        "source": null
+      },
+      "deployment": {
+        "error": null,
+        "latency_ms": null,
+        "ok": null,
+        "samples": [],
+        "status": null,
+        "url": null
+      },
+      "errors": [],
+      "health": {
+        "community_score": 28,
+        "days_since_push": 34,
+        "has_dependabot": false,
+        "has_readme": true,
+        "has_security_policy": false,
+        "has_tests": true,
+        "license": null,
+        "open_issues": 0,
+        "open_prs": 0
+      },
+      "repo": "proofpath-ai",
+      "tests": {
+        "commit": "3cea28324890eb4e09288826a2ffeee374a041f5",
+        "duration_s": 4.12,
+        "errors": 0,
+        "failed": 0,
+        "install_duration_s": 9.41,
+        "pass_rate": 1.0,
+        "passed": 33,
+        "skipped": 0,
+        "status": "passed",
+        "tests": 33
+      },
+      "vulnerabilities": {
+        "advisories": 0,
+        "by_severity": {
+          "CRITICAL": 0,
+          "HIGH": 0,
+          "LOW": 0,
+          "MEDIUM": 0,
+          "UNKNOWN": 0
+        },
+        "count": 0,
+        "scanned_packages": 7,
+        "severity_lookup_failures": 0
+      }
+    },
+    {
+      "ci": {
+        "conclusion": "success",
+        "has_workflows": true
+      },
+      "coverage": {
+        "percent": null,
+        "source": null
+      },
+      "deployment": {
+        "error": null,
+        "latency_ms": null,
+        "ok": null,
+        "samples": [],
+        "status": null,
+        "url": null
+      },
+      "errors": [],
+      "health": {
+        "community_score": 42,
+        "days_since_push": 34,
+        "has_dependabot": false,
+        "has_readme": true,
+        "has_security_policy": false,
+        "has_tests": true,
+        "license": "MIT",
+        "open_issues": 0,
+        "open_prs": 0
+      },
+      "repo": "rewardshield",
+      "tests": null,
+      "vulnerabilities": {
+        "advisories": 104,
+        "by_severity": {
+          "CRITICAL": 8,
+          "HIGH": 42,
+          "LOW": 27,
+          "MEDIUM": 27,
+          "UNKNOWN": 0
+        },
+        "count": 150,
+        "scanned_packages": 286,
+        "severity_lookup_failures": 0
+      }
+    },
+    {
+      "ci": {
+        "conclusion": null,
+        "has_workflows": false
+      },
+      "coverage": {
+        "percent": null,
+        "source": null
+      },
+      "deployment": {
+        "error": null,
+        "latency_ms": null,
+        "ok": null,
+        "samples": [],
+        "status": null,
+        "url": null
+      },
+      "errors": [],
+      "health": {
+        "community_score": 42,
+        "days_since_push": 68,
+        "has_dependabot": false,
+        "has_readme": true,
+        "has_security_policy": false,
+        "has_tests": true,
+        "license": "Apache-2.0",
+        "open_issues": 0,
+        "open_prs": 0
+      },
+      "repo": "rsna-knee-abnormality-detection",
+      "tests": null,
+      "vulnerabilities": {
+        "advisories": 44,
+        "by_severity": {
+          "CRITICAL": 5,
+          "HIGH": 24,
+          "LOW": 0,
+          "MEDIUM": 15,
+          "UNKNOWN": 0
+        },
+        "count": 63,
+        "scanned_packages": 9,
+        "severity_lookup_failures": 0
+      }
+    },
+    {
+      "ci": {
+        "conclusion": "success",
+        "has_workflows": true
+      },
+      "coverage": {
+        "percent": null,
+        "source": null
+      },
+      "deployment": {
+        "error": null,
+        "latency_ms": 387,
+        "ok": true,
+        "samples": [
+          {
+            "error": null,
+            "latency_ms": 545,
+            "ok": true,
+            "status": 200
+          },
+          {
+            "error": null,
+            "latency_ms": 387,
+            "ok": true,
+            "status": 200
+          },
+          {
+            "error": null,
+            "latency_ms": 358,
+            "ok": true,
+            "status": 200
+          }
+        ],
+        "status": 200,
+        "url": "https://territory-qloo.netlify.app"
+      },
+      "errors": [],
+      "health": {
+        "community_score": 42,
+        "days_since_push": 62,
+        "has_dependabot": false,
+        "has_readme": true,
+        "has_security_policy": false,
+        "has_tests": true,
+        "license": "MIT",
+        "open_issues": 0,
+        "open_prs": 0
+      },
+      "repo": "territory",
+      "tests": null,
+      "vulnerabilities": {
+        "advisories": 14,
+        "by_severity": {
+          "CRITICAL": 2,
+          "HIGH": 2,
+          "LOW": 0,
+          "MEDIUM": 10,
+          "UNKNOWN": 0
+        },
+        "count": 15,
+        "scanned_packages": 534,
+        "severity_lookup_failures": 0
+      }
+    },
+    {
+      "ci": {
+        "conclusion": "success",
+        "has_workflows": true
+      },
+      "coverage": {
+        "percent": null,
+        "source": null
+      },
+      "deployment": {
+        "error": null,
+        "latency_ms": null,
+        "ok": null,
+        "samples": [],
+        "status": null,
+        "url": null
+      },
+      "errors": [],
+      "health": {
+        "community_score": 42,
+        "days_since_push": 61,
+        "has_dependabot": false,
+        "has_readme": true,
+        "has_security_policy": false,
+        "has_tests": true,
+        "license": "MIT",
+        "open_issues": 0,
+        "open_prs": 0
+      },
+      "repo": "vibespec",
+      "tests": {
+        "commit": "86d3aaa9810e0482bea4bfd172f9dd8888b22b25",
+        "duration_s": 3.32,
+        "errors": 0,
+        "failed": 0,
+        "install_duration_s": 5.35,
+        "pass_rate": 1.0,
+        "passed": 59,
+        "skipped": 0,
+        "status": "passed",
+        "tests": 59
+      },
+      "vulnerabilities": {
+        "advisories": 0,
+        "by_severity": {
+          "CRITICAL": 0,
+          "HIGH": 0,
+          "LOW": 0,
+          "MEDIUM": 0,
+          "UNKNOWN": 0
+        },
+        "count": 0,
+        "scanned_packages": 0,
+        "severity_lookup_failures": 0
+      }
+    }
+  ],
+  "run_id": "51924596712",
+  "schema": 1,
+  "trigger": "schedule"
+}
