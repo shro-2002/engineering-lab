@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-23",
+  "date": "2026-12-30",
   "findings": [
     {
       "action": "Upgrade affected packages to patched versions and re-run tests.",
@@ -87,7 +87,7 @@
       "repo": "rsna-knee-abnormality-detection",
       "rule": "vulnerable-dependencies",
       "severity": "high",
-      "title": "44 distinct known advisories across 1 pinned packages (pillow@12.3.0)"
+      "title": "45 distinct known advisories across 2 pinned packages (pillow@12.3.0, pyarrow@26.0.0)"
     },
     {
       "action": "Upgrade affected packages to patched versions and re-run tests.",
@@ -418,8 +418,8 @@
       "title": "Tests exist but no published coverage"
     }
   ],
-  "fingerprint": "3e2fb73536a03cf2d18f7833e57dcf5fa310005567a64d68bce2d572cb37a689",
-  "generated_at": "2026-12-23T09:00:50+00:00",
+  "fingerprint": "6c38f2403766aced34d6b5f5d1c24b8e577cc054ce5fc9804cde3d22a689706a",
+  "generated_at": "2026-12-30T09:44:36+00:00",
   "repos": [
     {
       "archived": false,
@@ -445,7 +445,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 28,
+        "days_since_push": 35,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -520,7 +520,7 @@
       "errors": [],
       "health": {
         "community_score": 28,
-        "days_since_push": 52,
+        "days_since_push": 59,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -597,7 +597,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 31,
+        "days_since_push": 38,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -683,7 +683,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 31,
+        "days_since_push": 38,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -816,7 +816,7 @@
       "errors": [],
       "health": {
         "community_score": 57,
-        "days_since_push": 51,
+        "days_since_push": 58,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": true,
@@ -935,7 +935,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 66,
+        "days_since_push": 73,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -1027,7 +1027,7 @@
       "errors": [],
       "health": {
         "community_score": 28,
-        "days_since_push": 31,
+        "days_since_push": 38,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -1085,7 +1085,7 @@
       "errors": [],
       "health": {
         "community_score": 100,
-        "days_since_push": 68,
+        "days_since_push": 75,
         "has_dependabot": true,
         "has_readme": true,
         "has_security_policy": true,
@@ -1139,7 +1139,7 @@
       "errors": [],
       "health": {
         "community_score": 57,
-        "days_since_push": 38,
+        "days_since_push": 45,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -1241,7 +1241,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 64,
+        "days_since_push": 71,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -1286,24 +1286,24 @@
       "default_branch": "main",
       "deployment": {
         "error": null,
-        "latency_ms": 77,
+        "latency_ms": 85,
         "ok": true,
         "samples": [
           {
             "error": null,
-            "latency_ms": 145,
+            "latency_ms": 121,
             "ok": true,
             "status": 200
           },
           {
             "error": null,
-            "latency_ms": 75,
+            "latency_ms": 8,
             "ok": true,
             "status": 200
           },
           {
             "error": null,
-            "latency_ms": 77,
+            "latency_ms": 85,
             "ok": true,
             "status": 200
           }
@@ -1314,7 +1314,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 59,
+        "days_since_push": 67,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -1397,7 +1397,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 31,
+        "days_since_push": 38,
         "has_dependabot": true,
         "has_readme": true,
         "has_security_policy": false,
@@ -1496,7 +1496,7 @@
       "errors": [],
       "health": {
         "community_score": 28,
-        "days_since_push": 31,
+        "days_since_push": 38,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -1554,7 +1554,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 31,
+        "days_since_push": 38,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -1819,7 +1819,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 65,
+        "days_since_push": 73,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -1833,15 +1833,15 @@
       "repo": "rsna-knee-abnormality-detection",
       "url": "https://github.com/shro-2002/rsna-knee-abnormality-detection",
       "vulnerabilities": {
-        "advisories": 44,
+        "advisories": 45,
         "by_severity": {
-          "CRITICAL": 5,
+          "CRITICAL": 6,
           "HIGH": 24,
           "LOW": 0,
           "MEDIUM": 15,
           "UNKNOWN": 0
         },
-        "count": 63,
+        "count": 64,
         "ecosystems": [
           "PyPI"
         ],
@@ -1920,6 +1920,14 @@
             ],
             "package": "pillow",
             "version": "12.3.0"
+          },
+          {
+            "ecosystem": "PyPI",
+            "ids": [
+              "GHSA-9v8h-qqgm-4m35"
+            ],
+            "package": "pyarrow",
+            "version": "26.0.0"
           }
         ]
       }
@@ -1939,24 +1947,24 @@
       "default_branch": "main",
       "deployment": {
         "error": null,
-        "latency_ms": 418,
+        "latency_ms": 229,
         "ok": true,
         "samples": [
           {
             "error": null,
-            "latency_ms": 604,
+            "latency_ms": 395,
             "ok": true,
             "status": 200
           },
           {
             "error": null,
-            "latency_ms": 365,
+            "latency_ms": 227,
             "ok": true,
             "status": 200
           },
           {
             "error": null,
-            "latency_ms": 418,
+            "latency_ms": 229,
             "ok": true,
             "status": 200
           }
@@ -1967,7 +1975,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 59,
+        "days_since_push": 66,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -2083,7 +2091,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 58,
+        "days_since_push": 65,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
