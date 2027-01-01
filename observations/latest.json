@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-31",
-  "measured_at": "2026-12-31T09:45:43+00:00",
+  "date": "2027-01-01",
+  "measured_at": "2027-01-01T10:03:42+00:00",
   "repos": [
     {
       "ci": {
@@ -22,7 +22,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 36,
+        "days_since_push": 37,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -34,10 +34,10 @@
       "repo": "acceptguard",
       "tests": {
         "commit": "5692e148f4b094b160cc3738b9e4ae218f9b98b3",
-        "duration_s": 1.82,
+        "duration_s": 3.17,
         "errors": 0,
         "failed": 0,
-        "install_duration_s": 9.51,
+        "install_duration_s": 14.22,
         "pass_rate": 1.0,
         "passed": 141,
         "skipped": 0,
@@ -78,7 +78,7 @@
       "errors": [],
       "health": {
         "community_score": 28,
-        "days_since_push": 60,
+        "days_since_push": 61,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -93,7 +93,7 @@
         "duration_s": 3.02,
         "errors": 0,
         "failed": 0,
-        "install_duration_s": 78.53,
+        "install_duration_s": 84.72,
         "pass_rate": 1.0,
         "passed": 34,
         "skipped": 0,
@@ -153,7 +153,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 39,
+        "days_since_push": 40,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -198,7 +198,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 39,
+        "days_since_push": 40,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -243,7 +243,7 @@
       "errors": [],
       "health": {
         "community_score": 57,
-        "days_since_push": 59,
+        "days_since_push": 60,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": true,
@@ -288,7 +288,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 74,
+        "days_since_push": 75,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -333,7 +333,7 @@
       "errors": [],
       "health": {
         "community_score": 28,
-        "days_since_push": 39,
+        "days_since_push": 40,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -345,10 +345,10 @@
       "repo": "disputedesk",
       "tests": {
         "commit": "45d700eee750733ae27deef6e91b8c2264620b62",
-        "duration_s": 3.47,
+        "duration_s": 4.52,
         "errors": 0,
         "failed": 0,
-        "install_duration_s": 12.67,
+        "install_duration_s": 10.76,
         "pass_rate": 1.0,
         "passed": 349,
         "skipped": 0,
@@ -389,7 +389,7 @@
       "errors": [],
       "health": {
         "community_score": 100,
-        "days_since_push": 76,
+        "days_since_push": 77,
         "has_dependabot": true,
         "has_readme": true,
         "has_security_policy": true,
@@ -434,7 +434,7 @@
       "errors": [],
       "health": {
         "community_score": 57,
-        "days_since_push": 46,
+        "days_since_push": 47,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -446,10 +446,10 @@
       "repo": "halflife",
       "tests": {
         "commit": "398b80131a5b8b8f7040b6599f8cc5178a718a22",
-        "duration_s": 5.33,
+        "duration_s": 6.78,
         "errors": 0,
         "failed": 0,
-        "install_duration_s": 22.09,
+        "install_duration_s": 24.24,
         "pass_rate": 1.0,
         "passed": 160,
         "skipped": 0,
@@ -490,7 +490,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 72,
+        "days_since_push": 73,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -526,24 +526,24 @@
       },
       "deployment": {
         "error": null,
-        "latency_ms": 95,
+        "latency_ms": 13,
         "ok": true,
         "samples": [
           {
             "error": null,
-            "latency_ms": 103,
+            "latency_ms": 59,
             "ok": true,
             "status": 200
           },
           {
             "error": null,
-            "latency_ms": 95,
+            "latency_ms": 13,
             "ok": true,
             "status": 200
           },
           {
             "error": null,
-            "latency_ms": 10,
+            "latency_ms": 13,
             "ok": true,
             "status": 200
           }
@@ -554,7 +554,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 68,
+        "days_since_push": 69,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -599,7 +599,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 39,
+        "days_since_push": 40,
         "has_dependabot": true,
         "has_readme": true,
         "has_security_policy": false,
@@ -644,7 +644,7 @@
       "errors": [],
       "health": {
         "community_score": 28,
-        "days_since_push": 39,
+        "days_since_push": 40,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -656,10 +656,10 @@
       "repo": "proofpath-ai",
       "tests": {
         "commit": "3cea28324890eb4e09288826a2ffeee374a041f5",
-        "duration_s": 3.72,
+        "duration_s": 2.67,
         "errors": 0,
         "failed": 0,
-        "install_duration_s": 11.21,
+        "install_duration_s": 7.86,
         "pass_rate": 1.0,
         "passed": 33,
         "skipped": 0,
@@ -700,7 +700,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 39,
+        "days_since_push": 40,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -745,7 +745,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 74,
+        "days_since_push": 75,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -781,24 +781,24 @@
       },
       "deployment": {
         "error": null,
-        "latency_ms": 239,
+        "latency_ms": 133,
         "ok": true,
         "samples": [
           {
             "error": null,
-            "latency_ms": 483,
+            "latency_ms": 360,
             "ok": true,
             "status": 200
           },
           {
             "error": null,
-            "latency_ms": 231,
+            "latency_ms": 132,
             "ok": true,
             "status": 200
           },
           {
             "error": null,
-            "latency_ms": 239,
+            "latency_ms": 133,
             "ok": true,
             "status": 200
           }
@@ -809,7 +809,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 67,
+        "days_since_push": 68,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -854,7 +854,7 @@
       "errors": [],
       "health": {
         "community_score": 42,
-        "days_since_push": 66,
+        "days_since_push": 67,
         "has_dependabot": false,
         "has_readme": true,
         "has_security_policy": false,
@@ -866,10 +866,10 @@
       "repo": "vibespec",
       "tests": {
         "commit": "86d3aaa9810e0482bea4bfd172f9dd8888b22b25",
-        "duration_s": 3.37,
+        "duration_s": 3.62,
         "errors": 0,
         "failed": 0,
-        "install_duration_s": 5.15,
+        "install_duration_s": 5.25,
         "pass_rate": 1.0,
         "passed": 59,
         "skipped": 0,
@@ -891,7 +891,7 @@
       }
     }
   ],
-  "run_id": "52941791241",
+  "run_id": "53122831270",
   "schema": 1,
   "trigger": "schedule"
 }
